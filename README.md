@@ -22,11 +22,17 @@ via the browser's own print dialog, and it can put a drawn or typed signature on
 - **Any currency** — USD, EUR, GBP, CAD, AUD, or a custom code and symbol before/after the
   amount, with a choice of number formats (`1,234.56`, `1.234,56`, `1 234,56`).
 - **Four templates** — Minimal, Classic, Bold, Compact — plus accent colour (swatches or
-  any hex), a sans/serif/mono document font, logo upload with position and size, and seven
-  show/hide switches for the sections you do not need.
-- **Signature** — draw with a finger or pen, or type a name.
-- **Saved documents** — save, duplicate, edit and delete copies on the device, and export or
-  import everything as JSON.
+  any hex), a sans/serif/mono document font, logo upload with position and size, and eight
+  show/hide switches for the parts you do not need — including the **logo itself**, so you
+  can print a plain letterhead. Turning the logo off also pulls the business block flush to
+  the right margin, so the header stays deliberate rather than showing an empty notch.
+- **Signature** — draw with a finger or pen, or type a name. Either way the mark sits above
+  the rule with "Authorised signature" beneath it; a typed name shrinks to fit one line
+  (down to 16px, then wraps) and a drawn image keeps its aspect ratio instead of overflowing
+  the block.
+- **Saved documents** — save, duplicate, edit and delete copies on the device, and move them
+  between devices as JSON: export the whole list in one file, export a single document from
+  its card, or drop a `.json` file anywhere on the saved page to import it.
 - **Autosave** — the document you are editing is written to local storage as you type, so a
   reload, a crash or the OS killing the tab does not lose your work.
 - **Brand preset** — keep your business details, logo, colours, template and labels as the
@@ -129,14 +135,29 @@ maskable icons need) and `g` the glyph size as a fraction of the size. The shipp
 `192 r=0.22 g=0.58`, `512 r=0.22 g=0.58`, `512 r=0 g=0.44` (maskable) and `180 r=0 g=0.58`
 (apple-touch-icon). `icons/icon.svg` is the same artwork as vector source.
 
-## How the output works
+## Printing to PDF
 
-There is no PDF library. "Download PDF" sets `@page` to the chosen paper size and calls
-`window.print()`; pick **Save as PDF** in the print dialog. On screens narrower than 1024px
-the app switches to the preview pane first so the printed result matches what you see.
+There is no PDF library. **Download PDF** sets `@page` to the chosen paper size and calls
+`window.print()`; pick **Save as PDF** in the print dialog.
+
+Two dialog settings decide whether the browser decorates your invoice:
+
+- **Margins: None.** The app already asks for `@page{margin:0}`, which is what suppresses the
+  browser's own header and footer — the web address along the top and the date, page number
+  and URL along the bottom. If you override the margin, the browser has room to add them back.
+- **Headers and footers: off.** Belt and braces; the first time you print, Billfold shows a
+  reminder of both settings.
+
+The document file name comes from the invoice number, so a saved PDF arrives as
+`INV-0042.pdf` rather than the site name. Only the page itself is printed: the app bar,
+buttons, hints and toasts are all hidden by the print stylesheet.
+
+## How the preview works
 
 The preview is a real 794×1123px (A4) or 816×1056px (Letter) page element, scaled with a CSS
-transform to fit the viewport, so what is measured for print is what is displayed.
+transform to fit the viewport, so what is measured for print is what is displayed. On screens
+narrower than 1024px, pressing **Download PDF** switches to the preview first, so you see the
+page exactly as it will print before the dialog opens.
 
 ## Where the data lives
 
@@ -170,7 +191,8 @@ flagged.
   phone photo can exhaust the `localStorage` quota — resize it before uploading.
 - The undo toast is single-slot and expires after a few seconds, so only the most recent
   delete can be undone.
-- The JSON import input is not reachable by keyboard.
+- Import merges by document id: importing the same file twice updates in place rather than
+  duplicating, but two different files that contain the same id will overwrite each other.
 - Currency amounts always show two decimals, so zero-decimal currencies are formatted with
   `.00`, and month names in the default date format are English.
 - A locked line still has a visible padlock and a dimmed ×, but it is not a security boundary:

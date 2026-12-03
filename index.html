@@ -158,6 +158,7 @@ Routing 323274567 · Account 00481726</textarea></label>
   <button class="btn o" id="aShare">Share</button>
   <button class="btn t" data-go="custom">Customise</button>
  </div>
+ <p class="hint printless" style="padding:0 12px 10px">In the print dialog keep <b>Margins: None</b> and untick <b>Headers and footers</b> — that is what keeps the web address and date off the page.</p>
  <div class="stage" id="stage"><div class="sizer" id="sizer">
   <article class="doc t-min" id="doc" data-pos="left" data-paper="a4">
    <div class="dh"><div class="logo" id="logo">A&amp;F</div>
@@ -173,7 +174,7 @@ Routing 323274567 · Account 00481726</textarea></label>
    <div class="tots"><div><span>Subtotal</span><span id="tS"></span></div><div class="r-disc"><span>Discount</span><span id="tD"></span></div><div class="r-tax"><span id="tTL"></span><span id="tT"></span></div><div class="r-ship"><span>Shipping</span><span id="tH"></span></div><div class="g"><span id="tGL">Total due</span><span id="tG"></span></div></div>
    <div class="blk r-pay"><small id="lPay">Payment details</small><span data-o="pay"></span></div>
    <div class="blk r-notes"><small>Notes</small><span data-o="notes"></span></div>
-   <div class="sig"><img id="sigI" alt="" hidden><i id="sigN"></i>Authorised signature</div>
+   <div class="sig"><div class="sig-mark"><img id="sigI" alt="" hidden><i id="sigN"></i></div><span class="sig-line"></span><small class="sig-cap">Authorised signature</small></div>
    <footer data-o="foot"></footer>
   </article></div></div>
 </section>
@@ -183,9 +184,10 @@ Routing 323274567 · Account 00481726</textarea></label>
  <h2>Saved on this device</h2>
  <p class="note">Stored only on this device. Clearing browser data will remove it.</p>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-  <button class="btn s" id="saveCur">Save current document</button><button class="btn t s" id="exp">Export all as JSON</button><button class="btn t s" id="imp">Import JSON</button><input type="file" id="impIn" accept="application/json,.json" class="sr" tabindex="-1" aria-label="Choose a Billfold backup file">
+  <button class="btn s" id="saveCur">Save current document</button><button class="btn t s" id="exp">Export all as JSON</button><button class="btn t s" id="imp">Import JSON</button><input type="file" id="impIn" accept="application/json,.json" class="sr" aria-label="Choose a Billfold backup file">
   <button class="btn o s" data-go="edit" style="margin-left:auto">Back to editor</button>
  </div>
+ <p class="hint printless" style="margin:0 0 14px">Export writes every saved document to one JSON file, and each card can export on its own. Import accepts a full backup or a single exported document, and you can drop a .json file anywhere on this page.</p>
  <div id="list"></div>
  <p class="foot">Your data never leaves this device.</p>
 </section>

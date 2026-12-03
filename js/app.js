@@ -66,9 +66,18 @@ function render(){
  $('#lD2').classList.remove('r-due');$('#oD2').classList.remove('r-due');
  if(!rec){$('#lD2').classList.add('r-due');$('#oD2').classList.add('r-due')}
  $('#lPay').textContent=rec?'Paid with':'Payment details';
+ fitSig();
  autoSave();
  fit();
 }
+/* A typed signature should read as one line above the rule, like a real one: shrink
+   it to fit the block rather than letting it wrap to three lines, but never below 14px. */
+function fitSig(){const n=$('#sigN');if(!n)return;
+ n.style.fontSize='';n.style.whiteSpace='nowrap';
+ if(!n.textContent.trim())return;
+ const avail=Math.max(80,n.parentElement.clientWidth-16);
+ for(let s=24;s>=16;s-=.5){n.style.fontSize=s+'px';if(n.scrollWidth<=avail){n.style.whiteSpace='nowrap';return}}
+ n.style.whiteSpace='normal'}
 function fit(){const st=$('#stage'),d=$('#doc'),w=d.offsetWidth,w2=st.clientWidth-(innerWidth>=1024?48:24);if(w2<=0)return;
  const s=Math.min(innerWidth>=1024?1.1:1,w2/w);d.style.transform=`scale(${s})`;$('#sizer').style.width=w*s+'px';$('#sizer').style.height=d.offsetHeight*s+'px'}
 function setMode(m){nums[mode]=$('[data-b=num]').value;mode=m;document.body.dataset.mode=m;$('#mInv').setAttribute('aria-pressed',m==='invoice');$('#mRec').setAttribute('aria-pressed',m==='receipt');
@@ -131,7 +140,7 @@ const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.client
 cv.onpointerdown=e=>{sizeCv();dr=true;cv.setPointerCapture(e.pointerId);cx.beginPath();cx.moveTo(...pt(e))};
 cv.onpointermove=e=>{if(dr){cx.lineTo(...pt(e));cx.stroke()}};
 cv.onpointerup=cv.onpointercancel=()=>{if(!dr)return;dr=false;$('#sigI').src=cv.toDataURL();$('#sigI').hidden=false;$('#sigN').textContent='';autoSave()};
-$('#sigT').oninput=e=>{$('#sigN').textContent=e.target.value;$('#sigI').hidden=true};
+$('#sigT').oninput=e=>{$('#sigN').textContent=e.target.value;$('#sigI').hidden=true;fitSig()};
 $('#sigC').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);$('#sigI').hidden=true;$('#sigN').textContent='';$('#sigT').value='';autoSave()};
 /* views */
 function go(v){if(v==='custom')opener=$('#menu').contains(document.activeElement)?$('#menuBtn'):document.activeElement;$('#menu').hidden=true;$('#menuBtn').setAttribute('aria-expanded','false');
@@ -149,7 +158,13 @@ addEventListener('keydown',e=>{
  if(!$('#menu').hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const it=$$('#menu button'),i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:-1)+it.length)%it.length].focus()}
 });
 addEventListener('click',e=>{if(!$('#menu').hidden&&!e.target.closest('#menu,#menuBtn')){$('#menu').hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}});
-function doPrint(){const t=document.title;document.title=($('[data-b=num]').value||'document').replace(/[^\w.-]+/g,'-');$('#pg').textContent='@page{size:'+($('#doc').dataset.paper==='letter'?'letter':'A4')+';margin:0}';print();document.title=t}
+/* margin:0 is deliberate: it is what stops the browser adding its own header/footer
+   (web address, date, page numbers) to the printed page. */
+function doPrint(){const t=document.title;document.title=docName($('[data-b=num]').value);
+ $('#pg').textContent='@page{size:'+($('#doc').dataset.paper==='letter'?'letter':'A4')+';margin:0}';
+ if(rd_('billfold.tip')!=='seen'){wr_('billfold.tip','seen');
+  toast('In the print dialog keep Margins = None and untick Headers and footers — that keeps the address and date off the page.',null,null,9000)}
+ print();document.title=t}
 const pdf=()=>{if(innerWidth<1024)go('preview');setTimeout(doPrint,150)};
 addEventListener('afterprint',()=>{const n=$('[data-b=num]'),nx=n.value.replace(/(\d+)(?!.*\d)/,m=>String(+m+1).padStart(m.length,'0'));if(nx!==n.value)toast('Next number: '+nx,()=>{n.value=nx;render()},'Use')});
 $('#bPdf').onclick=pdf;$('#aPdf').onclick=doPrint;$('#aPrint').onclick=doPrint;
@@ -165,12 +180,13 @@ $('#font').onchange=e=>document.documentElement.style.setProperty('--docfont',e.
 function segs(id,fn){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);fit()}}
 segs('#pos',v=>$('#doc').dataset.pos=v);segs('#lsz',v=>document.documentElement.style.setProperty('--logo',v));
 $('#paper').onchange=e=>{$('#doc').dataset.paper=e.target.value;fit()};
-const TG=[['tax','Tax'],['disc','Discount'],['ship','Shipping'],['due','Due date'],['sig','Signature'],['notes','Notes'],['pay','Payment info']];
+const TG=[['logo','Logo'],['tax','Tax'],['disc','Discount'],['ship','Shipping'],['due','Due date'],['sig','Signature'],['notes','Notes'],['pay','Payment info']];
 $('#tgs').innerHTML=TG.map(([k,l])=>`<label class="tg">${l}<input type="checkbox" role="switch" data-k="${k}" checked></label>`).join('');
 $('#tgs').onchange=e=>{$('#doc').classList.toggle('h-'+e.target.dataset.k,!e.target.checked);fit()};
 $('#lblT').oninput=()=>lblTouched=true;
 $('#preset').onclick=()=>{if(wr_(BKEY,brand()))toast('Brand preset saved on this device')};
-function toast(t,fn,lab){const e=$('#toast');e.textContent=t;if(fn){const b=document.createElement('button');b.textContent=lab||'Undo';b.style.cssText='margin-left:14px;min-height:44px;padding:0 8px;background:none;border:0;color:var(--lime);font-weight:600';b.onclick=()=>{fn();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,fn?6000:2600)}
+function toast(t,fn,lab,ms){const e=$('#toast');e.textContent=t;if(fn){const b=document.createElement('button');b.textContent=lab||'Undo';b.style.cssText='margin-left:14px;min-height:44px;padding:0 8px;background:none;border:0;color:var(--lime);font-weight:600';b.onclick=()=>{fn();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,ms||(fn?6000:2600))}
+const docName=n=>String(n||'document').replace(/[^\w.-]+/g,'-')||'document';
 /* storage, saved list, backup */
 const KEY='billfold.docs',BKEY='billfold.brand',DKEY='billfold.current',RD=['st','pm','tp','sw'];
 let ready=false,asT=0,asWarned=false;
@@ -207,22 +223,41 @@ function brand(){const s=snap(),f={};BK.forEach(k=>{f[k]=s.f[k]});return{f,rd:{t
 function saveCur(){const s=snap(),a=store(),n=s.f['b.num'],i=a.findIndex(x=>x.n===n&&x.s&&x.s.mode===s.mode);
  const rec={id:i>=0?a[i].id:Date.now().toString(36),n,c:s.f['b.to'],ts:money(lastTot),d:s.f.d1,k:s.mode==='receipt'?'Receipt':(s.rd.st||'Draft'),s};
  if(i>=0)a[i]=rec;else a.unshift(rec);if(wr_(KEY,a)){list();toast(i>=0?'Updated '+n:'Saved '+n+' on this device')}}
-function list(){const a=store();$('#list').innerHTML=a.length?a.map((s,i)=>`<div class="li"><b>${esc(s.n)}</b><span class="am">${esc(s.ts)}</span><small>${esc(s.c)} · ${esc(fd(s.d))}</small><small style="text-align:right">${esc(s.k)}</small><div class="ac"><button class="btn t s" data-a="dup" data-i="${i}">Duplicate</button><button class="btn t s" data-a="edit" data-i="${i}">Edit</button><button class="btn o s" data-a="del" data-i="${i}">Delete</button></div></div>`).join(''):'<p class="empty">Nothing saved yet. Use “Save current document” to keep a copy on this device.</p>'}
+function saveFile(name,data){
+ const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');
+ a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+const pack=docs=>JSON.stringify({app:'billfold',version:1,exported:new Date().toISOString(),brand:rd_(BKEY),docs},null,1);
+const okDoc=d=>!!d&&typeof d==='object'&&d.s&&typeof d.s==='object'&&Array.isArray(d.s.rows)&&(d.s.mode==='invoice'||d.s.mode==='receipt');
+function exportOne(i){const s=store()[i];if(!s)return;
+ saveFile('billfold-'+docName(s.n)+'.json',pack([s]));toast('Exported '+s.n)}
+function exportAll(){const a=store();if(!a.length)return toast('There is nothing to export yet.');
+ saveFile('billfold-backup-'+new Date().toISOString().slice(0,10)+'.json',pack(a));
+ toast('Exported '+a.length+' document'+(a.length>1?'s':''))}
+function list(){const a=store();
+ $('#list').innerHTML=a.length?a.map((s,i)=>`<div class="li"><b>${esc(s.n)}</b><span class="am">${esc(s.ts)}</span><small>${esc(s.c)} · ${esc(fd(s.d))}</small><small style="text-align:right">${esc(s.k)}</small><div class="ac"><button class="btn t s" data-a="exp" data-i="${i}">Export</button><button class="btn t s" data-a="dup" data-i="${i}">Duplicate</button><button class="btn t s" data-a="edit" data-i="${i}">Edit</button><button class="btn o s" data-a="del" data-i="${i}">Delete</button></div></div>`).join(''):'<p class="empty">Nothing saved yet. Use “Save current document” to keep a copy on this device.</p>';
+ const eb=$('#exp');if(eb)eb.textContent=a.length?'Export all ('+a.length+') as JSON':'Export all as JSON'}
 $('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=store(),i=+b.dataset.i,s=a[i];if(!s)return;
  if(b.dataset.a==='edit'){if(load(s.s))go('edit')}
+ else if(b.dataset.a==='exp'){exportOne(i)}
  else if(b.dataset.a==='dup'){const c=JSON.parse(JSON.stringify(s));let nx=nextN(s.n);while(a.some(x=>x.n===nx&&x.s.mode===s.s.mode))nx=nextN(nx);c.n=nx;c.s.f['b.num']=nx;c.id=Date.now().toString(36);a.splice(i+1,0,c);if(wr_(KEY,a)){list();toast('Duplicated as '+nx)}}
  else{a.splice(i,1);if(wr_(KEY,a)){list();toast('Deleted '+s.n,()=>{const b2=store();b2.splice(Math.min(i,b2.length),0,s);wr_(KEY,b2);list()})}}};
-async function exportAll(){const data=JSON.stringify({app:'billfold',version:1,exported:new Date().toISOString(),brand:rd_(BKEY),docs:store()},null,1),name='billfold-backup-'+new Date().toISOString().slice(0,10)+'.json',c=window.claude;
- if(c){try{const d=await c.use('downloads');if(d){await d.save({filename:name,data});toast('Backup saved')}else toast('Saving files isn’t available in this view.')}catch(err){if(!err||err.code!=='declined')toast('Couldn’t save the backup file.')}return}
- const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Backup downloaded')}
 $('#exp').onclick=exportAll;$('#imp').onclick=()=>$('#impIn').click();
-$('#impIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>8e6){toast('That file is too large.');return}
- try{const o=JSON.parse(await f.text());if(!o||o.app!=='billfold'||!Array.isArray(o.docs))throw 0;
-  const ok=d=>d&&typeof d==='object'&&d.s&&typeof d.s==='object'&&Array.isArray(d.s.rows)&&(d.s.mode==='invoice'||d.s.mode==='receipt'),a=store();let n=0;
-  o.docs.filter(ok).forEach(d=>{const rec={id:String(d.id||Date.now().toString(36)+n).slice(0,24),n:String(d.n||'').slice(0,60),c:String(d.c||'').slice(0,120),ts:String(d.ts||'').slice(0,30),d:String(d.d||'').slice(0,10),k:String(d.k||'').slice(0,20),s:d.s},i=a.findIndex(x=>x.id===rec.id);if(i>=0)a[i]=rec;else a.push(rec);n++});
-  if(o.brand&&typeof o.brand==='object')wr_(BKEY,o.brand);
-  if(wr_(KEY,a)){list();toast(n?`Imported ${n} document${n>1?'s':''}`:'No documents found in that file')}
- }catch(_){toast('That isn’t a Billfold backup file.')}};
+/* Import takes a full backup, a single exported document, or a bare array. */
+async function importFile(f){
+ if(!f)return;if(f.size>8e6)return toast('That file is too large.');
+ let o;try{o=JSON.parse(await f.text())}catch(_){return toast('That isn’t a Billfold backup file.')}
+ const docsIn=Array.isArray(o)?o:Array.isArray(o&&o.docs)?o.docs:okDoc(o)?[o]:null;
+ if(!docsIn)return toast('That isn’t a Billfold backup file.');
+ const a=store();let n=0;
+ docsIn.filter(okDoc).forEach(d=>{const rec={id:String(d.id||Date.now().toString(36)+n).slice(0,24),n:String(d.n||'').slice(0,60),c:String(d.c||'').slice(0,120),ts:String(d.ts||'').slice(0,30),d:String(d.d||'').slice(0,10),k:String(d.k||'').slice(0,20),s:d.s};
+  const i=a.findIndex(x=>x.id===rec.id);if(i>=0)a[i]=rec;else a.push(rec);n++});
+ if(o&&typeof o.brand==='object'&&o.brand)wr_(BKEY,o.brand);
+ if(wr_(KEY,a)){list();toast(n?`Imported ${n} document${n>1?'s':''}`:'No documents found in that file')}}
+$('#impIn').onchange=e=>{const f=e.target.files[0];e.target.value='';importFile(f)};
+{const sv=$('#saved');
+ sv.addEventListener('dragover',e=>{if(!e.dataTransfer||!e.dataTransfer.types.includes('Files'))return;e.preventDefault();sv.classList.add('drop')});
+ sv.addEventListener('dragleave',()=>sv.classList.remove('drop'));
+ sv.addEventListener('drop',e=>{e.preventDefault();sv.classList.remove('drop');importFile(e.dataTransfer.files&&e.dataTransfer.files[0])})}
 $('#saveCur').onclick=saveCur;$('#menuSave').onclick=()=>{$('#menu').hidden=true;saveCur()};
 $('#cur').addEventListener('change',()=>{$('#ccBox').hidden=$('#cur').value!=='CUSTOM'});
 /* install prompt and offline shell */
@@ -250,7 +285,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){
   .catch(()=>{$('#offPill').textContent='Online only'});
 }else $('#offPill').textContent='Online only';
 addEventListener('resize',()=>{fit();sizeCv()});
-document.fonts&&document.fonts.ready.then(fit);
+document.fonts&&document.fonts.ready.then(()=>{fit();fitSig()});
 {const cur=rd_(DKEY);if(!(cur&&cur.s&&typeof cur.s==='object'&&load(cur.s))){const b=rd_(BKEY);if(b&&typeof b==='object')load(b)}}
 list();render();ready=true;
 syncLockAll();
