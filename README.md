@@ -14,6 +14,9 @@ via the browser's own print dialog, and it can put a drawn or typed signature on
   cannot be moved, deleted or edited, so a line you have agreed with a client cannot be
   changed by a stray swipe or keypress mid-scroll. On phones the rows lay themselves out as
   cards, with a visible Qty / Unit price label above each field.
+- **New items start empty.** A fresh row has no numbers in it — Qty and Unit price show
+  `1` and `0.00` as grey placeholders, so you type straight in instead of clearing a value
+  first. Leaving Qty empty means 1, leaving Unit price empty means 0.
 - **Money that behaves** — tax with a custom label, percent or fixed discount, shipping or
   extra fee, rounded to 2 decimal places at every line and in the totals.
 - **Any currency** — USD, EUR, GBP, CAD, AUD, or a custom code and symbol before/after the
@@ -49,6 +52,8 @@ each, and the line amount right-aligned under a dashed rule.
   flag come back unlocked.
 - Swiping only starts after 12px of mostly-horizontal movement, so scrolling no longer drags
   a row sideways by accident.
+- Both scrollers declare `scroll-padding-bottom` for the sticky total bar, so focusing a field
+  near the bottom scrolls it clear of the bar instead of leaving it hidden underneath.
 
 ## Run it
 

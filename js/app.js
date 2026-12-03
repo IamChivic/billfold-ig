@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SYM={USD:'$',EUR:'€',GBP:'£',CAD:'CA$',AUD:'A$'};
 let mode='invoice',lblTouched=false;
 const LOCK_SVG='<svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 9.9-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4" y="10" width="16" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><svg class="i-shut" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4" y="10" width="16" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
-const rowT=(d,q,p,lock)=>{const L=!!lock,R=L?' readonly':'';return `<div class="rw${L?' locked':''}"><div class="row"><button class="grip" type="button" aria-label="Reorder item. Drag, or use the up and down arrow keys.">⠿</button><div class="rf"><input class="d" aria-label="Description" placeholder="Description" enterkeyhint="next" autocomplete="off" value="${d}"${R}><div class="rn"><label class="nf"><span class="lb">Qty</span><input class="q" aria-label="Quantity" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${q}"${R}></label><label class="nf"><span class="lb">Unit price</span><input class="p" aria-label="Unit price" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${p}"${R}></label><output class="lt" aria-label="Line amount"></output></div></div><div class="ra"><button class="lk" type="button" aria-label="${L?'Unlock item':'Lock item'}" aria-pressed="${L}">${LOCK_SVG}</button><button class="x" type="button" aria-label="Delete item" aria-disabled="${L}">×</button></div></div></div>`};
+const rowT=(d,q,p,lock)=>{const L=!!lock,R=L?' readonly':'';return `<div class="rw${L?' locked':''}"><div class="row"><button class="grip" type="button" aria-label="Reorder item. Drag, or use the up and down arrow keys.">⠿</button><div class="rf"><input class="d" aria-label="Description" placeholder="Description" enterkeyhint="next" autocomplete="off" value="${d}"${R}><div class="rn"><label class="nf"><span class="lb">Qty</span><input class="q" aria-label="Quantity" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="1" value="${q}"${R}></label><label class="nf"><span class="lb">Unit price</span><input class="p" aria-label="Unit price" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="0.00" value="${p}"${R}></label><output class="lt" aria-label="Line amount"></output></div></div><div class="ra"><button class="lk" type="button" aria-label="${L?'Unlock item':'Lock item'}" aria-pressed="${L}">${LOCK_SVG}</button><button class="x" type="button" aria-label="Delete item" aria-disabled="${L}">×</button></div></div></div>`};
 $('#rows').innerHTML=rowT('Brand identity refresh',1,1800)+rowT('Packaging illustrations',6,120)+rowT('Website copy edit (hours)',4,85);
 let nums={invoice:'INV-0042',receipt:'REC-0019'};let lastTot=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -46,9 +46,9 @@ function onC(h){const n=parseInt(h.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;ret
 function render(){
  $$('[data-b]').forEach(i=>$$(`[data-o="${i.dataset.b}"]`).forEach(o=>o.textContent=i.value));
  let sub=0,h='';
- $$('.row').forEach(r=>{const qi=r.querySelector('.q'),pi=r.querySelector('.p'),qn=num(qi.value),pn=num(pi.value);
-  markBad(qi,!isFinite(qn)||qn<0);markBad(pi,!isFinite(pn)||pn<0);
-  const q=nv(qi.value),p=nv(pi.value),t=r2(q*p);sub=r2(sub+t);r.querySelector('.lt').textContent=money(t);
+ $$('.row').forEach(r=>{const qi=r.querySelector('.q'),pi=r.querySelector('.p'),qv=qi.value,pv=pi.value,qe=qv.trim()==='',pe=pv.trim()==='',qn=num(qv),pn=num(pv);
+  markBad(qi,!qe&&(!isFinite(qn)||qn<0));markBad(pi,!pe&&(!isFinite(pn)||pn<0));
+  const q=qe?1:nv(qv),p=pe?0:nv(pv),t=r2(q*p);sub=r2(sub+t);r.querySelector('.lt').textContent=money(t);
   h+=`<tr><td></td><td class="n">${q}</td><td class="n">${money(p)}</td><td class="n">${money(t)}</td></tr>`});
  $('#dRows').innerHTML=h;$$('#dRows tr').forEach((tr,i)=>tr.firstChild.textContent=$$('.row .d')[i].value);
  const dT=$('#discT').value,dvN=num($('#disc').value),tpN=num($('#taxP').value),shN=num($('#ship').value);
@@ -89,7 +89,7 @@ function lockRow(rw,on){
  syncLockAll();autoSave()}
 $('#lockAll').onclick=()=>{const all=$$('.rw');if(!all.length)return;const on=all.some(rw=>!isLocked(rw));
  all.forEach(rw=>lockRow(rw,on));render();toast(on?'All items locked':'All items unlocked')};
-$('#add').onclick=()=>{$('#rows').insertAdjacentHTML('beforeend',rowT('',1,0));render();syncLockAll();$$('.row .d').pop().focus()};
+$('#add').onclick=()=>{$('#rows').insertAdjacentHTML('beforeend',rowT('','',''));render();syncLockAll();$$('.row .d').pop().focus()};
 $('#rows').addEventListener('click',e=>{
  const lk=e.target.closest('.lk');
  if(lk){const rw=lk.closest('.rw');lockRow(rw,!isLocked(rw));render();toast(isLocked(rw)?'Item locked':'Item unlocked');return}

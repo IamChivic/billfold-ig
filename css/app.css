@@ -3,7 +3,7 @@
 --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Source Serif 4',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:70px}
+html{scroll-padding-top:70px;scroll-padding-bottom:104px}
 body{margin:0;background:var(--sage);color:var(--ink);font:400 16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -55,6 +55,10 @@ body[data-view=saved] #saved{display:block}
 .f{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
 .f input,.f select,.f textarea,.row input{width:100%;max-width:100%;min-width:0;min-height:48px;padding:10px 14px;border:1px solid #aab8a0;border-radius:12px;background:#fff;color:var(--ink);font-weight:400;font-size:16px}
 .f textarea{min-height:76px;resize:vertical}
+/* placeholders are hints, not values: muted, and lighter still while focused */
+.f input::placeholder,.f textarea::placeholder,.row input::placeholder{color:#9aa694;font-weight:400;opacity:1}
+.f input:focus::placeholder,.f textarea:focus::placeholder,.row input:focus::placeholder{color:#bcc6b6}
+
 .f input:focus,.f select:focus,.f textarea:focus,.row input:focus{outline:2px solid var(--forest);border-color:var(--forest)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{position:relative}
@@ -113,7 +117,7 @@ body[data-view=saved] #saved{display:block}
  .bar b{font-size:21px}
  .bar .btn{min-height:46px;padding:0 14px;font-size:14px}
  .bar .btn.o{padding:0 12px}
- #editor{scroll-padding-bottom:96px}
+ #editor{scroll-padding-bottom:104px}
  .rn{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
  .row{gap:4px;padding:10px 4px 10px 2px}
  .grip{width:44px;height:56px}
@@ -232,7 +236,7 @@ body[data-mode=invoice] .rec,body[data-mode=receipt] .inv{display:none}
  body{overflow:hidden;height:100dvh;display:flex;flex-direction:column}
  .appbar,.banner{flex:none}
  .layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(430px,500px) 1fr;grid-template-rows:minmax(0,1fr)}
- #editor{overflow:auto;padding-top:2px}
+ #editor{overflow:auto;padding-top:2px;scroll-padding-bottom:104px}
  #preview,body[data-view=preview] #preview{display:block;overflow:auto;background:#dfe6d8;border-radius:24px 0 0 0}
  body[data-view=preview] #editor{display:block}
  #preview{padding-top:16px}
