@@ -44,15 +44,63 @@ python3 -m http.server 8000
 ## Structure
 
 ```
-index.html          markup, and the <style id="pg"> page-size rule the print path rewrites
+index.html          markup, <style id="pg"> (the print page-size rule) and the head links
 css/app.css         all app and document styling, including the print rules
 css/fonts.css       @font-face declarations pointing at fonts/
-js/app.js           all behaviour: state, totals, templates, storage, print
+js/app.js           all behaviour: state, totals, templates, storage, print, install, SW
+manifest.webmanifest  name, colours and icons for installing to a home screen
+sw.js               service worker: precaches the shell and serves it offline
+icons/              icon-192/512, a maskable 512, apple-touch-icon and icon.svg source
 fonts/              Inter, Source Serif 4 and JetBrains Mono as local .woff2 files
+tools/icon.html     renders the PNG icons (see "Regenerating the icons")
+.nojekyll           tells GitHub Pages to serve the files as-is
 ```
 
 There is no framework, no bundler and no runtime dependency. `js/app.js` is a single script
 that must stay after the markup in `index.html`.
+
+## Install it on your phone
+
+Open the site once in Chrome, Edge or Samsung Internet on Android, or in Safari on iOS.
+
+- **Chromium browsers** show an install prompt, and the **Install app** button (in the ⋮ menu
+  and on the banner) opens the real browser dialog. Once installed it launches standalone,
+  without an address bar, and works with no connection.
+- **iOS Safari** has no install API, so the button explains the manual route instead: Share →
+  *Add to Home Screen*. The `apple-touch-icon` and Apple's standalone meta tags are in place.
+
+Both paths use `manifest.webmanifest`, and the menu pill reads **Offline ready** once the
+service worker is caching the app.
+
+## Offline behaviour
+
+`sw.js` precaches the whole shell (markup, CSS, JS, fonts, icons, manifest) on the first
+visit, so the app opens and works with no network. It is also what makes the PWA installable.
+
+- **Pages** are network-first, so an ordinary reload always picks up a new deploy and falls
+  back to the cached copy only when the network fails.
+- **Assets** are stale-while-revalidate: served from cache immediately, refreshed in the
+  background.
+- To force a clean refresh of everything at once, change `VERSION` at the top of `sw.js`; the
+  previous cache is deleted on activate.
+
+The app itself never needs a connection: documents live in `localStorage`, not on a server.
+
+## Regenerating the icons
+
+`tools/icon.html` draws one icon from its query parameters; it is screenshotted headlessly:
+
+```sh
+python3 -m http.server 8833 &
+chromium-browser --headless=new --hide-scrollbars --default-background-color=00000000 \
+  --force-device-scale-factor=1 --window-size=512,512 --virtual-time-budget=4000 \
+  --screenshot=icons/icon-512.png "http://127.0.0.1:8833/tools/icon.html?s=512&r=0.22&g=0.58"
+```
+
+`s` is the size, `r` the corner radius as a fraction of the size (`0` is full bleed, which
+maskable icons need) and `g` the glyph size as a fraction of the size. The shipped files use
+`192 r=0.22 g=0.58`, `512 r=0.22 g=0.58`, `512 r=0 g=0.44` (maskable) and `180 r=0 g=0.58`
+(apple-touch-icon). `icons/icon.svg` is the same artwork as vector source.
 
 ## How the output works
 
@@ -86,9 +134,9 @@ flagged.
 
 ## Known limitations
 
-- There is no `manifest.webmanifest` or service worker yet, so the browser will not offer a
-  real "Install app", and the **Offline ready** label relies on the browser's normal cache.
-  The Install buttons only point at the browser's own *Add to Home Screen*.
+- **iOS Safari** cannot be prompted to install: use Share → *Add to Home Screen*. The Install
+  buttons say so rather than doing nothing, and the app detects standalone mode so the prompt
+  is not offered twice.
 - Long documents spill onto a second page; multi-page breaks are not tuned (the totals block
   and signature can land awkwardly).
 - An uploaded logo is stored at its original resolution in every saved document. A large

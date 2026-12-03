@@ -194,9 +194,30 @@ $('#impIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
  }catch(_){toast('That isn’t a Billfold backup file.')}};
 $('#saveCur').onclick=saveCur;$('#menuSave').onclick=()=>{$('#menu').hidden=true;saveCur()};
 $('#cur').addEventListener('change',()=>{$('#ccBox').hidden=$('#cur').value!=='CUSTOM'});
-/* PWA */
-$('#instX').onclick=()=>$('#install').hidden=true;
-$('#instBtn').onclick=$('#menuInstall').onclick=()=>{toast('Use your browser’s “Add to Home Screen”.');$('#menu').hidden=true};
+/* install prompt and offline shell */
+let deferredPrompt=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const hideInstall=()=>{$('#install').hidden=true};
+const showInstall=()=>{if(!isStandalone()&&rd_('billfold.install')!=='dismissed')$('#install').hidden=false};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;showInstall()});
+addEventListener('appinstalled',()=>{deferredPrompt=null;hideInstall();toast('Installed. Billfold now opens from your home screen.')});
+async function install(){
+ $('#menu').hidden=true;$('#menuBtn').setAttribute('aria-expanded','false');
+ if(isStandalone())return toast('Billfold is already installed on this device.');
+ if(!deferredPrompt)return toast('Use your browser’s “Add to Home Screen” to install Billfold.');
+ deferredPrompt.prompt();
+ const{outcome}=await deferredPrompt.userChoice;
+ deferredPrompt=null;
+ toast(outcome==='accepted'?'Installing Billfold…':'Install cancelled.');
+}
+$('#instBtn').onclick=$('#menuInstall').onclick=install;
+$('#instX').onclick=()=>{hideInstall();wr_('billfold.install','dismissed')};
+if(isStandalone())hideInstall();
+if('serviceWorker'in navigator&&location.protocol!=='file:'){
+ navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready)
+  .then(()=>{$('#offPill').textContent='Offline ready'})
+  .catch(()=>{$('#offPill').textContent='Online only'});
+}else $('#offPill').textContent='Online only';
 addEventListener('resize',()=>{fit();sizeCv()});
 document.fonts&&document.fonts.ready.then(fit);
 {const cur=rd_(DKEY);if(!(cur&&cur.s&&typeof cur.s==='object'&&load(cur.s))){const b=rd_(BKEY);if(b&&typeof b==='object')load(b)}}

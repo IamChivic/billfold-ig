@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Billfold icon source</title>
+<style>
+ @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;
+   src:url('../fonts/inter.woff2') format('woff2')}
+ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+ #icon{width:100vw;height:100vh;display:grid;place-items:center;
+   background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;
+   font-weight:800;line-height:1;letter-spacing:-.04em;
+   border-radius:var(--r);overflow:hidden}
+</style>
+</head>
+<body>
+<div id="icon">B</div>
+<script>
+/* Renders one icon. Query params:
+   s   square size in px (default 512)
+   r   corner radius as a fraction of s (0 = full bleed square)
+   g   glyph font-size as a fraction of s
+   bg  background colour (default forest #163300)
+   fg  glyph colour (default lime #9fe870) */
+const q = new URLSearchParams(location.search);
+const s = +(q.get('s') || 512);
+const el = document.getElementById('icon');
+el.style.setProperty('--bg', q.get('bg') || '#163300');
+el.style.setProperty('--fg', q.get('fg') || '#9fe870');
+el.style.setProperty('--r', (s * (+(q.get('r') ?? 0.22))) + 'px');
+el.style.fontSize = (s * (+(q.get('g') || 0.58))) + 'px';
+document.documentElement.style.background = 'transparent';
+</script>
+</body>
+</html>
