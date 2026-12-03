@@ -162,17 +162,38 @@ A document that runs past one page is paginated deliberately rather than left to
 - **A running strip repeats.** The table carries a print-only `<tfoot>` with
   `display: table-footer-group` holding the invoice number and business name
   (`INV-0042 · Alder & Finch Studio`). It is `display: none` on screen, so it never shows in
-  the app or the preview. This is the cross-browser way to repeat a strip on every page —
-  Chrome, Safari and Firefox all repeat table header and footer groups, unlike
-  `position: fixed` content, which is not repeatable everywhere.
+  the app or the preview. A table footer group is the cross-browser way to repeat a strip on
+  every page — Chrome, Safari and Firefox all repeat header and footer groups, unlike
+  `position: fixed` content, which not every engine repeats.
 - **Blocks stay whole.** Rows, the header band, the title, the totals, payment details, notes
-  and the signature block all declare `break-inside: avoid`, and the section headings
-  `break-after: avoid`, so page 2 never opens on half a totals bar or a split signature.
+  and the signature all declare `break-inside: avoid`, section headings `break-after: avoid`,
+  and the signature `break-before: avoid`, so page 2 never opens on half a totals bar or a
+  split signature.
 
-One honest caveat: the page is a fixed-height A4 sheet, so a document that overruns it by even
-30–40px sends that last sliver to a second page. Pagination is correct and identifiable (the
-strip is on both pages), but the tail page is short. Trim a row or shorten the notes if you
-need exactly one page.
+### Tight spacing
+
+**Customise → Tight spacing** shaves ~90px of vertical air (sheet padding, block margins, cell
+padding). When a document runs a few rows past one sheet, this pulls it back onto the page
+instead of printing a near-empty second one. Measured with the real paginator: A4 at 6 rows
+goes 2 pages → 1, A4 at 30 rows 3 → 2, Letter at 5 rows 2 → 1.
+
+The preview line above the buttons says which side of the line you are on — *"This runs past
+one page — turn on Tight spacing"*, *"Tight spacing: this fits on 1 page"*, or *"Tight spacing
+is on, but this still runs past one page"*.
+
+**Why it is a switch rather than automatic.** The automatic version was built first: measure
+the document, and if it lands within ~60px of a page boundary, tighten it. Two things make that
+prediction unreliable exactly at the boundary, both measured with the real paginator over CDP:
+
+1. `.doc`'s `min-height` floors the height the screen reports, so a document that overruns the
+   sheet looks identical to one that fits — 5 rows and 3 rows both measure 1123px on A4.
+2. The print-only running strip is absorbed by that floor on some documents and not others: on
+   A4 a three-row document still prints one page with the strip, while on Letter a five-row
+   document at the same height relative to its sheet prints two.
+
+A height-per-page formula calibrated on 24 measured documents matched 22 of them; both misses
+were at the boundary. Guessing wrong silently changes the spacing of an invoice, so the
+decision stays yours and the note reports the consequence instead.
 
 ## How the preview works
 
@@ -207,9 +228,9 @@ flagged.
 - **iOS Safari** cannot be prompted to install: use Share → *Add to Home Screen*. The Install
   buttons say so rather than doing nothing, and the app detects standalone mode so the prompt
   is not offered twice.
-- Long documents paginate correctly — repeating column labels and running strip, no split
-  totals or signature — but a document that overruns the sheet by only 30–40px still gets a
-  short second page. Trim a row to fit one page; there is no automatic shrink.
+- A document that overruns its sheet by a few rows prints a short second page unless **Tight
+  spacing** is on. Nothing shrinks automatically — a wrong automatic decision would change the
+  spacing of a real invoice without saying so, so it stays your call.
 - An uploaded logo is stored at its original resolution in every saved document. A large
   phone photo can exhaust the `localStorage` quota — resize it before uploading.
 - The undo toast is single-slot and expires after a few seconds, so only the most recent

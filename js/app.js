@@ -80,7 +80,23 @@ function fitSig(){const n=$('#sigN');if(!n)return;
  const avail=Math.max(80,n.parentElement.clientWidth-16);
  for(let s=24;s>=16;s-=.5){n.style.fontSize=s+'px';if(n.scrollWidth<=avail){n.style.whiteSpace='nowrap';return}}
  n.style.whiteSpace='normal'}
-function fit(){const st=$('#stage'),d=$('#doc'),w=d.offsetWidth,w2=st.clientWidth-(innerWidth>=1024?48:24);if(w2<=0)return;
+/* Pagination note. The fit itself is the Tight spacing switch: shaving spacing
+   automatically means predicting a page count, and two measurements with the real
+   paginator over CDP showed why that prediction is not reliable at the boundary —
+   the .doc min-height floors the height the screen reports, and the print-only
+   running strip is absorbed by that floor on some documents and not others. So the
+   switch is explicit and the note just reports the consequence. */
+const sheetH=()=>$('#doc').dataset.paper==='letter'?1056:1123;
+function pageNote(){const d=$('#doc'),note=$('#fitNote');if(!note)return;
+ if(!d.offsetHeight){note.hidden=true;note.textContent='';return}   /* preview hidden */
+ const sheet=sheetH(),h=d.offsetHeight,tight=d.classList.contains('tight');
+ note.hidden=true;note.textContent='';
+ if(tight){note.hidden=false;
+  note.textContent=h<=sheet?'Tight spacing: this fits on 1 page.'
+   :'Tight spacing is on, but this still runs past one page.';return}
+ if(h>sheet){note.hidden=false;
+  note.textContent='This runs past one page — turn on Tight spacing in Customise to pull it back onto the sheet.'}}
+function fit(){pageNote();const st=$('#stage'),d=$('#doc'),w=d.offsetWidth,w2=st.clientWidth-(innerWidth>=1024?48:24);if(w2<=0)return;
  const s=Math.min(innerWidth>=1024?1.1:1,w2/w);d.style.transform=`scale(${s})`;$('#sizer').style.width=w*s+'px';$('#sizer').style.height=d.offsetHeight*s+'px'}
 function setMode(m){nums[mode]=$('[data-b=num]').value;mode=m;document.body.dataset.mode=m;$('#mInv').setAttribute('aria-pressed',m==='invoice');$('#mRec').setAttribute('aria-pressed',m==='receipt');
  $('[data-b=num]').value=nums[m];if(!lblTouched)$('#lblT').value=m==='invoice'?'Invoice':'Receipt';
@@ -162,7 +178,7 @@ addEventListener('keydown',e=>{
 addEventListener('click',e=>{if(!$('#menu').hidden&&!e.target.closest('#menu,#menuBtn')){$('#menu').hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}});
 /* margin:0 is deliberate: it is what stops the browser adding its own header/footer
    (web address, date, page numbers) to the printed page. */
-function doPrint(){const t=document.title;document.title=docName($('[data-b=num]').value);
+function doPrint(){pageNote();const t=document.title;document.title=docName($('[data-b=num]').value);
  $('#pg').textContent='@page{size:'+($('#doc').dataset.paper==='letter'?'letter':'A4')+';margin:0}';
  if(rd_('billfold.tip')!=='seen'){wr_('billfold.tip','seen');
   toast('In the print dialog keep Margins = None and untick Headers and footers — that keeps the address and date off the page.',null,null,9000)}
@@ -177,14 +193,17 @@ $('#sw').innerHTML=SW.map((c,i)=>`<label><input type="radio" name="sw" value="${
 function accent(c){if(!/^#[0-9a-f]{6}$/i.test(c))return;document.documentElement.style.setProperty('--accent',c);document.documentElement.style.setProperty('--on',onC(c))}
 $('#sw').onchange=e=>{$('#hex').value=e.target.value;accent(e.target.value)};
 $('#hex').oninput=e=>{let v=e.target.value;if(v[0]!=='#')v='#'+v;accent(v)};
-$('#tpl').onchange=e=>{$('#doc').className='doc '+e.target.value+' '+[...$('#doc').classList].filter(c=>c[0]==='h'&&c[1]==='-').join(' ');fit()};
+$('#tpl').onchange=e=>{const keep=[...$('#doc').classList].filter(c=>/^h-/.test(c)||c==='tight');$('#doc').className=['doc',e.target.value,...keep].join(' ');fit()};
 $('#font').onchange=e=>document.documentElement.style.setProperty('--docfont',e.target.value);
 function segs(id,fn){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);fit()}}
 segs('#pos',v=>$('#doc').dataset.pos=v);segs('#lsz',v=>document.documentElement.style.setProperty('--logo',v));
 $('#paper').onchange=e=>{$('#doc').dataset.paper=e.target.value;fit()};
-const TG=[['logo','Logo'],['tax','Tax'],['disc','Discount'],['ship','Shipping'],['due','Due date'],['sig','Signature'],['notes','Notes'],['pay','Payment info']];
+const TG=[['logo','Logo'],['tight','Tight spacing'],['tax','Tax'],['disc','Discount'],['ship','Shipping'],['due','Due date'],['sig','Signature'],['notes','Notes'],['pay','Payment info']];
 $('#tgs').innerHTML=TG.map(([k,l])=>`<label class="tg">${l}<input type="checkbox" role="switch" data-k="${k}" checked></label>`).join('');
-$('#tgs').onchange=e=>{$('#doc').classList.toggle('h-'+e.target.dataset.k,!e.target.checked);fit()};
+/* Tight spacing is a real switch, not one of the hide-<section> ones, so it gets a
+   plain class rather than the inverted h-<key> form. */
+$('#tgs').onchange=e=>{const k=e.target.dataset.k,on=e.target.checked;
+ if(k==='tight')$('#doc').classList.toggle('tight',on);else $('#doc').classList.toggle('h-'+k,!on);fit()};
 $('#lblT').oninput=()=>lblTouched=true;
 $('#preset').onclick=()=>{if(wr_(BKEY,brand()))toast('Brand preset saved on this device')};
 function toast(t,fn,lab,ms){const e=$('#toast');e.textContent=t;if(fn){const b=document.createElement('button');b.textContent=lab||'Undo';b.style.cssText='margin-left:14px;min-height:44px;padding:0 8px;background:none;border:0;color:var(--lime);font-weight:600';b.onclick=()=>{fn();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,ms||(fn?6000:2600))}

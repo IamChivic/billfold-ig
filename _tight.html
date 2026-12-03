@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/app.css">
+<style>html,body{margin:0;background:#fff}.doc{position:static;transform:none;box-shadow:none;margin:0 auto}</style>
+</head><body><article class="doc t-min" id="doc" data-pos="left" data-paper="a4">
+   <div class="dh"><div class="logo" id="logo">A&amp;F</div>
+    <div class="co"><b data-o="from"></b><span data-o="fromAddr"></span>
+<span data-o="fromMail"></span> · <span data-o="fromTel"></span>
+<span data-o="taxId"></span></div></div>
+   <div class="dt"><h2 id="dTitle">Invoice</h2>
+    <dl class="meta"><dt>Number</dt><dd data-o="num"></dd><dt>Issued</dt><dd id="oD1"></dd>
+     <dt class="r-due" id="lD2">Due</dt><dd class="r-due" id="oD2"></dd><dt id="lSt">Status</dt><dd><span class="st" id="oSt">Sent</span></dd></dl></div>
+   <div class="bt"><small id="lBill">Bill to</small><b data-o="to"></b><span data-o="toAddr"></span>
+<span data-o="toMail"></span></div>
+   <table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Amount</th></tr></thead><tbody id="dRows"></tbody><tfoot class="run"><tr><td colspan="4"><span id="runId"></span></td></tr></tfoot></table>
+   <div class="tots"><div><span>Subtotal</span><span id="tS"></span></div><div class="r-disc"><span>Discount</span><span id="tD"></span></div><div class="r-tax"><span id="tTL"></span><span id="tT"></span></div><div class="r-ship"><span>Shipping</span><span id="tH"></span></div><div class="g"><span id="tGL">Total due</span><span id="tG"></span></div></div>
+   <div class="blk r-pay"><small id="lPay">Payment details</small><span data-o="pay"></span></div>
+   <div class="blk r-notes"><small>Notes</small><span data-o="notes"></span></div>
+   <div class="sig"><div class="sig-mark"><img id="sigI" alt="" hidden><i id="sigN"></i></div><span class="sig-line"></span><small class="sig-cap">Authorised signature</small></div>
+   <footer data-o="foot"></footer>
+  </article>
+<script>
+const $=s=>document.querySelector(s);
+const set=(s,v)=>document.querySelectorAll('[data-o="'+s+'"]').forEach(e=>e.textContent=v);
+set('from','Alder & Finch Studio');set('fromAddr','48 Marlow Street\nPortland, OR 97205');
+set('fromMail','hello@alderfinch.studio');set('fromTel','+1 503 555 0142');set('taxId','EIN 84-1207733');
+set('to','Northline Coffee Roasters');set('toAddr','1190 Harbor Avenue\nSeattle, WA 98134');set('toMail','accounts@northline.coffee');
+set('num','INV-0042');set('pay','Bank: Cascade Credit Union\nAccount name: Alder & Finch Studio');
+set('notes','Payment due within 14 days.');set('foot','Thank you for your business.');
+$('#oD1').textContent='2 Dec 2026';$('#oD2').textContent='16 Dec 2026';
+$('#tS').textContent='$2,860.00';$('#tT').textContent='$228.80';$('#tTL').textContent='Sales tax (8%)';$('#tG').textContent='$3,088.80';
+$('#tD').parentNode.classList.add('z');$('#tH').parentNode.classList.add('z');
+$('#sigN').textContent='Maren Alder';$('#runId').textContent='INV-0042 \u00b7 Alder & Finch Studio';
+let h='';for(let k=1;k<=6;k++)h+='<tr><td>Design revision pass '+k+'</td><td class="n">2</td><td class="n">$150.00</td><td class="n">$300.00</td></tr>';
+$('#dRows').innerHTML=h;
+/* Pagination model, calibrated against real PDFs on both papers. Once the items
+   table spans pages, the repeating thead and the running strip eat into every
+   continuation page, so capacity per page is ~1060px whatever the sheet — 26
+   measured A4 and Letter documents all agree (2 sheets up to 2120px, 3 from
+   2188px). A document shorter than its sheet is always one page. */
+const SHEET_CAP=1060,sheetH=()=>$('#doc').dataset.paper==='letter'?1056:1123;
+const pagesOf=h=>h<=sheetH()?1:Math.ceil(h/SHEET_CAP);
+/* Try the .tight spacing; keep it only when it actually removes a page, so a
+   document that genuinely needs two pages keeps its comfortable spacing. */
+function fitToSheet(){const d=$('#doc'),note=$('#fitNote');if(!note)return;
+ if(!d.offsetHeight)return;                          /* preview hidden: nothing to measure */
+ /* measure the untightened height first, or a second call would see the tightened
+    one, decide the document already fits, and undo its own change */
+ d.classList.remove('tight');
+ const base=pagesOf(d.offsetHeight);
+ if(base<2){note.hidden=true;note.textContent='';return}
+ d.classList.add('tight');
+ const after=pagesOf(d.offsetHeight);
+ if(after<base){note.hidden=false;
+  note.textContent='Spacing tightened to keep this on '+after+' page'+(after>1?'s':'')+'.';return}
+ d.classList.remove('tight');note.hidden=true;note.textContent=''}
+
+document.fonts.ready.then(()=>{fitToSheet();
+  document.title=(document.querySelector('#doc').classList.contains('tight')?'TIGHT ':'loose ')+Math.round(document.querySelector('#doc').offsetHeight)+'px';});
+</script></body></html>

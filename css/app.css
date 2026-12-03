@@ -182,6 +182,84 @@ canvas{width:100%;height:110px;border:1px dashed #7d8c73;border-radius:12px;back
 .sig-line{display:block;border-top:1px solid #8a9283}
 .sig-cap{display:block;padding-top:5px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.02em}
 .doc footer{margin-top:auto;padding-top:28px;text-align:center;font-size:11.5px;color:#6b7365}
+/* "Tight spacing": shave ~90px of vertical air so a document that overflows a
+   sheet by a few rows lands on the page instead of printing a near-empty second
+   one. Driven by the Tight spacing switch, not guessed at: the sheet min-height
+   and the running strip interact in ways that make automatic fitting wrong at
+   the boundary (see the README). */
+.doc.tight{padding-bottom:20px}
+.doc.tight .dh{padding-bottom:14px}
+.doc.tight .dt{margin-bottom:14px}
+.doc.tight .tots{margin-top:10px}
+.doc.tight .blk{margin-top:14px}
+.doc.tight .sig{margin-top:16px}
+.doc.tight footer{padding-top:16px}
+.doc.tight th{padding:6px 6px}
+.doc.tight td{padding:8px 6px}
+/* sticky bar */
+.bar{position:sticky;bottom:0;z-index:10;display:flex;align-items:center;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px)) 20px;background:var(--forest);color:#fff;border-radius:24px 24px 0 0}
+.bar .tot{flex:1;line-height:1.15}
+.bar small{display:block;font-size:12px;opacity:.8}
+.bar b{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bar .btn.o{border-color:#fff;color:#fff;padding:0 16px}
+.foot{margin:14px 20px 24px;text-align:center;font-size:13px;color:var(--mute)}
+/* preview pane */
+.acts{display:flex;gap:8px;flex-wrap:wrap;padding:4px 12px 12px}
+.acts .btn{flex:1;min-width:calc(50% - 4px)}
+.stage{overflow:auto;padding:0 12px 24px;touch-action:pan-x pan-y pinch-zoom}
+.sizer{margin:0 auto;position:relative}
+/* document */
+.doc{position:absolute;left:0;top:0;transform-origin:0 0;width:794px;min-height:1123px;background:#fff;color:#1a1c18;padding:56px 56px 40px;font:400 14px/1.5 var(--docfont);box-shadow:0 2px 16px rgba(14,15,12,.15);display:flex;flex-direction:column}
+.doc[data-paper=letter]{width:816px;min-height:1056px}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:24px}
+.dh .co{text-align:right;white-space:pre-line;font-size:12.5px;color:#4a5145}
+.dh .co b{display:block;font-size:17px;color:#1a1c18}
+.logo{width:var(--logo);height:var(--logo);border-radius:12px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:calc(var(--logo)*.36);overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.doc.h-logo .logo{display:none}
+.doc.h-logo:not([data-pos=center]) .dh{justify-content:flex-end}
+.doc.h-logo[data-pos=right] .dh{justify-content:flex-start}
+.doc.h-logo[data-pos=center] .dh{justify-content:center}
+.doc[data-pos=center] .dh{flex-direction:column;align-items:center;text-align:center}
+.doc[data-pos=center] .co{text-align:center}
+.doc[data-pos=right] .dh{flex-direction:row-reverse}
+.doc[data-pos=right] .co{text-align:left}
+.dt{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+.dt h2{margin:0;font-size:36px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--accent)}
+.meta{display:grid;grid-template-columns:auto auto;gap:2px 18px;font-size:12.5px}
+.meta dt{color:#6b7365}.meta dd{margin:0;font-weight:600;text-align:right}
+.st{display:inline-block;padding:1px 10px;border-radius:99px;background:var(--accent);color:var(--on);font-size:11px;font-weight:600}
+.bt{margin-bottom:24px;white-space:pre-line;font-size:12.5px;color:#4a5145}
+.bt b{display:block;font-size:15px;color:#1a1c18}
+.bt small{display:block;color:#6b7365;font-size:11.5px;font-weight:600;margin-bottom:2px}
+.doc table{width:100%;border-collapse:collapse}
+.doc th{text-align:left;font-size:11.5px;color:var(--accent);border-bottom:2px solid var(--accent);padding:8px 6px}
+.doc td{padding:10px 6px;border-bottom:1px solid #e6e9e2;vertical-align:top}
+.doc .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tots{margin:16px 0 0 auto;width:290px;font-size:13px}
+.tots div{display:flex;justify-content:space-between;padding:4px 6px}
+.tots .g{margin-top:6px;padding:10px 8px;font-size:18px;font-weight:800;background:var(--accent);color:var(--on);border-radius:8px}
+.blk{margin-top:22px;font-size:12.5px;white-space:pre-line}
+.blk small{display:block;font-weight:600;color:var(--accent);font-size:11.5px;margin-bottom:2px}
+/* signature: the mark sits above the rule, the caption below it */
+.sig{margin:26px 0 0 auto;width:min(320px,100%);font-size:11.5px;color:#6b7365}
+.sig-mark{min-height:46px;display:flex;align-items:flex-end;justify-content:center;padding:0 8px 2px}
+.sig-mark img{display:block;max-width:100%;max-height:56px;width:auto;height:auto;object-fit:contain}
+.sig-mark i{display:block;max-width:100%;font:italic 400 24px/1.15 var(--serif);color:#1a1c18;text-align:center;overflow-wrap:break-word}
+.sig-line{display:block;border-top:1px solid #8a9283}
+.sig-cap{display:block;padding-top:5px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.02em}
+.doc footer{margin-top:auto;padding-top:28px;text-align:center;font-size:11.5px;color:#6b7365}
+/* applied by fitToSheet() when a document would otherwise spill a sliver of content
+   onto a fresh sheet: shave ~90px of vertical air so it lands on the page instead */
+.doc.tight{padding-bottom:20px}
+.doc.tight .dh{padding-bottom:14px}
+.doc.tight .dt{margin-bottom:14px}
+.doc.tight .tots{margin-top:10px}
+.doc.tight .blk{margin-top:14px}
+.doc.tight .sig{margin-top:16px}
+.doc.tight footer{padding-top:16px}
+.doc.tight th{padding:6px 6px}
+.doc.tight td{padding:8px 6px}
 /* running strip: repeats at the foot of every printed page, never on screen */
 .doc tfoot{display:none}
 /* template variants */
