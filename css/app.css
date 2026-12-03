@@ -55,6 +55,12 @@ body[data-view=saved] #saved{display:block}
 .f{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
 .f input,.f select,.f textarea,.row input{width:100%;max-width:100%;min-width:0;min-height:48px;padding:10px 14px;border:1px solid #aab8a0;border-radius:12px;background:#fff;color:var(--ink);font-weight:400;font-size:16px}
 .f textarea{min-height:76px;resize:vertical}
+/* range inputs sit inside .f labels, so undo the field chrome */
+.f input[type=range]{min-height:32px;padding:0;border:0;background:none;accent-color:var(--forest)}
+.f .rowb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.f .rowb .hint{margin-left:auto}
+.f output{float:right;font-weight:700;color:var(--forest);font-variant-numeric:tabular-nums}
+.f .legend+.hint{margin-top:-2px}
 /* placeholders are hints, not values: muted, and lighter still while focused */
 .f input::placeholder,.f textarea::placeholder,.row input::placeholder{color:#9aa694;font-weight:400;opacity:1}
 .f input:focus::placeholder,.f textarea:focus::placeholder,.row input:focus::placeholder{color:#bcc6b6}
@@ -147,12 +153,31 @@ canvas{width:100%;height:110px;border:1px dashed #7d8c73;border-radius:12px;back
 .dh{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:24px}
 .dh .co{text-align:right;white-space:pre-line;font-size:12.5px;color:#4a5145}
 .dh .co b{display:block;font-size:17px;color:#1a1c18}
-.logo{width:var(--logo);height:var(--logo);border-radius:12px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:calc(var(--logo)*.36);overflow:hidden}
+.logo{width:var(--logo);height:var(--logo);border-radius:12px;background:none;color:var(--on);display:grid;place-items:center;font-weight:800;overflow:hidden}
 .logo img{width:100%;height:100%;object-fit:contain}
-.doc.h-logo .logo{display:none}
-.doc.h-logo:not([data-pos=center]) .dh{justify-content:flex-end}
-.doc.h-logo[data-pos=right] .dh{justify-content:flex-start}
-.doc.h-logo[data-pos=center] .dh{justify-content:center}
+/* no logo uploaded means no box at all: the position stays blank rather than
+   printing a stand-in mark the user never chose */
+.logo:empty,.doc.no-logo .logo,.doc.h-logo .logo{display:none}
+.doc.no-logo:not([data-pos=center]) .dh,.doc.h-logo:not([data-pos=center]) .dh{justify-content:flex-end}
+.doc.no-logo[data-pos=right] .dh,.doc.h-logo[data-pos=right] .dh{justify-content:flex-start}
+.doc.no-logo[data-pos=center] .dh,.doc.h-logo[data-pos=center] .dh{justify-content:center}
+/* watermark layer: behind the content, never over it */
+.wm{position:absolute;inset:0;z-index:0;display:grid;place-items:center;overflow:hidden;pointer-events:none;
+ opacity:var(--wm-op,.12);background-repeat:repeat;background-position:center;background-size:auto}
+.wm:not([data-on]){display:none}
+.wm img{width:var(--wm-sz,55%);max-width:100%;max-height:70%;height:auto;object-fit:contain;filter:grayscale(1)}
+.wm[data-pos=top]{align-items:start;padding-top:9%}
+.wm[data-pos=bottom]{align-items:end;padding-bottom:9%}
+.wm[data-pos=tile]{display:block;background-size:var(--wm-sz,25%) auto}
+.wm[data-pos=tile] img{display:none}
+/* the content paints above the watermark without moving */
+.doc>*:not(.wm){position:relative;z-index:1}
+/* payment links, printed under the payment details */
+.pays{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pays:empty{display:none}
+.pays a{display:grid;gap:1px;max-width:100%;padding:6px 12px;border:1px solid var(--accent);border-radius:10px;color:var(--accent);text-decoration:none}
+.pays b{font-size:12.5px;font-weight:700;line-height:1.2}
+.pays small{font-size:10.5px;color:var(--mute);word-break:break-all;line-height:1.2}
 .doc[data-pos=center] .dh{flex-direction:column;align-items:center;text-align:center}
 .doc[data-pos=center] .co{text-align:center}
 .doc[data-pos=right] .dh{flex-direction:row-reverse}
@@ -196,70 +221,6 @@ canvas{width:100%;height:110px;border:1px dashed #7d8c73;border-radius:12px;back
 .doc.tight footer{padding-top:16px}
 .doc.tight th{padding:6px 6px}
 .doc.tight td{padding:8px 6px}
-/* sticky bar */
-.bar{position:sticky;bottom:0;z-index:10;display:flex;align-items:center;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px)) 20px;background:var(--forest);color:#fff;border-radius:24px 24px 0 0}
-.bar .tot{flex:1;line-height:1.15}
-.bar small{display:block;font-size:12px;opacity:.8}
-.bar b{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.bar .btn.o{border-color:#fff;color:#fff;padding:0 16px}
-.foot{margin:14px 20px 24px;text-align:center;font-size:13px;color:var(--mute)}
-/* preview pane */
-.acts{display:flex;gap:8px;flex-wrap:wrap;padding:4px 12px 12px}
-.acts .btn{flex:1;min-width:calc(50% - 4px)}
-.stage{overflow:auto;padding:0 12px 24px;touch-action:pan-x pan-y pinch-zoom}
-.sizer{margin:0 auto;position:relative}
-/* document */
-.doc{position:absolute;left:0;top:0;transform-origin:0 0;width:794px;min-height:1123px;background:#fff;color:#1a1c18;padding:56px 56px 40px;font:400 14px/1.5 var(--docfont);box-shadow:0 2px 16px rgba(14,15,12,.15);display:flex;flex-direction:column}
-.doc[data-paper=letter]{width:816px;min-height:1056px}
-.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:24px}
-.dh .co{text-align:right;white-space:pre-line;font-size:12.5px;color:#4a5145}
-.dh .co b{display:block;font-size:17px;color:#1a1c18}
-.logo{width:var(--logo);height:var(--logo);border-radius:12px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:calc(var(--logo)*.36);overflow:hidden}
-.logo img{width:100%;height:100%;object-fit:contain}
-.doc.h-logo .logo{display:none}
-.doc.h-logo:not([data-pos=center]) .dh{justify-content:flex-end}
-.doc.h-logo[data-pos=right] .dh{justify-content:flex-start}
-.doc.h-logo[data-pos=center] .dh{justify-content:center}
-.doc[data-pos=center] .dh{flex-direction:column;align-items:center;text-align:center}
-.doc[data-pos=center] .co{text-align:center}
-.doc[data-pos=right] .dh{flex-direction:row-reverse}
-.doc[data-pos=right] .co{text-align:left}
-.dt{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
-.dt h2{margin:0;font-size:36px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--accent)}
-.meta{display:grid;grid-template-columns:auto auto;gap:2px 18px;font-size:12.5px}
-.meta dt{color:#6b7365}.meta dd{margin:0;font-weight:600;text-align:right}
-.st{display:inline-block;padding:1px 10px;border-radius:99px;background:var(--accent);color:var(--on);font-size:11px;font-weight:600}
-.bt{margin-bottom:24px;white-space:pre-line;font-size:12.5px;color:#4a5145}
-.bt b{display:block;font-size:15px;color:#1a1c18}
-.bt small{display:block;color:#6b7365;font-size:11.5px;font-weight:600;margin-bottom:2px}
-.doc table{width:100%;border-collapse:collapse}
-.doc th{text-align:left;font-size:11.5px;color:var(--accent);border-bottom:2px solid var(--accent);padding:8px 6px}
-.doc td{padding:10px 6px;border-bottom:1px solid #e6e9e2;vertical-align:top}
-.doc .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tots{margin:16px 0 0 auto;width:290px;font-size:13px}
-.tots div{display:flex;justify-content:space-between;padding:4px 6px}
-.tots .g{margin-top:6px;padding:10px 8px;font-size:18px;font-weight:800;background:var(--accent);color:var(--on);border-radius:8px}
-.blk{margin-top:22px;font-size:12.5px;white-space:pre-line}
-.blk small{display:block;font-weight:600;color:var(--accent);font-size:11.5px;margin-bottom:2px}
-/* signature: the mark sits above the rule, the caption below it */
-.sig{margin:26px 0 0 auto;width:min(320px,100%);font-size:11.5px;color:#6b7365}
-.sig-mark{min-height:46px;display:flex;align-items:flex-end;justify-content:center;padding:0 8px 2px}
-.sig-mark img{display:block;max-width:100%;max-height:56px;width:auto;height:auto;object-fit:contain}
-.sig-mark i{display:block;max-width:100%;font:italic 400 24px/1.15 var(--serif);color:#1a1c18;text-align:center;overflow-wrap:break-word}
-.sig-line{display:block;border-top:1px solid #8a9283}
-.sig-cap{display:block;padding-top:5px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.02em}
-.doc footer{margin-top:auto;padding-top:28px;text-align:center;font-size:11.5px;color:#6b7365}
-/* applied by fitToSheet() when a document would otherwise spill a sliver of content
-   onto a fresh sheet: shave ~90px of vertical air so it lands on the page instead */
-.doc.tight{padding-bottom:20px}
-.doc.tight .dh{padding-bottom:14px}
-.doc.tight .dt{margin-bottom:14px}
-.doc.tight .tots{margin-top:10px}
-.doc.tight .blk{margin-top:14px}
-.doc.tight .sig{margin-top:16px}
-.doc.tight footer{padding-top:16px}
-.doc.tight th{padding:6px 6px}
-.doc.tight td{padding:8px 6px}
 /* running strip: repeats at the foot of every printed page, never on screen */
 .doc tfoot{display:none}
 /* template variants */
@@ -276,9 +237,36 @@ canvas{width:100%;height:110px;border:1px dashed #7d8c73;border-radius:12px;back
 .doc.t-compact td{padding:5px 6px}
 .doc.t-compact .dh{padding-bottom:14px}
 .doc.t-min .dt h2{font-weight:400;letter-spacing:-.02em}
+/* Ledger: ruled and serif, no filled blocks, a double rule over the total */
+.doc.t-ledger{font-family:var(--serif)}
+.doc.t-ledger .dh{padding:0 0 10px;border-bottom:1.5px solid var(--accent)}
+.doc.t-ledger .co b{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.doc.t-ledger .dt h2{font-size:30px;letter-spacing:.01em;font-weight:600}
+.doc.t-ledger th{color:var(--ink);border-bottom:1.5px solid var(--ink);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
+.doc.t-ledger td{border-bottom:1px solid #dfe3d9}
+.doc.t-ledger .st{background:none;color:var(--accent);border:1px solid var(--accent);border-radius:2px}
+.doc.t-ledger .tots .g{margin-top:6px;padding:10px 6px;background:none;color:var(--ink);border-top:3px double var(--ink);border-radius:0;font-family:var(--serif)}
+/* Frame: a border around the sheet, title centred */
+.doc.t-frame .dh{justify-content:center;text-align:center}
+.doc.t-frame .co{text-align:center}
+.doc.t-frame .dt{flex-direction:column;align-items:center;text-align:center;gap:8px}
+.doc.t-frame .dt h2{font-size:30px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.doc.t-frame::before{content:"";position:absolute;inset:18px;border:1.5px solid var(--accent);border-radius:3px;pointer-events:none}
+/* Split: an accent rail on the header, totals ruled off full width */
+.doc.t-split .dh{position:relative;padding-left:24px}
+.doc.t-split .dh::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:6px;border-radius:3px;background:var(--accent)}
+.doc.t-split .co b{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.doc.t-split .dt h2{font-size:42px;letter-spacing:-.04em}
+.doc.t-split .tots{width:100%;padding-top:8px;border-top:2px solid var(--accent)}
+.doc.t-split .tots .g{background:none;color:var(--accent);border-radius:0;font-size:21px;font-weight:800}
+/* Stripe: a full-height accent edge and zebra rows */
+.doc.t-stripe{border-left:10px solid var(--accent);padding-left:46px}
+.doc.t-stripe th{background:var(--tonal);border-bottom:0;padding:10px 8px}
+.doc.t-stripe tbody td{border-bottom:0}
+.doc.t-stripe tbody tr:nth-child(even) td{background:var(--tonal)}
 .doc.t-min th{border-bottom-width:1px}
 /* hide toggles */
-.doc.h-tax .r-tax,.doc.h-disc .r-disc,.doc.h-ship .r-ship,.doc.h-due .r-due,.doc.h-sig .sig,.doc.h-notes .r-notes,.doc.h-pay .r-pay{display:none}
+.doc.h-tax .r-tax,.doc.h-disc .r-disc,.doc.h-ship .r-ship,.doc.h-due .r-due,.doc.h-sig .sig,.doc.h-notes .r-notes,.doc.h-pay .r-pay,.doc.h-wm .wm,.doc.h-links .r-links{display:none}
 .doc .z{display:none}
 body[data-mode=invoice] .rec,body[data-mode=receipt] .inv{display:none}
 /* sheet */
@@ -295,6 +283,11 @@ body[data-mode=invoice] .rec,body[data-mode=receipt] .inv{display:none}
 .tpl i::before{content:"";position:absolute;left:14%;right:14%;top:12%;height:10%;background:var(--accent);opacity:.9}
 .tpl i::after{content:"";position:absolute;left:14%;right:14%;top:40%;height:36%;background:repeating-linear-gradient(#cdd5c6 0 2px,transparent 2px 7px)}
 .tpl .b::before{left:0;right:0;top:0;height:28%}.tpl .c::before{height:5%;border-bottom:3px double}.tpl .k::after{top:28%;height:60%;background:repeating-linear-gradient(#cdd5c6 0 1px,transparent 1px 4px)}.tpl .m::before{height:3%;background:#1a1c18}
+.tpl .l::before{left:0;right:0;top:0;height:4%;opacity:1}
+.tpl .l::after{top:24%;height:54%;background:repeating-linear-gradient(#cdd5c6 0 1px,transparent 1px 6px)}
+.tpl .f::before{left:9%;right:9%;top:6%;height:88%;background:none;border:2px solid var(--accent);opacity:1}
+.tpl .s::before{left:8%;right:auto;top:8%;bottom:8%;height:auto;width:8%;border-radius:2px;opacity:1}
+.tpl .r::before{left:0;right:auto;top:0;bottom:0;height:auto;width:10%;border-radius:0;opacity:1}
 .tpl input:checked+i{outline:3px solid var(--forest);border-color:var(--forest)}
 .tpl input:focus-visible+i{outline:3px solid var(--forest)}
 .sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -319,6 +312,10 @@ body[data-mode=invoice] .rec,body[data-mode=receipt] .inv{display:none}
 .li .ac{grid-column:1/-1;display:flex;gap:8px;margin-top:10px}
 .empty{padding:28px 16px;text-align:center;color:var(--mute)}
 #saved.drop{outline:3px dashed var(--forest);outline-offset:-8px;border-radius:24px;background:var(--tonal)}
+.confirm{background:#fff;border-radius:20px;padding:16px 18px;margin-bottom:12px;border:2px solid var(--forest)}
+.confirm b{display:block;font-size:16px;margin-bottom:6px}
+.confirm .hint{margin:0 0 12px}
+.confirm .rowb{display:flex;gap:8px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;z-index:60}
 /* desktop */
 @media(min-width:1024px){
@@ -347,6 +344,10 @@ body[data-mode=invoice] .rec,body[data-mode=receipt] .inv{display:none}
  .doc{position:static!important;transform:none!important;width:100%!important;min-height:1120px!important;box-shadow:none}
  .doc[data-paper=letter]{min-height:1054px!important}
  .doc,.doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ /* a fixed layer repeats on every printed page, unlike an absolutely positioned
+    one, so the watermark is not stranded on page 1 */
+ .wm{position:fixed!important;inset:0;z-index:0}
+ .doc.t-frame::before{position:fixed;inset:0;left:0;right:0;top:0;bottom:0}
  /* pagination: the column labels and the strip repeat on every page, and nothing
     that reads as one block is allowed to straddle a break */
  thead{display:table-header-group}

@@ -63,6 +63,9 @@ function render(){
  $('#lD2').textContent=rec?'Paid on':'Due';if(rec)$('#oD2').textContent=fd($('#d3').value);
  $('#lSt').textContent=rec?'Method':'Status';$('#oSt').textContent=rec?$('input[name=pm]:checked').value:$('input[name=st]:checked').value;
  $('#lBill').textContent=rec?'Received from':'Bill to';$('#tGL').textContent=rec?'Total paid':'Total due';
+ /* the logo slot is empty until something is uploaded: no placeholder ever prints */
+ $('#doc').classList.toggle('no-logo',!$('#logo img'));
+ paintWm();paintLinks();
  $('#lD2').classList.remove('r-due');$('#oD2').classList.remove('r-due');
  if(!rec){$('#lD2').classList.add('r-due');$('#oD2').classList.add('r-due')}
  $('#lPay').textContent=rec?'Paid with':'Payment details';
@@ -72,6 +75,30 @@ function render(){
  autoSave();
  fit();
 }
+/* Watermark. The opaque-looking layer is one absolutely positioned element behind
+   everything (see .wm in the CSS); print switches it to position:fixed so the mark
+   repeats on every page instead of only the first. Opacity, size and placement are
+   plain numbers, so they ride along in the document snapshot and the brand preset. */
+function paintWm(){const w=$('#wm'),op=$('#wmOp'),sz=$('#wmSz'),pos=$('#wmPos');if(!w||!op)return;
+ const src=w.querySelector('img');
+ w.toggleAttribute('data-on',!!src);
+ w.dataset.pos=pos.value;
+ w.style.setProperty('--wm-op',String(nv(op.value,0,100)/100));
+ w.style.setProperty('--wm-sz',nv(sz.value,10,100)+'%');
+ /* the tiled variant paints through background-image, the others through the <img> */
+ w.style.backgroundImage=pos.value==='tile'&&src?`url("${src.src}")`:'';
+ const v=$('#wmOpV'),z=$('#wmSzV');if(v)v.textContent=nv(op.value,0,100)+'%';if(z)z.textContent=nv(sz.value,10,100)+'%';
+ const n=$('#wmName');if(n)n.textContent=src?'Watermark set':'None'}
+/* Only http(s), mailto and tel become a live href. Anything else is flagged on the
+   field and left out of the document rather than written in as a clickable scheme. */
+const safeUrl=v=>{const s=String(v).trim();return /^(https?:\/\/|mailto:|tel:)/i.test(s)?s:''};
+function paintLinks(){const box=$('#pays');if(!box)return;const out=[];
+ [['payL','payU'],['pay2L','pay2U']].forEach(([lk,uk])=>{const f=$('#'+uk);if(!f)return;
+  const raw=f.value.trim(),url=safeUrl(raw),lab=($('#'+lk).value||'').trim();
+  markBad(f,!!raw&&!url);
+  if(!url)return;
+  out.push(`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><b>${esc(lab||url)}</b><small>${esc(url)}</small></a>`)});
+ box.innerHTML=out.join('')}
 /* A typed signature should read as one line above the rule, like a real one: shrink
    it to fit the block rather than letting it wrap to three lines, but never below 14px. */
 function fitSig(){const n=$('#sigN');if(!n)return;
@@ -149,8 +176,12 @@ rowsEl.addEventListener('keydown',e=>{const g=e.target.closest('.grip');if(!g||(
  const rw=g.closest('.rw');if(isLocked(rw))return toast('Unlock this item first — it is locked in place.');
  if(e.key==='ArrowUp'&&rw.previousElementSibling)rowsEl.insertBefore(rw,rw.previousElementSibling);else if(e.key==='ArrowDown'&&rw.nextElementSibling)rowsEl.insertBefore(rw.nextElementSibling,rw);rw.querySelector('.grip').focus();render()});
 /* logo */
-$('#logoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#logo').innerHTML=`<img alt="" src="${r.result}">`;autoSave()};r.readAsDataURL(f)};
-$('#logoRm').onclick=()=>$('#logo').textContent='A&F';
+$('#logoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#logo').innerHTML=`<img alt="" src="${r.result}">`;render()};r.readAsDataURL(f)};
+/* removing the logo empties the slot: the position stays blank, there is no placeholder */
+$('#logoRm').onclick=()=>{const i=$('#logo input,#logo img');if(i)i.remove();$('#logo').innerHTML='';render()};
+/* watermark controls */
+$('#wmIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#wm').innerHTML=`<img alt="" src="${r.result}">`;render()};r.readAsDataURL(f)};
+$('#wmRm').onclick=()=>{$('#wm').innerHTML='';render()};
 /* signature */
 const cv=$('#pad'),cx=cv.getContext('2d');let dr=false;
 function sizeCv(){const r=cv.getBoundingClientRect();if(!r.width||cv.width===Math.round(r.width*2))return;const keep=$('#sigI').hidden?null:$('#sigI').src;cv.width=Math.round(r.width*2);cv.height=Math.round(r.height*2);cx.setTransform(2,0,0,2,0,0);cx.lineWidth=2;cx.lineCap='round';if(keep){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,r.width,r.height);im.src=keep}}
@@ -198,7 +229,7 @@ $('#font').onchange=e=>document.documentElement.style.setProperty('--docfont',e.
 function segs(id,fn){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);fit()}}
 segs('#pos',v=>$('#doc').dataset.pos=v);segs('#lsz',v=>document.documentElement.style.setProperty('--logo',v));
 $('#paper').onchange=e=>{$('#doc').dataset.paper=e.target.value;fit()};
-const TG=[['logo','Logo'],['tight','Tight spacing'],['tax','Tax'],['disc','Discount'],['ship','Shipping'],['due','Due date'],['sig','Signature'],['notes','Notes'],['pay','Payment info']];
+const TG=[['logo','Logo'],['wm','Watermark'],['tight','Tight spacing'],['tax','Tax'],['disc','Discount'],['ship','Shipping'],['due','Due date'],['sig','Signature'],['notes','Notes'],['pay','Payment info'],['links','Payment links']];
 $('#tgs').innerHTML=TG.map(([k,l])=>`<label class="tg">${l}<input type="checkbox" role="switch" data-k="${k}" checked></label>`).join('');
 /* Tight spacing is a real switch, not one of the hide-<section> ones, so it gets a
    plain class rather than the inverted h-<key> form. */
@@ -218,12 +249,12 @@ function autoSave(){if(!ready)return;clearTimeout(asT);asT=setTimeout(()=>{if(!w
 const rd_=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}};
 const wr_=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){toast('Couldn’t save. Browser storage is full or blocked.');return false}};
 const store=()=>{const a=rd_(KEY);return Array.isArray(a)?a:[]};
-const els=()=>$$('#editor [data-b],#editor input[id]:not([type=file]):not(#sigT),#editor select[id],#sheet input[id],#sheet select[id]');
+const els=()=>$$('#editor [data-b],#editor input[id]:not([type=file]):not(#sigT),#editor select[id],#sheet input[id]:not([type=file]),#sheet select[id]');
 const key=e=>e.dataset.b?'b.'+e.dataset.b:e.id;
 const nextN=n=>/\d/.test(n)?n.replace(/(\d+)(?!.*\d)/,m=>String(+m+1).padStart(m.length,'0')):n+'-2';
 const okImg=v=>typeof v==='string'&&v.startsWith('data:image/');
 function snap(){const f={},rd={},tg={};els().forEach(e=>f[key(e)]=e.value);RD.forEach(n=>{const c=$(`input[name=${n}]:checked`);rd[n]=c?c.value:''});$$('#tgs input').forEach(i=>tg[i.dataset.k]=i.checked);
- return{mode,f,rd,tg,rows:$$('.row').map(r=>[r.querySelector('.d').value,r.querySelector('.q').value,r.querySelector('.p').value,isLocked(r.closest('.rw'))]),pos:$('#pos [aria-pressed=true]').dataset.v,lsz:$('#lsz [aria-pressed=true]').dataset.v,logo:$('#logo img')?$('#logo img').src:'',sig:{i:$('#sigI').hidden?'':$('#sigI').src,n:$('#sigN').textContent},nums:{...nums}}}
+ return{mode,f,rd,tg,rows:$$('.row').map(r=>[r.querySelector('.d').value,r.querySelector('.q').value,r.querySelector('.p').value,isLocked(r.closest('.rw'))]),pos:$('#pos [aria-pressed=true]').dataset.v,lsz:$('#lsz [aria-pressed=true]').dataset.v,logo:$('#logo img')?$('#logo img').src:'',wm:$('#wm img')?$('#wm img').src:'',sig:{i:$('#sigI').hidden?'':$('#sigI').src,n:$('#sigN').textContent},nums:{...nums}}}
 function load(s){try{
  if(s.mode==='invoice'||s.mode==='receipt')setMode(s.mode);
  const rd=s.rd||{},f=s.f||{};
@@ -231,7 +262,8 @@ function load(s){try{
  els().forEach(e=>{const v=f[key(e)];if(v==null)return;e.value=String(v);e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}))});
  if(s.tg)$$('#tgs input').forEach(i=>{i.checked=s.tg[i.dataset.k]!==false;i.dispatchEvent(new Event('change',{bubbles:true}))});
  if(Array.isArray(s.rows))$('#rows').innerHTML=s.rows.map(r=>rowT(esc(r[0]),esc(r[1]),esc(r[2]),r[3]===true)).join('');syncLockAll();
- if(typeof s.logo==='string'){const lg=$('#logo');if(okImg(s.logo))lg.innerHTML=`<img alt="" src="${esc(s.logo)}">`;else lg.textContent='A&F'}
+ if(typeof s.logo==='string'){const lg=$('#logo');if(okImg(s.logo))lg.innerHTML=`<img alt="" src="${esc(s.logo)}">`;else lg.innerHTML=''}
+ if(typeof s.wm==='string'){const w=$('#wm');if(okImg(s.wm))w.innerHTML=`<img alt="" src="${esc(s.wm)}">`;else w.innerHTML=''}
  if(s.sig){const im=okImg(s.sig.i)?s.sig.i:'',n=String(s.sig.n||'');if(im)$('#sigI').src=im;else $('#sigI').removeAttribute('src');$('#sigI').hidden=!im;$('#sigN').textContent=im?'':n;$('#sigT').value=im?'':n;cx.clearRect(0,0,cv.width,cv.height)}
  if(s.pos)$(`#pos [data-v="${s.pos}"]`).click();
  if(s.lsz)$(`#lsz [data-v="${s.lsz}"]`).click();
@@ -239,8 +271,8 @@ function load(s){try{
  if(s.mode==='invoice'||s.mode==='receipt'){const n0=s.f&&s.f['b.num'];if(typeof n0==='string'&&n0)nums[s.mode]=n0}
  lblTouched=!!(s.f&&typeof s.f.lblT==='string'&&s.f.lblT&&s.f.lblT!==(s.mode==='receipt'?'Receipt':'Invoice'));
  render();return true}catch(_){toast('That data couldn’t be read.');return false}}
-const BK=['b.from','b.fromAddr','b.fromMail','b.fromTel','b.taxId','lblT','cur','ccode','csym','cpos','hex','font','paper','dfmt','nfmt'];
-function brand(){const s=snap(),f={};BK.forEach(k=>{f[k]=s.f[k]});return{f,rd:{tp:s.rd.tp,sw:s.rd.sw},tg:s.tg,pos:s.pos,lsz:s.lsz,logo:s.logo}}
+const BK=['b.from','b.fromAddr','b.fromMail','b.fromTel','b.taxId','lblT','cur','ccode','csym','cpos','hex','font','paper','dfmt','nfmt','wmOp','wmSz','wmPos'];
+function brand(){const s=snap(),f={};BK.forEach(k=>{f[k]=s.f[k]});return{f,rd:{tp:s.rd.tp,sw:s.rd.sw},tg:s.tg,pos:s.pos,lsz:s.lsz,logo:s.logo,wm:s.wm}}
 function saveCur(){const s=snap(),a=store(),n=s.f['b.num'],i=a.findIndex(x=>x.n===n&&x.s&&x.s.mode===s.mode);
  const rec={id:i>=0?a[i].id:Date.now().toString(36),n,c:s.f['b.to'],ts:money(lastTot),d:s.f.d1,k:s.mode==='receipt'?'Receipt':(s.rd.st||'Draft'),s};
  if(i>=0)a[i]=rec;else a.unshift(rec);if(wr_(KEY,a)){list();toast(i>=0?'Updated '+n:'Saved '+n+' on this device')}}
@@ -280,6 +312,16 @@ $('#impIn').onchange=e=>{const f=e.target.files[0];e.target.value='';importFile(
  sv.addEventListener('dragleave',()=>sv.classList.remove('drop'));
  sv.addEventListener('drop',e=>{e.preventDefault();sv.classList.remove('drop');importFile(e.dataTransfer.files&&e.dataTransfer.files[0])})}
 $('#saveCur').onclick=saveCur;$('#menuSave').onclick=()=>{$('#menu').hidden=true;saveCur()};
+/* Clear all data. Two taps, because there is no server and therefore no copy to
+   restore from. ready=false first so the debounced autosave cannot write the
+   document back on its way out, then every Billfold key is removed. */
+$('#clr').onclick=()=>{$('#clrBox').hidden=false;$('#clr').hidden=true;$('#clrYes').focus()};
+$('#clrNo').onclick=()=>{$('#clrBox').hidden=true;$('#clr').hidden=false;$('#clr').focus()};
+$('#clrYes').onclick=()=>{
+ ready=false;clearTimeout(asT);
+ [KEY,BKEY,DKEY,'billfold.tip','billfold.install'].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});
+ toast('Everything cleared from this device.');
+ setTimeout(()=>location.reload(),600)};
 $('#cur').addEventListener('change',()=>{$('#ccBox').hidden=$('#cur').value!=='CUSTOM'});
 /* install prompt and offline shell */
 let deferredPrompt=null;

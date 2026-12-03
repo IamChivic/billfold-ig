@@ -120,6 +120,15 @@ Seattle, WA 98134</textarea></label>
    <label class="f">Bank details or instructions<textarea data-b="pay">Bank: Cascade Credit Union
 Account name: Alder &amp; Finch Studio
 Routing 323274567 · Account 00481726</textarea></label>
+   <div class="two">
+    <label class="f">Link label<input id="payL" value="Pay online" autocomplete="off"></label>
+    <label class="f">Link URL<input id="payU" inputmode="url" placeholder="https://…" autocomplete="off" spellcheck="false"></label>
+   </div>
+   <div class="two">
+    <label class="f">Second link label<input id="pay2L" placeholder="Optional" autocomplete="off"></label>
+    <label class="f">Second link URL<input id="pay2U" inputmode="url" placeholder="https://…" autocomplete="off" spellcheck="false"></label>
+   </div>
+   <p class="hint">http(s), mailto and tel only. Links stay clickable in the downloaded PDF, and the address prints under each label so a paper copy still tells the client where to pay.</p>
    <div class="rec"><div class="legend">Payment method</div>
     <div class="chips" id="method" role="radiogroup" aria-label="Payment method"><label><input type="radio" name="pm" value="Cash"><span>Cash</span></label><label><input type="radio" name="pm" value="Card" checked><span>Card</span></label><label><input type="radio" name="pm" value="Bank transfer"><span>Bank transfer</span></label><label><input type="radio" name="pm" value="Other"><span>Other</span></label></div>
    </div>
@@ -162,7 +171,8 @@ Routing 323274567 · Account 00481726</textarea></label>
 <p class="hint printless" style="padding:0 12px 10px">In the print dialog keep <b>Margins: None</b> and untick <b>Headers and footers</b> — that is what keeps the web address and date off the page.</p>
  <div class="stage" id="stage"><div class="sizer" id="sizer">
   <article class="doc t-min" id="doc" data-pos="left" data-paper="a4">
-   <div class="dh"><div class="logo" id="logo">A&amp;F</div>
+   <div class="wm" id="wm" aria-hidden="true"></div>
+   <div class="dh"><div class="logo" id="logo"></div>
     <div class="co"><b data-o="from"></b><span data-o="fromAddr"></span>
 <span data-o="fromMail"></span> · <span data-o="fromTel"></span>
 <span data-o="taxId"></span></div></div>
@@ -174,6 +184,7 @@ Routing 323274567 · Account 00481726</textarea></label>
    <table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Amount</th></tr></thead><tbody id="dRows"></tbody><tfoot class="run"><tr><td colspan="4"><span id="runId"></span></td></tr></tfoot></table>
    <div class="tots"><div><span>Subtotal</span><span id="tS"></span></div><div class="r-disc"><span>Discount</span><span id="tD"></span></div><div class="r-tax"><span id="tTL"></span><span id="tT"></span></div><div class="r-ship"><span>Shipping</span><span id="tH"></span></div><div class="g"><span id="tGL">Total due</span><span id="tG"></span></div></div>
    <div class="blk r-pay"><small id="lPay">Payment details</small><span data-o="pay"></span></div>
+   <div class="pays r-links" id="pays"></div>
    <div class="blk r-notes"><small>Notes</small><span data-o="notes"></span></div>
    <div class="sig"><div class="sig-mark"><img id="sigI" alt="" hidden><i id="sigN"></i></div><span class="sig-line"></span><small class="sig-cap">Authorised signature</small></div>
    <footer data-o="foot"></footer>
@@ -187,6 +198,12 @@ Routing 323274567 · Account 00481726</textarea></label>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
   <button class="btn s" id="saveCur">Save current document</button><button class="btn t s" id="exp">Export all as JSON</button><button class="btn t s" id="imp">Import JSON</button><input type="file" id="impIn" accept="application/json,.json" class="sr" aria-label="Choose a Billfold backup file">
   <button class="btn o s" data-go="edit" style="margin-left:auto">Back to editor</button>
+  <button class="btn o s" id="clr">Clear all data</button>
+ </div>
+ <div class="confirm" id="clrBox" hidden>
+  <b>Clear everything stored on this device?</b>
+  <p class="hint">This removes the document you are editing, every saved document, your brand preset, logo, watermark and signature. Nothing is stored anywhere else, so there is no copy to restore — export a backup first if you want one.</p>
+  <div class="rowb"><button class="btn s" id="clrYes" type="button">Delete everything</button><button class="btn t s" id="clrNo" type="button">Keep my data</button></div>
  </div>
  <p class="hint printless" style="margin:0 0 14px">Export writes every saved document to one JSON file, and each card can export on its own. Import accepts a full backup or a single exported document, and you can drop a .json file anywhere on this page.</p>
  <div id="list"></div>
@@ -198,7 +215,7 @@ Routing 323274567 · Account 00481726</textarea></label>
  <h2>Customise</h2>
  <div class="in">
   <div><div class="legend">Template</div>
-   <div class="tpl" id="tpl" role="radiogroup" aria-label="Template"><label><input type="radio" name="tp" value="t-min" checked><i class="m"></i>Minimal</label><label><input type="radio" name="tp" value="t-classic"><i class="c"></i>Classic</label><label><input type="radio" name="tp" value="t-bold"><i class="b"></i>Bold</label><label><input type="radio" name="tp" value="t-compact"><i class="k"></i>Compact</label></div></div>
+   <div class="tpl" id="tpl" role="radiogroup" aria-label="Template"><label><input type="radio" name="tp" value="t-min" checked><i class="m"></i>Minimal</label><label><input type="radio" name="tp" value="t-classic"><i class="c"></i>Classic</label><label><input type="radio" name="tp" value="t-bold"><i class="b"></i>Bold</label><label><input type="radio" name="tp" value="t-compact"><i class="k"></i>Compact</label><label><input type="radio" name="tp" value="t-ledger"><i class="l"></i>Ledger</label><label><input type="radio" name="tp" value="t-frame"><i class="f"></i>Frame</label><label><input type="radio" name="tp" value="t-split"><i class="s"></i>Split</label><label><input type="radio" name="tp" value="t-stripe"><i class="r"></i>Stripe</label></div></div>
   <div><div class="legend">Accent colour</div>
    <div class="sw" id="sw" role="radiogroup" aria-label="Accent colour"></div>
    <label class="f" style="margin-top:10px">Custom hex<input class="hex" id="hex" value="#163300" maxlength="7" spellcheck="false"></label></div>
@@ -206,6 +223,15 @@ Routing 323274567 · Account 00481726</textarea></label>
   <div class="two">
    <div><div class="legend">Logo position</div><div class="seg sm" id="pos" role="group" aria-label="Logo position"><button data-v="left" aria-label="Left" aria-pressed="true">L</button><button data-v="center" aria-label="Center" aria-pressed="false">C</button><button data-v="right" aria-label="Right" aria-pressed="false">R</button></div></div>
    <div><div class="legend">Logo size</div><div class="seg sm" id="lsz" role="group" aria-label="Logo size"><button data-v="36px" aria-label="Small" aria-pressed="false">S</button><button data-v="48px" aria-label="Medium" aria-pressed="true">M</button><button data-v="72px" aria-label="Large" aria-pressed="false">L</button></div></div>
+  </div>
+  <div><div class="legend">Watermark</div>
+   <div class="rowb"><label class="btn t s">Upload watermark<input type="file" accept="image/*" id="wmIn" class="sr"></label><button class="btn o s" id="wmRm" type="button">Remove</button><span class="hint" id="wmName">None</span></div>
+   <label class="f" style="margin-top:12px"><span>Opacity <output id="wmOpV">12%</output></span><input type="range" id="wmOp" min="0" max="100" step="1" value="12"></label>
+   <div class="two" style="margin-top:10px">
+    <label class="f"><span>Size <output id="wmSzV">55%</output></span><input type="range" id="wmSz" min="10" max="100" step="1" value="55"></label>
+    <label class="f">Placement<select id="wmPos"><option value="center">Centred</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="tile">Tiled</option></select></label>
+   </div>
+   <p class="hint" style="margin-top:8px">The watermark sits behind the content, greyscaled, and repeats on every printed page. It is drawn on a layer the text never touches, so it cannot make an invoice harder to read.</p>
   </div>
  </div>
  <h3>Show on document</h3>

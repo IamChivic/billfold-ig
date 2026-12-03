@@ -21,11 +21,21 @@ via the browser's own print dialog, and it can put a drawn or typed signature on
   extra fee, rounded to 2 decimal places at every line and in the totals.
 - **Any currency** — USD, EUR, GBP, CAD, AUD, or a custom code and symbol before/after the
   amount, with a choice of number formats (`1,234.56`, `1.234,56`, `1 234,56`).
-- **Four templates** — Minimal, Classic, Bold, Compact — plus accent colour (swatches or
-  any hex), a sans/serif/mono document font, logo upload with position and size, and eight
-  show/hide switches for the parts you do not need — including the **logo itself**, so you
-  can print a plain letterhead. Turning the logo off also pulls the business block flush to
-  the right margin, so the header stays deliberate rather than showing an empty notch.
+- **Eight templates** — Minimal, Classic, Bold, Compact, Ledger, Frame, Split and Stripe —
+  plus accent colour (swatches or any hex), a sans/serif/mono document font, and ten
+  show/hide switches for the parts you do not need.
+- **An alternating logo slot, not a placeholder.** Nothing is drawn until you upload a logo:
+  the header simply starts with the business block, so no invented monogram ever reaches a
+  client. Hiding the logo pulls the business block flush to the right margin, so the header
+  stays deliberate rather than showing an empty notch.
+- **Watermark** — upload an image and set its opacity, size and placement (centred, top,
+  bottom or tiled). It is greyscaled and sits on its own layer behind the content, and it
+  repeats on every printed page rather than only the first.
+- **Payment links** — up to two labelled links (Stripe, PayPal, Wise, a bank page, `mailto:`
+  or `tel:`) printed with the payment details. They stay clickable in the PDF, and the bare
+  address prints underneath so a paper copy still tells the client where to pay. Only
+  `http(s)`, `mailto` and `tel` are accepted; anything else is flagged on the field and left
+  out of the document rather than written in as a live link.
 - **Signature** — draw with a finger or pen, or type a name. Either way the mark sits above
   the rule with "Authorised signature" beneath it; a typed name shrinks to fit one line
   (down to 16px, then wraps) and a drawn image keeps its aspect ratio instead of overflowing
@@ -195,6 +205,56 @@ A height-per-page formula calibrated on 24 measured documents matched 22 of them
 were at the boundary. Guessing wrong silently changes the spacing of an invoice, so the
 decision stays yours and the note reports the consequence instead.
 
+## Templates
+
+Eight, chosen from the swatch grid in Customise. They share one layout, so everything below
+applies to all of them — only the type, rules and header treatment change.
+
+![Template picker](docs/templates.png)
+
+| Template | Reads as |
+| --- | --- |
+| Minimal | Light and quiet: thin rules, no filled blocks |
+| Classic | A double rule under the header, serif title |
+| Bold | A solid accent header band and a very large title |
+| Compact | Tighter type and padding, for short documents |
+| Ledger | Ruled and serif, small-caps business name, double rule over the total |
+| Frame | A border around the sheet, title centred |
+| Split | An accent rail beside the header, totals ruled off full width |
+| Stripe | An accent edge down the left, zebra rows |
+
+## Watermark
+
+Customise → **Watermark** takes any image and four controls: **opacity** (0–100%, default
+12%), **size** (10–100% of the sheet width), **placement** (centred, top, bottom, tiled) and
+a switch to turn it off without losing the file.
+
+The mark is greyscaled and drawn on its own layer *behind* the content — it cannot sit over
+a number and make an invoice unreadable, and the totals bar still paints above it. In print
+the layer switches to `position: fixed`, which is what makes it repeat on every page; an
+absolutely positioned layer would be stranded on page 1.
+
+![Watermark on a printed page](docs/watermark-print.png)
+
+## Payment links
+
+The *Payment info* card takes two links. Each is a label plus a URL; the label becomes a pill
+and the URL prints beneath it in small type.
+
+Links are validated rather than trusted: only `http://`, `https://`, `mailto:` and `tel:`
+survive. Anything else — `javascript:`, a bare `example.com`, a `data:` URI — is marked
+invalid on the field and left out of the document, so a hostile or mistyped value can never
+become a clickable button in someone else's PDF. Download PDF keeps the links as real PDF
+link annotations, so they are tappable on screen as well as readable on paper.
+
+## Clearing everything
+
+Saved on this device → **Clear all data** asks once, in place, and then removes the document
+being edited, every saved document, the brand preset and the two small preference flags. It
+says plainly that there is no copy to restore, because there is no server — the app disables
+its own autosave first so the debounced write cannot put the document back on the way out,
+then reloads into an empty form and toasts that everything is cleared.
+
 ## How the preview works
 
 The preview is a real 794×1123px (A4) or 816×1056px (Letter) page element, scaled with a CSS
@@ -231,8 +291,13 @@ flagged.
 - A document that overruns its sheet by a few rows prints a short second page unless **Tight
   spacing** is on. Nothing shrinks automatically — a wrong automatic decision would change the
   spacing of a real invoice without saying so, so it stays your call.
-- An uploaded logo is stored at its original resolution in every saved document. A large
-  phone photo can exhaust the `localStorage` quota — resize it before uploading.
+- An uploaded logo or watermark is stored at its original resolution, and the watermark is
+  stored once per saved document. A large phone photo can exhaust the `localStorage` quota —
+  resize it before uploading.
+- The watermark repeats on every printed page, so its position is per-sheet, not per-document;
+  a mark placed at the bottom of the page appears at the bottom of each page.
+- A tiled watermark uses `background-image` and therefore loses its own transparency settings
+  beyond the opacity slider — the tint comes from the layer, not the file.
 - The undo toast is single-slot and expires after a few seconds, so only the most recent
   delete can be undone.
 - Import merges by document id: importing the same file twice updates in place rather than
