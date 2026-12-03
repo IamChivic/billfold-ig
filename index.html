@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#eef2e9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -91,8 +91,11 @@ Seattle, WA 98134</textarea></label>
   <summary>Line items</summary>
   <div class="in">
    <div id="rows"></div>
-   <button class="btn t add" id="add" type="button">+ Add item</button>
-   <p class="hint">Drag ⠿ or use the up and down arrow keys to reorder. Swipe left, or tap ×, to delete.</p>
+   <p class="hint">Drag ⠿ to reorder, or focus it and use the up and down arrow keys. Swipe a row left, or tap ×, to delete. Tap the padlock to freeze an item so it cannot be moved, deleted or edited by accident.</p>
+   <div class="two">
+    <button class="btn t add" id="add" type="button">+ Add item</button>
+    <button class="btn o add" id="lockAll" type="button" aria-pressed="false">Lock all items</button>
+   </div>
   </div>
  </details>
 

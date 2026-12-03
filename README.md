@@ -10,7 +10,10 @@ via the browser's own print dialog, and it can put a drawn or typed signature on
 
 - **Invoice or receipt** in one form, with separate numbering for each type.
 - **Line items** — add, delete (swipe left or tap ×, both undoable) and reorder by dragging
-  the ⠿ handle or with the up/down arrow keys.
+  the ⠿ handle or with the up/down arrow keys. Any item can be **locked**: a locked row
+  cannot be moved, deleted or edited, so a line you have agreed with a client cannot be
+  changed by a stray swipe or keypress mid-scroll. On phones the rows lay themselves out as
+  cards, with a visible Qty / Unit price label above each field.
 - **Money that behaves** — tax with a custom label, percent or fixed discount, shipping or
   extra fee, rounded to 2 decimal places at every line and in the totals.
 - **Any currency** — USD, EUR, GBP, CAD, AUD, or a custom code and symbol before/after the
@@ -27,6 +30,25 @@ via the browser's own print dialog, and it can put a drawn or typed signature on
   default for every new document.
 - **Accessible** — real labels on every field, a focus trap and Escape handling on the
   customise sheet, `aria-pressed` segmented controls, and `aria-invalid` on bad numbers.
+
+## Line items on a phone
+
+![Line items on a 360px phone](docs/line-items-phone.png)
+
+Each item is a card: drag handle on the left, description across the top, the padlock and ×
+stacked on the right, then **Qty** and **Unit price** side by side with a visible label above
+each, and the line amount right-aligned under a dashed rule.
+
+- Every control is at least 44×44px, and the layout is measured clean at 320, 360, 414 and
+  768px wide: no horizontal scrolling, nothing clipped at the right edge.
+- Tap the padlock to freeze a row. A locked row gets a dashed border, muted fields and a
+  filled padlock, and it refuses to be dragged, swiped, deleted or edited — the attempt says
+  why rather than failing silently. **Lock all items** freezes the whole list.
+- Locks are part of the document: they persist through autosave, saved documents, duplicates
+  and JSON backups. A backup written before locks existed still imports — rows without the
+  flag come back unlocked.
+- Swiping only starts after 12px of mostly-horizontal movement, so scrolling no longer drags
+  a row sideways by accident.
 
 ## Run it
 
@@ -146,6 +168,11 @@ flagged.
 - The JSON import input is not reachable by keyboard.
 - Currency amounts always show two decimals, so zero-decimal currencies are formatted with
   `.00`, and month names in the default date format are English.
+- A locked line still has a visible padlock and a dimmed ×, but it is not a security boundary:
+  anyone can unlock it. It exists to stop accidents, not to enforce anything.
+- After you change `css/app.css` or `js/app.js`, hard-reload while the service worker is
+  registered — it serves the cached copy first (stale-while-revalidate), so an ordinary
+  reload can appear to ignore your edit.
 
 ## Credits
 

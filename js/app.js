@@ -1,7 +1,8 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SYM={USD:'$',EUR:'€',GBP:'£',CAD:'CA$',AUD:'A$'};
 let mode='invoice',lblTouched=false;
-const rowT=(d,q,p)=>`<div class="rw"><div class="row"><button class="grip" type="button" aria-label="Reorder item. Drag, or use the up and down arrow keys.">⠿</button><div class="rf"><input class="d" aria-label="Description" placeholder="Description" value="${d}"><div class="rn"><input class="q" aria-label="Quantity" inputmode="decimal" value="${q}"><input class="p" aria-label="Unit price" inputmode="decimal" value="${p}"><output class="lt"></output></div></div><button class="x" aria-label="Delete item" type="button">×</button></div></div>`;
+const LOCK_SVG='<svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 9.9-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4" y="10" width="16" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><svg class="i-shut" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4" y="10" width="16" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
+const rowT=(d,q,p,lock)=>{const L=!!lock,R=L?' readonly':'';return `<div class="rw${L?' locked':''}"><div class="row"><button class="grip" type="button" aria-label="Reorder item. Drag, or use the up and down arrow keys.">⠿</button><div class="rf"><input class="d" aria-label="Description" placeholder="Description" enterkeyhint="next" autocomplete="off" value="${d}"${R}><div class="rn"><label class="nf"><span class="lb">Qty</span><input class="q" aria-label="Quantity" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${q}"${R}></label><label class="nf"><span class="lb">Unit price</span><input class="p" aria-label="Unit price" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${p}"${R}></label><output class="lt" aria-label="Line amount"></output></div></div><div class="ra"><button class="lk" type="button" aria-label="${L?'Unlock item':'Lock item'}" aria-pressed="${L}">${LOCK_SVG}</button><button class="x" type="button" aria-label="Delete item" aria-disabled="${L}">×</button></div></div></div>`};
 $('#rows').innerHTML=rowT('Brand identity refresh',1,1800)+rowT('Packaging illustrations',6,120)+rowT('Website copy edit (hours)',4,85);
 let nums={invoice:'INV-0042',receipt:'REC-0019'};let lastTot=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -76,20 +77,50 @@ function setMode(m){nums[mode]=$('[data-b=num]').value;mode=m;document.body.data
 $('#mInv').onclick=()=>setMode('invoice');$('#mRec').onclick=()=>setMode('receipt');
 document.addEventListener('input',e=>{if(e.target.closest('#editor,#sheet'))render()});document.addEventListener('change',render);
 /* rows: add, delete, swipe */
-$('#add').onclick=()=>{$('#rows').insertAdjacentHTML('beforeend',rowT('',1,0));render();$$('.row .d').pop().focus()};
-$('#rows').addEventListener('click',e=>{if(e.target.classList.contains('x'))delRow(e.target.closest('.rw'))});
-function delRow(rw){const rows=$('#rows'),i=[...rows.children].indexOf(rw);rw.remove();render();toast('Item deleted',()=>{rows.insertBefore(rw,rows.children[i]||null);rw.querySelector('.row').style.transform='';render()})}
-let sx=0,sr=null,sdx=0;
-const swEnd=()=>{if(!sr)return;sr.classList.remove('drag');if(sdx<-90)delRow(sr.closest('.rw'));else sr.style.transform='';sr=null;sdx=0};
-$('#rows').addEventListener('touchstart',e=>{if(e.target.closest('.grip'))return;sr=e.target.closest('.row');sx=e.touches[0].clientX;sdx=0;if(sr)sr.classList.add('drag')},{passive:true});
-$('#rows').addEventListener('touchmove',e=>{if(!sr)return;sdx=Math.min(0,e.touches[0].clientX-sx);sr.style.transform=`translateX(${sdx}px)`},{passive:true});
+const isLocked=rw=>!!rw&&rw.classList.contains('locked');
+function syncLockAll(){const all=$$('.rw'),on=all.length>0&&all.every(isLocked),b=$('#lockAll');
+ if(!b)return;b.textContent=on?'Unlock all items':'Lock all items';b.setAttribute('aria-pressed',on?'true':'false');b.hidden=all.length===0}
+function lockRow(rw,on){
+ rw.classList.toggle('locked',on);
+ rw.querySelectorAll('.d,.q,.p').forEach(i=>{i.readOnly=on});
+ const lk=rw.querySelector('.lk');lk.setAttribute('aria-pressed',on?'true':'false');lk.setAttribute('aria-label',on?'Unlock item':'Lock item');
+ rw.querySelector('.x').setAttribute('aria-disabled',on?'true':'false');
+ if(on)rw.querySelector('.row').style.transform='';
+ syncLockAll();autoSave()}
+$('#lockAll').onclick=()=>{const all=$$('.rw');if(!all.length)return;const on=all.some(rw=>!isLocked(rw));
+ all.forEach(rw=>lockRow(rw,on));render();toast(on?'All items locked':'All items unlocked')};
+$('#add').onclick=()=>{$('#rows').insertAdjacentHTML('beforeend',rowT('',1,0));render();syncLockAll();$$('.row .d').pop().focus()};
+$('#rows').addEventListener('click',e=>{
+ const lk=e.target.closest('.lk');
+ if(lk){const rw=lk.closest('.rw');lockRow(rw,!isLocked(rw));render();toast(isLocked(rw)?'Item locked':'Item unlocked');return}
+ if(!e.target.closest('.x'))return;
+ const rw=e.target.closest('.rw');
+ if(isLocked(rw))return toast('Unlock this item first — it is locked against deletion.');
+ delRow(rw)});
+function delRow(rw){if(isLocked(rw))return toast('Unlock this item first — it is locked against deletion.');
+ const rows=$('#rows'),i=[...rows.children].indexOf(rw);rw.remove();render();syncLockAll();
+ toast('Item deleted',()=>{rows.insertBefore(rw,rows.children[i]||null);rw.querySelector('.row').style.transform='';syncLockAll();render()})}
+let sx=0,sy=0,sr=null,sdx=0,sdy=0,sw=false;
+const swEnd=()=>{if(!sr)return;sr.classList.remove('drag');const rw=sr.closest('.rw');
+ if(sw&&sdx<-90)delRow(rw);else sr.style.transform='';sr=null;sdx=0;sdy=0;sw=false};
+$('#rows').addEventListener('touchstart',e=>{if(e.target.closest('.grip,.lk,.x'))return;
+ const rw=e.target.closest('.rw');if(!rw||isLocked(rw))return;
+ sr=e.target.closest('.row');sx=e.touches[0].clientX;sy=e.touches[0].clientY;sdx=0;sdy=0;sw=false},{passive:true});
+$('#rows').addEventListener('touchmove',e=>{if(!sr)return;
+ const dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
+ if(!sw){if(Math.abs(dx)<12||Math.abs(dx)<=Math.abs(dy))return;sw=true;sr.classList.add('drag')}
+ sdx=Math.min(0,dx);sdy=0;sr.style.transform=`translateX(${sdx}px)`},{passive:true});
 $('#rows').addEventListener('touchend',swEnd);$('#rows').addEventListener('touchcancel',swEnd);
 const rowsEl=$('#rows');let dg=null,y0=0;
-rowsEl.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g)return;dg=g.closest('.rw');y0=e.clientY;dg.classList.add('lift');g.setPointerCapture(e.pointerId);e.preventDefault()});
+rowsEl.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g)return;
+ const rw=g.closest('.rw');if(isLocked(rw))return toast('Unlock this item first — it is locked in place.');
+ dg=rw;y0=e.clientY;dg.classList.add('lift');g.setPointerCapture(e.pointerId);e.preventDefault()});
 rowsEl.addEventListener('pointermove',e=>{if(dg)dg.style.transform=`translateY(${e.clientY-y0}px)`});
 rowsEl.addEventListener('pointerup',e=>{if(!dg)return;let ref=null;for(const x of rowsEl.children){if(x===dg)continue;const r=x.getBoundingClientRect();if(e.clientY<r.top+r.height/2){ref=x;break}}dg.style.transform='';dg.classList.remove('lift');rowsEl.insertBefore(dg,ref);dg=null;render()});
 rowsEl.addEventListener('pointercancel',()=>{if(dg){dg.style.transform='';dg.classList.remove('lift');dg=null}});
-rowsEl.addEventListener('keydown',e=>{const g=e.target.closest('.grip');if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();const rw=g.closest('.rw');if(e.key==='ArrowUp'&&rw.previousElementSibling)rowsEl.insertBefore(rw,rw.previousElementSibling);else if(e.key==='ArrowDown'&&rw.nextElementSibling)rowsEl.insertBefore(rw.nextElementSibling,rw);rw.querySelector('.grip').focus();render()});
+rowsEl.addEventListener('keydown',e=>{const g=e.target.closest('.grip');if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();
+ const rw=g.closest('.rw');if(isLocked(rw))return toast('Unlock this item first — it is locked in place.');
+ if(e.key==='ArrowUp'&&rw.previousElementSibling)rowsEl.insertBefore(rw,rw.previousElementSibling);else if(e.key==='ArrowDown'&&rw.nextElementSibling)rowsEl.insertBefore(rw.nextElementSibling,rw);rw.querySelector('.grip').focus();render()});
 /* logo */
 $('#logoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#logo').innerHTML=`<img alt="" src="${r.result}">`;autoSave()};r.readAsDataURL(f)};
 $('#logoRm').onclick=()=>$('#logo').textContent='A&F';
@@ -155,14 +186,14 @@ const key=e=>e.dataset.b?'b.'+e.dataset.b:e.id;
 const nextN=n=>/\d/.test(n)?n.replace(/(\d+)(?!.*\d)/,m=>String(+m+1).padStart(m.length,'0')):n+'-2';
 const okImg=v=>typeof v==='string'&&v.startsWith('data:image/');
 function snap(){const f={},rd={},tg={};els().forEach(e=>f[key(e)]=e.value);RD.forEach(n=>{const c=$(`input[name=${n}]:checked`);rd[n]=c?c.value:''});$$('#tgs input').forEach(i=>tg[i.dataset.k]=i.checked);
- return{mode,f,rd,tg,rows:$$('.row').map(r=>[r.querySelector('.d').value,r.querySelector('.q').value,r.querySelector('.p').value]),pos:$('#pos [aria-pressed=true]').dataset.v,lsz:$('#lsz [aria-pressed=true]').dataset.v,logo:$('#logo img')?$('#logo img').src:'',sig:{i:$('#sigI').hidden?'':$('#sigI').src,n:$('#sigN').textContent},nums:{...nums}}}
+ return{mode,f,rd,tg,rows:$$('.row').map(r=>[r.querySelector('.d').value,r.querySelector('.q').value,r.querySelector('.p').value,isLocked(r.closest('.rw'))]),pos:$('#pos [aria-pressed=true]').dataset.v,lsz:$('#lsz [aria-pressed=true]').dataset.v,logo:$('#logo img')?$('#logo img').src:'',sig:{i:$('#sigI').hidden?'':$('#sigI').src,n:$('#sigN').textContent},nums:{...nums}}}
 function load(s){try{
  if(s.mode==='invoice'||s.mode==='receipt')setMode(s.mode);
  const rd=s.rd||{},f=s.f||{};
  RD.forEach(n=>{if(!rd[n])return;const r=$(`input[name=${n}][value="${rd[n]}"]`);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}});
  els().forEach(e=>{const v=f[key(e)];if(v==null)return;e.value=String(v);e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}))});
  if(s.tg)$$('#tgs input').forEach(i=>{i.checked=s.tg[i.dataset.k]!==false;i.dispatchEvent(new Event('change',{bubbles:true}))});
- if(Array.isArray(s.rows))$('#rows').innerHTML=s.rows.map(r=>rowT(esc(r[0]),esc(r[1]),esc(r[2]))).join('');
+ if(Array.isArray(s.rows))$('#rows').innerHTML=s.rows.map(r=>rowT(esc(r[0]),esc(r[1]),esc(r[2]),r[3]===true)).join('');syncLockAll();
  if(typeof s.logo==='string'){const lg=$('#logo');if(okImg(s.logo))lg.innerHTML=`<img alt="" src="${esc(s.logo)}">`;else lg.textContent='A&F'}
  if(s.sig){const im=okImg(s.sig.i)?s.sig.i:'',n=String(s.sig.n||'');if(im)$('#sigI').src=im;else $('#sigI').removeAttribute('src');$('#sigI').hidden=!im;$('#sigN').textContent=im?'':n;$('#sigT').value=im?'':n;cx.clearRect(0,0,cv.width,cv.height)}
  if(s.pos)$(`#pos [data-v="${s.pos}"]`).click();
@@ -222,3 +253,4 @@ addEventListener('resize',()=>{fit();sizeCv()});
 document.fonts&&document.fonts.ready.then(fit);
 {const cur=rd_(DKEY);if(!(cur&&cur.s&&typeof cur.s==='object'&&load(cur.s))){const b=rd_(BKEY);if(b&&typeof b==='object')load(b)}}
 list();render();ready=true;
+syncLockAll();
