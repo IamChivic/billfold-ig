@@ -1,0 +1,203 @@
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SYM={USD:'$',EUR:'€',GBP:'£',CAD:'CA$',AUD:'A$'};
+let mode='invoice',lblTouched=false;
+const rowT=(d,q,p)=>`<div class="rw"><div class="row"><button class="grip" type="button" aria-label="Reorder item. Drag, or use the up and down arrow keys.">⠿</button><div class="rf"><input class="d" aria-label="Description" placeholder="Description" value="${d}"><div class="rn"><input class="q" aria-label="Quantity" inputmode="decimal" value="${q}"><input class="p" aria-label="Unit price" inputmode="decimal" value="${p}"><output class="lt"></output></div></div><button class="x" aria-label="Delete item" type="button">×</button></div></div>`;
+$('#rows').innerHTML=rowT('Brand identity refresh',1,1800)+rowT('Packaging illustrations',6,120)+rowT('Website copy edit (hours)',4,85);
+let nums={invoice:'INV-0042',receipt:'REC-0019'};let lastTot=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
+const nv=(v,lo=0,hi=Infinity)=>{let n=num(v);if(!isFinite(n))n=0;return Math.min(hi,Math.max(lo,n))};
+const markBad=(el,bad)=>{if(el)el.setAttribute('aria-invalid',bad?'true':'false')};
+/* Parses "1,234.56" / "1.234,56" / "1 234,56" / "12,5" / ".5" / "(50)".
+   Returns NaN for input it cannot read, so callers can flag the field instead of
+   silently using 0. Mixed separators: the last one is the decimal point. */
+function num(v){
+ let s=String(v).replace(/[\s\u00a0\u202f']/g,'');
+ if(!s)return 0;
+ let neg=false;
+ if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1)}
+ if(s[0]==='-'){neg=true;s=s.slice(1)}
+ s=s.replace(/^\+/,'');
+ if(!/^\d*[.,]?\d*(?:[.,]\d+)*$/.test(s)||!/\d/.test(s))return NaN;
+ const seps=s.match(/[.,]/g)||[],d=nf()==='en-US'?'.':',';
+ let str;
+ if(!seps.length)str=s;
+ else if(seps.length===1){
+  const i=s.search(/[.,]/),sep=s[i],head=s.slice(0,i),tail=s.slice(i+1);
+  if(!head)str='0.'+(tail||'0');
+  else if(!tail)str=head;
+  else if(tail.length<=2)str=head+'.'+tail;
+  else if(tail.length===3)str=sep===d?head+'.'+tail:head+tail;
+  else return NaN}
+ else{
+  const sep=seps[seps.length-1],i=s.lastIndexOf(sep),head=s.slice(0,i),tail=s.slice(i+1),others=[...new Set(head.match(/[.,]/g)||[])];
+  if(others.length&&others[0]===sep)str=tail.length===3?head.split(/[.,]/).join('')+tail:null;
+  else str=head.split(/[.,]/).join('')+'.'+(tail||'0');
+  if(str===null)return NaN}
+ const n=parseFloat(str);
+ return isFinite(n)?(neg?-n:n):NaN
+}
+const nf=()=>$('#nfmt').value;
+const money=n=>{const sg=n<0?'-':'',c=$('#cur').value,v=Math.abs(n).toLocaleString(nf(),{minimumFractionDigits:2,maximumFractionDigits:2});if(c==='CUSTOM'){const y=$('#csym').value.trim()||$('#ccode').value.trim().toUpperCase()||'¤';return sg+($('#cpos').value==='a'?v+'\u00a0'+y:y+(/[\p{L}\d]$/u.test(y)?'\u00a0':'')+v)}return sg+SYM[c]+v};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fd(iso){if(!iso)return'';const[y,m,d]=iso.split('-'),f=$('#dfmt').value;return f==='i'?iso:f==='u'?`${m}/${d}/${y}`:`${+d} ${MON[m-1]} ${y}`}
+function onC(h){const n=parseInt(h.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return(0.299*r+0.587*g+0.114*b)>150?'#14160f':'#fff'}
+function render(){
+ $$('[data-b]').forEach(i=>$$(`[data-o="${i.dataset.b}"]`).forEach(o=>o.textContent=i.value));
+ let sub=0,h='';
+ $$('.row').forEach(r=>{const qi=r.querySelector('.q'),pi=r.querySelector('.p'),qn=num(qi.value),pn=num(pi.value);
+  markBad(qi,!isFinite(qn)||qn<0);markBad(pi,!isFinite(pn)||pn<0);
+  const q=nv(qi.value),p=nv(pi.value),t=r2(q*p);sub=r2(sub+t);r.querySelector('.lt').textContent=money(t);
+  h+=`<tr><td></td><td class="n">${q}</td><td class="n">${money(p)}</td><td class="n">${money(t)}</td></tr>`});
+ $('#dRows').innerHTML=h;$$('#dRows tr').forEach((tr,i)=>tr.firstChild.textContent=$$('.row .d')[i].value);
+ const dT=$('#discT').value,dvN=num($('#disc').value),tpN=num($('#taxP').value),shN=num($('#ship').value);
+ markBad($('#disc'),!isFinite(dvN)||dvN<0||(dT==='p'&&dvN>100));markBad($('#taxP'),!isFinite(tpN)||tpN<0);markBad($('#ship'),!isFinite(shN)||shN<0);
+ const dv=nv($('#disc').value,0,dT==='p'?100:Infinity),disc=r2(Math.min(sub,dT==='p'?sub*dv/100:dv)),tax=r2((sub-disc)*nv($('#taxP').value,0)/100),ship=r2(nv($('#ship').value,0)),tot=r2(sub-disc+tax+ship);
+ $('#tS').textContent=money(sub);$('#tD').textContent='−'+money(disc);$('#tT').textContent=money(tax);$('#tH').textContent=money(ship);$('#tG').textContent=money(tot);
+ $('#tD').parentNode.classList.toggle('z',disc===0);$('#tT').parentNode.classList.toggle('z',tax===0);$('#tH').parentNode.classList.toggle('z',ship===0);
+ $('#tTL').textContent=`${$('#taxL').value||'Tax'} (${nv($('#taxP').value,0)}%)`;$('#grand').textContent=money(tot);lastTot=tot;
+ $('#oD1').textContent=fd($('#d1').value);$('#oD2').textContent=fd($('#d2').value);
+ $('#dTitle').textContent=$('#lblT').value;
+ const rec=mode==='receipt';
+ $('#lD2').textContent=rec?'Paid on':'Due';if(rec)$('#oD2').textContent=fd($('#d3').value);
+ $('#lSt').textContent=rec?'Method':'Status';$('#oSt').textContent=rec?$('input[name=pm]:checked').value:$('input[name=st]:checked').value;
+ $('#lBill').textContent=rec?'Received from':'Bill to';$('#tGL').textContent=rec?'Total paid':'Total due';
+ $('#lD2').classList.remove('r-due');$('#oD2').classList.remove('r-due');
+ if(!rec){$('#lD2').classList.add('r-due');$('#oD2').classList.add('r-due')}
+ $('#lPay').textContent=rec?'Paid with':'Payment details';
+ autoSave();
+ fit();
+}
+function fit(){const st=$('#stage'),d=$('#doc'),w=d.offsetWidth,w2=st.clientWidth-(innerWidth>=1024?48:24);if(w2<=0)return;
+ const s=Math.min(innerWidth>=1024?1.1:1,w2/w);d.style.transform=`scale(${s})`;$('#sizer').style.width=w*s+'px';$('#sizer').style.height=d.offsetHeight*s+'px'}
+function setMode(m){nums[mode]=$('[data-b=num]').value;mode=m;document.body.dataset.mode=m;$('#mInv').setAttribute('aria-pressed',m==='invoice');$('#mRec').setAttribute('aria-pressed',m==='receipt');
+ $('[data-b=num]').value=nums[m];if(!lblTouched)$('#lblT').value=m==='invoice'?'Invoice':'Receipt';
+ render()}
+$('#mInv').onclick=()=>setMode('invoice');$('#mRec').onclick=()=>setMode('receipt');
+document.addEventListener('input',e=>{if(e.target.closest('#editor,#sheet'))render()});document.addEventListener('change',render);
+/* rows: add, delete, swipe */
+$('#add').onclick=()=>{$('#rows').insertAdjacentHTML('beforeend',rowT('',1,0));render();$$('.row .d').pop().focus()};
+$('#rows').addEventListener('click',e=>{if(e.target.classList.contains('x'))delRow(e.target.closest('.rw'))});
+function delRow(rw){const rows=$('#rows'),i=[...rows.children].indexOf(rw);rw.remove();render();toast('Item deleted',()=>{rows.insertBefore(rw,rows.children[i]||null);rw.querySelector('.row').style.transform='';render()})}
+let sx=0,sr=null,sdx=0;
+const swEnd=()=>{if(!sr)return;sr.classList.remove('drag');if(sdx<-90)delRow(sr.closest('.rw'));else sr.style.transform='';sr=null;sdx=0};
+$('#rows').addEventListener('touchstart',e=>{if(e.target.closest('.grip'))return;sr=e.target.closest('.row');sx=e.touches[0].clientX;sdx=0;if(sr)sr.classList.add('drag')},{passive:true});
+$('#rows').addEventListener('touchmove',e=>{if(!sr)return;sdx=Math.min(0,e.touches[0].clientX-sx);sr.style.transform=`translateX(${sdx}px)`},{passive:true});
+$('#rows').addEventListener('touchend',swEnd);$('#rows').addEventListener('touchcancel',swEnd);
+const rowsEl=$('#rows');let dg=null,y0=0;
+rowsEl.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g)return;dg=g.closest('.rw');y0=e.clientY;dg.classList.add('lift');g.setPointerCapture(e.pointerId);e.preventDefault()});
+rowsEl.addEventListener('pointermove',e=>{if(dg)dg.style.transform=`translateY(${e.clientY-y0}px)`});
+rowsEl.addEventListener('pointerup',e=>{if(!dg)return;let ref=null;for(const x of rowsEl.children){if(x===dg)continue;const r=x.getBoundingClientRect();if(e.clientY<r.top+r.height/2){ref=x;break}}dg.style.transform='';dg.classList.remove('lift');rowsEl.insertBefore(dg,ref);dg=null;render()});
+rowsEl.addEventListener('pointercancel',()=>{if(dg){dg.style.transform='';dg.classList.remove('lift');dg=null}});
+rowsEl.addEventListener('keydown',e=>{const g=e.target.closest('.grip');if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();const rw=g.closest('.rw');if(e.key==='ArrowUp'&&rw.previousElementSibling)rowsEl.insertBefore(rw,rw.previousElementSibling);else if(e.key==='ArrowDown'&&rw.nextElementSibling)rowsEl.insertBefore(rw.nextElementSibling,rw);rw.querySelector('.grip').focus();render()});
+/* logo */
+$('#logoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#logo').innerHTML=`<img alt="" src="${r.result}">`;autoSave()};r.readAsDataURL(f)};
+$('#logoRm').onclick=()=>$('#logo').textContent='A&F';
+/* signature */
+const cv=$('#pad'),cx=cv.getContext('2d');let dr=false;
+function sizeCv(){const r=cv.getBoundingClientRect();if(!r.width||cv.width===Math.round(r.width*2))return;const keep=$('#sigI').hidden?null:$('#sigI').src;cv.width=Math.round(r.width*2);cv.height=Math.round(r.height*2);cx.setTransform(2,0,0,2,0,0);cx.lineWidth=2;cx.lineCap='round';if(keep){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,r.width,r.height);im.src=keep}}
+const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.onpointerdown=e=>{sizeCv();dr=true;cv.setPointerCapture(e.pointerId);cx.beginPath();cx.moveTo(...pt(e))};
+cv.onpointermove=e=>{if(dr){cx.lineTo(...pt(e));cx.stroke()}};
+cv.onpointerup=cv.onpointercancel=()=>{if(!dr)return;dr=false;$('#sigI').src=cv.toDataURL();$('#sigI').hidden=false;$('#sigN').textContent='';autoSave()};
+$('#sigT').oninput=e=>{$('#sigN').textContent=e.target.value;$('#sigI').hidden=true};
+$('#sigC').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);$('#sigI').hidden=true;$('#sigN').textContent='';$('#sigT').value='';autoSave()};
+/* views */
+function go(v){if(v==='custom')opener=$('#menu').contains(document.activeElement)?$('#menuBtn'):document.activeElement;$('#menu').hidden=true;$('#menuBtn').setAttribute('aria-expanded','false');
+ if(v==='custom'){$('#sheet').hidden=false;$('#scrim').hidden=false;$('#sheet').focus();return}
+ closeSheet();document.body.dataset.view=v;scrollTo(0,0);if(v!=='saved')requestAnimationFrame(fit)}
+let opener=null;
+function closeSheet(){const was=!$('#sheet').hidden;$('#sheet').hidden=true;$('#scrim').hidden=true;if(was&&opener&&opener.offsetParent!==null)opener.focus()}
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('#bPrev').onclick=()=>go('preview');$('#scrim').onclick=closeSheet;$('#done').onclick=closeSheet;
+$('#menuBtn').onclick=()=>{const h=$('#menu').hidden;$('#menu').hidden=!h;$('#menuBtn').setAttribute('aria-expanded',h);if(h)$('#menu button').focus()};
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeSheet();if(!$('#menu').hidden){$('#menu').hidden=true;$('#menuBtn').focus()}}
+ const sh=$('#sheet');
+ if(e.key==='Tab'&&!sh.hidden){const f=$$('#sheet button,#sheet input,#sheet select,#sheet textarea').filter(x=>x.offsetParent!==null),a=f[0],z=f[f.length-1],ac=document.activeElement;if(e.shiftKey&&(ac===a||ac===sh)){e.preventDefault();z.focus()}else if(!e.shiftKey&&ac===z){e.preventDefault();a.focus()}}
+ if(!$('#menu').hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const it=$$('#menu button'),i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:-1)+it.length)%it.length].focus()}
+});
+addEventListener('click',e=>{if(!$('#menu').hidden&&!e.target.closest('#menu,#menuBtn')){$('#menu').hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}});
+function doPrint(){const t=document.title;document.title=($('[data-b=num]').value||'document').replace(/[^\w.-]+/g,'-');$('#pg').textContent='@page{size:'+($('#doc').dataset.paper==='letter'?'letter':'A4')+';margin:0}';print();document.title=t}
+const pdf=()=>{if(innerWidth<1024)go('preview');setTimeout(doPrint,150)};
+addEventListener('afterprint',()=>{const n=$('[data-b=num]'),nx=n.value.replace(/(\d+)(?!.*\d)/,m=>String(+m+1).padStart(m.length,'0'));if(nx!==n.value)toast('Next number: '+nx,()=>{n.value=nx;render()},'Use')});
+$('#bPdf').onclick=pdf;$('#aPdf').onclick=doPrint;$('#aPrint').onclick=doPrint;
+$('#aShare').onclick=()=>{navigator.share?navigator.share({title:$('#dTitle').textContent+' '+$('[data-b=num]').value,text:'Document from Billfold'}).catch(()=>{}):toast('Sharing isn’t available in this browser. Use Download PDF.')};
+/* customise */
+const SW=['#163300','#1d4ed8','#b4330a','#6d28d9','#0f766e','#111111'];
+$('#sw').innerHTML=SW.map((c,i)=>`<label><input type="radio" name="sw" value="${c}" ${i?'':'checked'} aria-label="Accent ${c}"><span style="background:${c}"></span></label>`).join('');
+function accent(c){if(!/^#[0-9a-f]{6}$/i.test(c))return;document.documentElement.style.setProperty('--accent',c);document.documentElement.style.setProperty('--on',onC(c))}
+$('#sw').onchange=e=>{$('#hex').value=e.target.value;accent(e.target.value)};
+$('#hex').oninput=e=>{let v=e.target.value;if(v[0]!=='#')v='#'+v;accent(v)};
+$('#tpl').onchange=e=>{$('#doc').className='doc '+e.target.value+' '+[...$('#doc').classList].filter(c=>c[0]==='h'&&c[1]==='-').join(' ');fit()};
+$('#font').onchange=e=>document.documentElement.style.setProperty('--docfont',e.target.value);
+function segs(id,fn){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);fit()}}
+segs('#pos',v=>$('#doc').dataset.pos=v);segs('#lsz',v=>document.documentElement.style.setProperty('--logo',v));
+$('#paper').onchange=e=>{$('#doc').dataset.paper=e.target.value;fit()};
+const TG=[['tax','Tax'],['disc','Discount'],['ship','Shipping'],['due','Due date'],['sig','Signature'],['notes','Notes'],['pay','Payment info']];
+$('#tgs').innerHTML=TG.map(([k,l])=>`<label class="tg">${l}<input type="checkbox" role="switch" data-k="${k}" checked></label>`).join('');
+$('#tgs').onchange=e=>{$('#doc').classList.toggle('h-'+e.target.dataset.k,!e.target.checked);fit()};
+$('#lblT').oninput=()=>lblTouched=true;
+$('#preset').onclick=()=>{if(wr_(BKEY,brand()))toast('Brand preset saved on this device')};
+function toast(t,fn,lab){const e=$('#toast');e.textContent=t;if(fn){const b=document.createElement('button');b.textContent=lab||'Undo';b.style.cssText='margin-left:14px;min-height:44px;padding:0 8px;background:none;border:0;color:var(--lime);font-weight:600';b.onclick=()=>{fn();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,fn?6000:2600)}
+/* storage, saved list, backup */
+const KEY='billfold.docs',BKEY='billfold.brand',DKEY='billfold.current',RD=['st','pm','tp','sw'];
+let ready=false,asT=0,asWarned=false;
+const wrSilent=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}};
+/* Autosave the document being edited so a reload, a crash or the OS killing the
+   tab never loses work. Debounced; silent on success. */
+function autoSave(){if(!ready)return;clearTimeout(asT);asT=setTimeout(()=>{if(!wrSilent(DKEY,{s:snap(),nums,ts:Date.now()})&&!asWarned){asWarned=true;toast('Couldn’t autosave. Browser storage is full — export a backup.')}},400)}
+const rd_=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}};
+const wr_=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){toast('Couldn’t save. Browser storage is full or blocked.');return false}};
+const store=()=>{const a=rd_(KEY);return Array.isArray(a)?a:[]};
+const els=()=>$$('#editor [data-b],#editor input[id]:not([type=file]):not(#sigT),#editor select[id],#sheet input[id],#sheet select[id]');
+const key=e=>e.dataset.b?'b.'+e.dataset.b:e.id;
+const nextN=n=>/\d/.test(n)?n.replace(/(\d+)(?!.*\d)/,m=>String(+m+1).padStart(m.length,'0')):n+'-2';
+const okImg=v=>typeof v==='string'&&v.startsWith('data:image/');
+function snap(){const f={},rd={},tg={};els().forEach(e=>f[key(e)]=e.value);RD.forEach(n=>{const c=$(`input[name=${n}]:checked`);rd[n]=c?c.value:''});$$('#tgs input').forEach(i=>tg[i.dataset.k]=i.checked);
+ return{mode,f,rd,tg,rows:$$('.row').map(r=>[r.querySelector('.d').value,r.querySelector('.q').value,r.querySelector('.p').value]),pos:$('#pos [aria-pressed=true]').dataset.v,lsz:$('#lsz [aria-pressed=true]').dataset.v,logo:$('#logo img')?$('#logo img').src:'',sig:{i:$('#sigI').hidden?'':$('#sigI').src,n:$('#sigN').textContent},nums:{...nums}}}
+function load(s){try{
+ if(s.mode==='invoice'||s.mode==='receipt')setMode(s.mode);
+ const rd=s.rd||{},f=s.f||{};
+ RD.forEach(n=>{if(!rd[n])return;const r=$(`input[name=${n}][value="${rd[n]}"]`);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}});
+ els().forEach(e=>{const v=f[key(e)];if(v==null)return;e.value=String(v);e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}))});
+ if(s.tg)$$('#tgs input').forEach(i=>{i.checked=s.tg[i.dataset.k]!==false;i.dispatchEvent(new Event('change',{bubbles:true}))});
+ if(Array.isArray(s.rows))$('#rows').innerHTML=s.rows.map(r=>rowT(esc(r[0]),esc(r[1]),esc(r[2]))).join('');
+ if(typeof s.logo==='string'){const lg=$('#logo');if(okImg(s.logo))lg.innerHTML=`<img alt="" src="${esc(s.logo)}">`;else lg.textContent='A&F'}
+ if(s.sig){const im=okImg(s.sig.i)?s.sig.i:'',n=String(s.sig.n||'');if(im)$('#sigI').src=im;else $('#sigI').removeAttribute('src');$('#sigI').hidden=!im;$('#sigN').textContent=im?'':n;$('#sigT').value=im?'':n;cx.clearRect(0,0,cv.width,cv.height)}
+ if(s.pos)$(`#pos [data-v="${s.pos}"]`).click();
+ if(s.lsz)$(`#lsz [data-v="${s.lsz}"]`).click();
+  if(s.nums&&typeof s.nums==='object')Object.assign(nums,s.nums);
+ if(s.mode==='invoice'||s.mode==='receipt'){const n0=s.f&&s.f['b.num'];if(typeof n0==='string'&&n0)nums[s.mode]=n0}
+ lblTouched=!!(s.f&&typeof s.f.lblT==='string'&&s.f.lblT&&s.f.lblT!==(s.mode==='receipt'?'Receipt':'Invoice'));
+ render();return true}catch(_){toast('That data couldn’t be read.');return false}}
+const BK=['b.from','b.fromAddr','b.fromMail','b.fromTel','b.taxId','lblT','cur','ccode','csym','cpos','hex','font','paper','dfmt','nfmt'];
+function brand(){const s=snap(),f={};BK.forEach(k=>{f[k]=s.f[k]});return{f,rd:{tp:s.rd.tp,sw:s.rd.sw},tg:s.tg,pos:s.pos,lsz:s.lsz,logo:s.logo}}
+function saveCur(){const s=snap(),a=store(),n=s.f['b.num'],i=a.findIndex(x=>x.n===n&&x.s&&x.s.mode===s.mode);
+ const rec={id:i>=0?a[i].id:Date.now().toString(36),n,c:s.f['b.to'],ts:money(lastTot),d:s.f.d1,k:s.mode==='receipt'?'Receipt':(s.rd.st||'Draft'),s};
+ if(i>=0)a[i]=rec;else a.unshift(rec);if(wr_(KEY,a)){list();toast(i>=0?'Updated '+n:'Saved '+n+' on this device')}}
+function list(){const a=store();$('#list').innerHTML=a.length?a.map((s,i)=>`<div class="li"><b>${esc(s.n)}</b><span class="am">${esc(s.ts)}</span><small>${esc(s.c)} · ${esc(fd(s.d))}</small><small style="text-align:right">${esc(s.k)}</small><div class="ac"><button class="btn t s" data-a="dup" data-i="${i}">Duplicate</button><button class="btn t s" data-a="edit" data-i="${i}">Edit</button><button class="btn o s" data-a="del" data-i="${i}">Delete</button></div></div>`).join(''):'<p class="empty">Nothing saved yet. Use “Save current document” to keep a copy on this device.</p>'}
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=store(),i=+b.dataset.i,s=a[i];if(!s)return;
+ if(b.dataset.a==='edit'){if(load(s.s))go('edit')}
+ else if(b.dataset.a==='dup'){const c=JSON.parse(JSON.stringify(s));let nx=nextN(s.n);while(a.some(x=>x.n===nx&&x.s.mode===s.s.mode))nx=nextN(nx);c.n=nx;c.s.f['b.num']=nx;c.id=Date.now().toString(36);a.splice(i+1,0,c);if(wr_(KEY,a)){list();toast('Duplicated as '+nx)}}
+ else{a.splice(i,1);if(wr_(KEY,a)){list();toast('Deleted '+s.n,()=>{const b2=store();b2.splice(Math.min(i,b2.length),0,s);wr_(KEY,b2);list()})}}};
+async function exportAll(){const data=JSON.stringify({app:'billfold',version:1,exported:new Date().toISOString(),brand:rd_(BKEY),docs:store()},null,1),name='billfold-backup-'+new Date().toISOString().slice(0,10)+'.json',c=window.claude;
+ if(c){try{const d=await c.use('downloads');if(d){await d.save({filename:name,data});toast('Backup saved')}else toast('Saving files isn’t available in this view.')}catch(err){if(!err||err.code!=='declined')toast('Couldn’t save the backup file.')}return}
+ const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Backup downloaded')}
+$('#exp').onclick=exportAll;$('#imp').onclick=()=>$('#impIn').click();
+$('#impIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>8e6){toast('That file is too large.');return}
+ try{const o=JSON.parse(await f.text());if(!o||o.app!=='billfold'||!Array.isArray(o.docs))throw 0;
+  const ok=d=>d&&typeof d==='object'&&d.s&&typeof d.s==='object'&&Array.isArray(d.s.rows)&&(d.s.mode==='invoice'||d.s.mode==='receipt'),a=store();let n=0;
+  o.docs.filter(ok).forEach(d=>{const rec={id:String(d.id||Date.now().toString(36)+n).slice(0,24),n:String(d.n||'').slice(0,60),c:String(d.c||'').slice(0,120),ts:String(d.ts||'').slice(0,30),d:String(d.d||'').slice(0,10),k:String(d.k||'').slice(0,20),s:d.s},i=a.findIndex(x=>x.id===rec.id);if(i>=0)a[i]=rec;else a.push(rec);n++});
+  if(o.brand&&typeof o.brand==='object')wr_(BKEY,o.brand);
+  if(wr_(KEY,a)){list();toast(n?`Imported ${n} document${n>1?'s':''}`:'No documents found in that file')}
+ }catch(_){toast('That isn’t a Billfold backup file.')}};
+$('#saveCur').onclick=saveCur;$('#menuSave').onclick=()=>{$('#menu').hidden=true;saveCur()};
+$('#cur').addEventListener('change',()=>{$('#ccBox').hidden=$('#cur').value!=='CUSTOM'});
+/* PWA */
+$('#instX').onclick=()=>$('#install').hidden=true;
+$('#instBtn').onclick=$('#menuInstall').onclick=()=>{toast('Use your browser’s “Add to Home Screen”.');$('#menu').hidden=true};
+addEventListener('resize',()=>{fit();sizeCv()});
+document.fonts&&document.fonts.ready.then(fit);
+{const cur=rd_(DKEY);if(!(cur&&cur.s&&typeof cur.s==='object'&&load(cur.s))){const b=rd_(BKEY);if(b&&typeof b==='object')load(b)}}
+list();render();ready=true;

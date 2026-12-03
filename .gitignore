@@ -1,0 +1,13 @@
+# editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# local tooling
+node_modules/
+.vscode/
+.idea/
+
+# build output, if you ever add one
+dist/

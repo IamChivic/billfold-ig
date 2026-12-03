@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef2e9">
+<title>Billfold</title>
+<meta name="description" content="Billfold - a private, offline invoice and receipt maker. No account, no upload: your data never leaves this device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163300'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='17' font-weight='800' fill='%239fe870' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<style id="pg">@page{size:A4;margin:0}</style>
+</head>
+<body data-view="edit" data-mode="invoice">
+
+<header class="appbar">
+ <h1>Billfold</h1>
+ <div class="seg" role="group" aria-label="Document type">
+  <button id="mInv" aria-pressed="true">Invoice</button><button id="mRec" aria-pressed="false">Receipt</button>
+ </div>
+ <button class="icon" id="menuBtn" aria-label="More options" aria-haspopup="true" aria-expanded="false">⋮</button>
+ <div class="menu" id="menu" hidden role="menu">
+  <button data-go="custom" role="menuitem">Customise</button>
+  <button id="menuSave" role="menuitem">Save to this device</button>
+  <button data-go="saved" role="menuitem">Saved on this device</button>
+  <button id="menuInstall" role="menuitem">Install app</button>
+  <span class="pill" role="presentation" style="padding:10px 14px">Offline ready</span>
+ </div>
+</header>
+
+<div class="banner" id="install">
+ <p>Install Billfold to open it like an app, even offline.</p>
+ <button class="btn s" id="instBtn">Install app</button>
+ <button class="icon" style="font-size:18px" id="instX" aria-label="Dismiss">×</button>
+</div>
+
+<div class="layout">
+<main id="editor">
+ <details class="card" open>
+  <summary>Document details</summary>
+  <div class="in">
+   <div class="two">
+    <label class="f">Number<input data-b="num" value="INV-0042"></label>
+    <label class="f">Currency<select id="cur"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="CAD">CAD (CA$)</option><option value="AUD">AUD (A$)</option><option value="CUSTOM">Custom…</option></select></label>
+   </div>
+   <div id="ccBox" class="in" hidden style="padding:0"><div class="two"><label class="f">Currency code<input id="ccode" maxlength="5" placeholder="NGN" autocapitalize="characters" autocomplete="off"></label><label class="f">Symbol<input id="csym" maxlength="4" placeholder="₦" autocomplete="off"></label></div><label class="f">Symbol position<select id="cpos"><option value="b">Before amount (₦1,200.00)</option><option value="a">After amount (1,200.00 ₦)</option></select></label></div>
+   <div class="two">
+    <label class="f">Issue date<input type="date" id="d1" value="2026-12-02"></label>
+    <label class="f inv">Due date<input type="date" id="d2" value="2026-12-16"></label>
+    <label class="f rec">Payment date<input type="date" id="d3" value="2026-12-02"></label>
+   </div>
+   <div class="inv"><div class="legend">Status</div>
+    <div class="chips" id="status" role="radiogroup" aria-label="Status"><label><input type="radio" name="st" value="Draft"><span>Draft</span></label><label><input type="radio" name="st" value="Sent" checked><span>Sent</span></label><label><input type="radio" name="st" value="Paid"><span>Paid</span></label></div>
+   </div>
+  </div>
+ </details>
+
+ <details class="card">
+  <summary>From</summary>
+  <div class="in">
+   <label class="f">Business name<input data-b="from" value="Alder &amp; Finch Studio"></label>
+   <label class="f">Address<textarea data-b="fromAddr">48 Marlow Street
+Portland, OR 97205</textarea></label>
+   <div class="two">
+    <label class="f">Email<input type="email" data-b="fromMail" value="hello@alderfinch.studio"></label>
+    <label class="f">Phone<input type="tel" data-b="fromTel" value="+1 503 555 0142"></label>
+   </div>
+   <label class="f">Tax ID<input data-b="taxId" value="EIN 84-1207733"></label>
+   <div><div class="legend">Logo</div><label class="btn t s">Upload logo<input type="file" accept="image/*" id="logoIn" class="sr"></label> <button class="btn o s" id="logoRm" type="button">Remove</button></div>
+  </div>
+ </details>
+
+ <details class="card">
+  <summary><span class="inv">Bill to</span><span class="rec">Received from</span></summary>
+  <div class="in">
+   <label class="f">Client name<input data-b="to" value="Northline Coffee Roasters"></label>
+   <label class="f">Address<textarea data-b="toAddr">1190 Harbor Avenue
+Seattle, WA 98134</textarea></label>
+   <label class="f">Email<input type="email" data-b="toMail" value="accounts@northline.coffee"></label>
+  </div>
+ </details>
+
+ <details class="card" open>
+  <summary>Line items</summary>
+  <div class="in">
+   <div id="rows"></div>
+   <button class="btn t add" id="add" type="button">+ Add item</button>
+   <p class="hint">Drag ⠿ or use the up and down arrow keys to reorder. Swipe left, or tap ×, to delete.</p>
+  </div>
+ </details>
+
+ <details class="card">
+  <summary>Adjustments</summary>
+  <div class="in">
+   <div class="two">
+    <label class="f">Tax %<input id="taxP" inputmode="decimal" value="8"></label>
+    <label class="f">Tax label<input id="taxL" value="Sales tax"></label>
+   </div>
+   <div class="two">
+    <label class="f">Discount<input id="disc" inputmode="decimal" value="0"></label>
+    <label class="f">Discount type<select id="discT"><option value="p">Percent (%)</option><option value="f">Fixed amount</option></select></label>
+   </div>
+   <label class="f">Shipping or extra fee<input id="ship" inputmode="decimal" value="0"></label>
+  </div>
+ </details>
+
+ <details class="card">
+  <summary>Payment info</summary>
+  <div class="in">
+   <label class="f">Bank details or instructions<textarea data-b="pay">Bank: Cascade Credit Union
+Account name: Alder &amp; Finch Studio
+Routing 323274567 · Account 00481726</textarea></label>
+   <div class="rec"><div class="legend">Payment method</div>
+    <div class="chips" id="method" role="radiogroup" aria-label="Payment method"><label><input type="radio" name="pm" value="Cash"><span>Cash</span></label><label><input type="radio" name="pm" value="Card" checked><span>Card</span></label><label><input type="radio" name="pm" value="Bank transfer"><span>Bank transfer</span></label><label><input type="radio" name="pm" value="Other"><span>Other</span></label></div>
+   </div>
+  </div>
+ </details>
+
+ <details class="card">
+  <summary>Notes and terms</summary>
+  <div class="in">
+   <label class="f">Notes and terms<textarea data-b="notes">Payment due within 14 days. A 1.5% monthly fee applies to late balances.</textarea></label>
+   <label class="f">Footer message<input data-b="foot" value="Thank you for your business."></label>
+  </div>
+ </details>
+
+ <details class="card">
+  <summary>Signature</summary>
+  <div class="in">
+   <canvas id="pad" aria-label="Draw your signature"></canvas>
+   <div class="two"><label class="f">Or type a name<input id="sigT" placeholder="Maren Alder"></label><div style="align-self:end"><button class="btn o s" id="sigC" type="button">Clear</button></div></div>
+  </div>
+ </details>
+
+ <p class="foot">Your data never leaves this device.</p>
+ <div class="bar">
+  <div class="tot"><small>Total</small><b id="grand">$0.00</b></div>
+  <button class="btn o" id="bPrev" type="button">Preview</button>
+  <button class="btn" id="bPdf" type="button">Download PDF</button>
+ </div>
+</main>
+
+<section id="preview" aria-label="Document preview">
+ <div class="acts">
+  <button class="btn t edit" data-go="edit">Edit</button>
+  <button class="btn" id="aPdf">Download PDF</button>
+  <button class="btn o" id="aPrint">Print</button>
+  <button class="btn o" id="aShare">Share</button>
+  <button class="btn t" data-go="custom">Customise</button>
+ </div>
+ <div class="stage" id="stage"><div class="sizer" id="sizer">
+  <article class="doc t-min" id="doc" data-pos="left" data-paper="a4">
+   <div class="dh"><div class="logo" id="logo">A&amp;F</div>
+    <div class="co"><b data-o="from"></b><span data-o="fromAddr"></span>
+<span data-o="fromMail"></span> · <span data-o="fromTel"></span>
+<span data-o="taxId"></span></div></div>
+   <div class="dt"><h2 id="dTitle">Invoice</h2>
+    <dl class="meta"><dt>Number</dt><dd data-o="num"></dd><dt>Issued</dt><dd id="oD1"></dd>
+     <dt class="r-due" id="lD2">Due</dt><dd class="r-due" id="oD2"></dd><dt id="lSt">Status</dt><dd><span class="st" id="oSt">Sent</span></dd></dl></div>
+   <div class="bt"><small id="lBill">Bill to</small><b data-o="to"></b><span data-o="toAddr"></span>
+<span data-o="toMail"></span></div>
+   <table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Amount</th></tr></thead><tbody id="dRows"></tbody></table>
+   <div class="tots"><div><span>Subtotal</span><span id="tS"></span></div><div class="r-disc"><span>Discount</span><span id="tD"></span></div><div class="r-tax"><span id="tTL"></span><span id="tT"></span></div><div class="r-ship"><span>Shipping</span><span id="tH"></span></div><div class="g"><span id="tGL">Total due</span><span id="tG"></span></div></div>
+   <div class="blk r-pay"><small id="lPay">Payment details</small><span data-o="pay"></span></div>
+   <div class="blk r-notes"><small>Notes</small><span data-o="notes"></span></div>
+   <div class="sig"><img id="sigI" alt="" hidden><i id="sigN"></i>Authorised signature</div>
+   <footer data-o="foot"></footer>
+  </article></div></div>
+</section>
+</div>
+
+<section id="saved" aria-label="Saved on this device">
+ <h2>Saved on this device</h2>
+ <p class="note">Stored only on this device. Clearing browser data will remove it.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+  <button class="btn s" id="saveCur">Save current document</button><button class="btn t s" id="exp">Export all as JSON</button><button class="btn t s" id="imp">Import JSON</button><input type="file" id="impIn" accept="application/json,.json" class="sr" tabindex="-1" aria-label="Choose a Billfold backup file">
+  <button class="btn o s" data-go="edit" style="margin-left:auto">Back to editor</button>
+ </div>
+ <div id="list"></div>
+ <p class="foot">Your data never leaves this device.</p>
+</section>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Customise" tabindex="-1">
+ <h2>Customise</h2>
+ <div class="in">
+  <div><div class="legend">Template</div>
+   <div class="tpl" id="tpl" role="radiogroup" aria-label="Template"><label><input type="radio" name="tp" value="t-min" checked><i class="m"></i>Minimal</label><label><input type="radio" name="tp" value="t-classic"><i class="c"></i>Classic</label><label><input type="radio" name="tp" value="t-bold"><i class="b"></i>Bold</label><label><input type="radio" name="tp" value="t-compact"><i class="k"></i>Compact</label></div></div>
+  <div><div class="legend">Accent colour</div>
+   <div class="sw" id="sw" role="radiogroup" aria-label="Accent colour"></div>
+   <label class="f" style="margin-top:10px">Custom hex<input class="hex" id="hex" value="#163300" maxlength="7" spellcheck="false"></label></div>
+  <label class="f">Font<select id="font"><option value="var(--sans)">Sans</option><option value="var(--serif)">Serif</option><option value="var(--mono)">Mono</option></select></label>
+  <div class="two">
+   <div><div class="legend">Logo position</div><div class="seg sm" id="pos" role="group" aria-label="Logo position"><button data-v="left" aria-label="Left" aria-pressed="true">L</button><button data-v="center" aria-label="Center" aria-pressed="false">C</button><button data-v="right" aria-label="Right" aria-pressed="false">R</button></div></div>
+   <div><div class="legend">Logo size</div><div class="seg sm" id="lsz" role="group" aria-label="Logo size"><button data-v="36px" aria-label="Small" aria-pressed="false">S</button><button data-v="48px" aria-label="Medium" aria-pressed="true">M</button><button data-v="72px" aria-label="Large" aria-pressed="false">L</button></div></div>
+  </div>
+ </div>
+ <h3>Show on document</h3>
+ <div id="tgs"></div>
+ <h3>Labels</h3>
+ <div class="in">
+  <label class="f">Document title<input id="lblT" value="Invoice"></label>
+  <div class="two">
+   <label class="f">Paper<select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+   <label class="f">Date format<select id="dfmt"><option value="d">2 Dec 2026</option><option value="u">12/02/2026</option><option value="i">2026-12-02</option></select></label>
+  </div>
+  <label class="f">Number format<select id="nfmt"><option value="en-US">1,234.56</option><option value="de-DE">1.234,56</option><option value="fr-FR">1 234,56</option></select></label>
+  <button class="btn" id="preset" type="button">Save as default brand preset</button>
+  <p class="hint">Stored only on this device. Your data never leaves this device.</p>
+  <button class="btn t" id="done" type="button">Done</button>
+ </div>
+</aside>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
