@@ -152,6 +152,28 @@ The document file name comes from the invoice number, so a saved PDF arrives as
 `INV-0042.pdf` rather than the site name. Only the page itself is printed: the app bar,
 buttons, hints and toasts are all hidden by the print stylesheet.
 
+### Long documents
+
+A document that runs past one page is paginated deliberately rather than left to the browser:
+
+- **Column labels repeat.** The items table is a real `<table>` with a `<thead>`, set to
+  `display: table-header-group` in print, so *Description / Qty / Unit price / Amount* sit at
+  the top of every continuation page.
+- **A running strip repeats.** The table carries a print-only `<tfoot>` with
+  `display: table-footer-group` holding the invoice number and business name
+  (`INV-0042 · Alder & Finch Studio`). It is `display: none` on screen, so it never shows in
+  the app or the preview. This is the cross-browser way to repeat a strip on every page —
+  Chrome, Safari and Firefox all repeat table header and footer groups, unlike
+  `position: fixed` content, which is not repeatable everywhere.
+- **Blocks stay whole.** Rows, the header band, the title, the totals, payment details, notes
+  and the signature block all declare `break-inside: avoid`, and the section headings
+  `break-after: avoid`, so page 2 never opens on half a totals bar or a split signature.
+
+One honest caveat: the page is a fixed-height A4 sheet, so a document that overruns it by even
+30–40px sends that last sliver to a second page. Pagination is correct and identifiable (the
+strip is on both pages), but the tail page is short. Trim a row or shorten the notes if you
+need exactly one page.
+
 ## How the preview works
 
 The preview is a real 794×1123px (A4) or 816×1056px (Letter) page element, scaled with a CSS
@@ -185,8 +207,9 @@ flagged.
 - **iOS Safari** cannot be prompted to install: use Share → *Add to Home Screen*. The Install
   buttons say so rather than doing nothing, and the app detects standalone mode so the prompt
   is not offered twice.
-- Long documents spill onto a second page; multi-page breaks are not tuned (the totals block
-  and signature can land awkwardly).
+- Long documents paginate correctly — repeating column labels and running strip, no split
+  totals or signature — but a document that overruns the sheet by only 30–40px still gets a
+  short second page. Trim a row to fit one page; there is no automatic shrink.
 - An uploaded logo is stored at its original resolution in every saved document. A large
   phone photo can exhaust the `localStorage` quota — resize it before uploading.
 - The undo toast is single-slot and expires after a few seconds, so only the most recent

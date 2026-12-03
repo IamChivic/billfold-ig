@@ -66,6 +66,8 @@ function render(){
  $('#lD2').classList.remove('r-due');$('#oD2').classList.remove('r-due');
  if(!rec){$('#lD2').classList.add('r-due');$('#oD2').classList.add('r-due')}
  $('#lPay').textContent=rec?'Paid with':'Payment details';
+ /* the strip that repeats at the foot of every printed page */
+ $('#runId').textContent=[$('[data-b=num]').value,$('[data-b=from]').value].filter(Boolean).join(' \u00b7 ');
  fitSig();
  autoSave();
  fit();
