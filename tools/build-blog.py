@@ -1,4 +1,8 @@
 import json, os
+from datetime import datetime
+from email.utils import format_datetime
+from html import escape
+from urllib.parse import quote
 
 BASE = 'https://iamchivic.github.io/billfold-ig'
 LIC = 'https://github.com/IamChivic/billfold-ig/blob/main/LICENSE'
@@ -33,6 +37,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="%(url)s">
 <link rel="license" href="%(lic)s" title="MIT License">
+<link rel="alternate" type="application/rss+xml" title="Billfold — Writing" href="%(base)s/feed.xml">
 %(social)s
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -963,6 +968,27 @@ def ld_post(p, i):
         d["@graph"][0]["keywords"] = ", ".join(p['kw'])
     return json.dumps(d, indent=1)
 
+def share_block(p):
+    """Plain links only. A share widget would be a third-party script on a page that
+    promises it makes no requests, and a link the reader has to click is not the same
+    thing as a tracker that runs on load."""
+    u = f"{BASE}/blog-{p['slug']}.html"
+    q = lambda v: quote(str(v), safe=':/')
+    return f'''
+   <aside class="share" aria-label="Share this post">
+    <p class="legend">Share this post</p>
+    <div class="share-row">
+     <button class="btn o s" type="button" data-share-copy hidden>Copy link</button>
+     <button class="btn o s" type="button" data-share-native hidden>Share…</button>
+     <a class="btn o s" href="mailto:?subject={q('Billfold: ' + p['title'])}&amp;body={q(p['excerpt'] + chr(10) + chr(10) + u)}">Email</a>
+     <a class="btn o s" href="https://x.com/intent/tweet?text={q(p['title'])}&amp;url={q(u)}" target="_blank" rel="noopener noreferrer">X</a>
+     <a class="btn o s" href="https://www.linkedin.com/sharing/share-offsite/?url={q(u)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+    <p class="hint" data-share-note role="status" aria-live="polite"></p>
+    <p class="hint">A feed of every post: <a href="feed.xml">RSS</a>.</p>
+   </aside>'''
+
+
 def post_link(p, rel, arrow):
     return (f'<a class="pn-a" href="blog-{p["slug"]}.html">\n'
             f'    <small>{rel}</small>\n'
@@ -983,6 +1009,7 @@ for i, p in enumerate(POSTS):
         'desc': p['seo'],
         'url': f"{BASE}/blog-{p['slug']}.html",
         'lic': LIC,
+        'base': BASE,
         'social': social(stitle, p['seo'], f"{BASE}/blog-{p['slug']}.html",
                          f"{BASE}/img/blog/{p['cover']}.svg", p['alt'], 'article',
                          f'\n<meta property="article:published_time" content="{p["date"]}T09:00:00+00:00">'
@@ -990,6 +1017,7 @@ for i, p in enumerate(POSTS):
         'ld': ld_post(p, i),
         'nav': nav('blog'),
     }
+    share = share_block(p)
     html += f'''<main id="main">
  <article class="post">
   <header class="post-head">
@@ -1003,13 +1031,14 @@ for i, p in enumerate(POSTS):
   <footer class="post-foot">
    <p class="post-cta"><b>Billfold</b> makes invoices and receipts in your browser and keeps them
    on your device. No account, no upload. <a href="./">Open the editor</a>.</p>
+{share}
    <nav class="post-nav" aria-label="More posts">{''.join(pn)}</nav>
    <p class="post-back"><a href="blog.html">← All posts</a></p>
   </footer>
  </article>
 </main>
 '''
-    html += TAIL % {'footnav': FOOTNAV, 'script': ''}
+    html += TAIL % {'footnav': FOOTNAV, 'script': '<script src="js/share.js" defer></script>\n'}
     open(f'blog-{p["slug"]}.html', 'w').write(html)
     print('wrote blog-%s.html' % p['slug'])
 
@@ -1052,6 +1081,7 @@ html = HEAD % {
     'desc': seo,
     'url': BASE + '/blog.html',
     'lic': LIC,
+    'base': BASE,
     'social': social('Writing — Billfold', seo, BASE + '/blog.html', BASE + '/docs/og-card.png',
                      'Billfold invoice preview on a phone, with the line Your data never leaves this device.',
                      'website'),
@@ -1063,6 +1093,8 @@ html += f'''<main id="main">
   <h1>Writing</h1>
   <p class="lede">Notes on invoicing, record-keeping and small software that does not want your
   data. No newsletter, no email capture, no tracking pixels — a page you can read.</p>
+  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Fourteen posts, no account, nothing
+  to unsubscribe from.</span></p>
  </header>
 
  <ul class="grid" id="grid">
@@ -1082,3 +1114,49 @@ html += f'''<main id="main">
 html += TAIL % {'footnav': FOOTNAV, 'script': '<script src="js/blog.js" defer></script>\n'}
 open('blog.html', 'w').write(html)
 print('wrote blog.html with %d cards' % len(cards))
+
+# ----------------------------------------------------------------------------- feed
+# RSS 2.0, built from the same table as the cards, so the feed cannot go stale the way
+# a hand-maintained one does. Two things are easy to get wrong and are handled here:
+# items need absolute URLs, and pubDate must be RFC-822, not the ISO date used on the
+# page and in the JSON-LD.
+def rfc822(iso):
+    return format_datetime(datetime.fromisoformat(iso + "T09:00:00+00:00"))
+
+def x(t):
+    return escape(str(t))
+
+items = []
+for p in POSTS:
+    u = f"{BASE}/blog-{p['slug']}.html"
+    items.append(f""" <item>
+  <title>{x(p['title'])}</title>
+  <link>{x(u)}</link>
+  <guid isPermaLink="true">{x(u)}</guid>
+  <pubDate>{rfc822(p['date'])}</pubDate>
+  <category>{x(p['topic'])}</category>
+  <description>{x(p['excerpt'])}</description>
+ </item>""")
+
+feed = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+ <title>Billfold — Writing</title>
+ <link>{BASE}/blog.html</link>
+ <atom:link href="{BASE}/feed.xml" rel="self" type="application/rss+xml"/>
+ <description>Notes on invoicing, small-business record-keeping, and software that does not want your data.</description>
+ <language>en</language>
+ <copyright>Copyright (c) 2026 IamChivic. MIT licensed.</copyright>
+ <lastBuildDate>{rfc822(POSTS[0]['date'])}</lastBuildDate>
+ <generator>tools/build-blog.py</generator>
+ <image>
+  <url>{BASE}/icons/icon-192.png</url>
+  <title>Billfold — Writing</title>
+  <link>{BASE}/blog.html</link>
+ </image>
+{chr(10).join(items)}
+</channel>
+</rss>
+"""
+open('feed.xml', 'w', encoding='utf-8').write(feed)
+print('wrote feed.xml with %d items' % len(items))

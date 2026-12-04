@@ -27,6 +27,10 @@ li{margin-bottom:6px}
 code,kbd{font:500 .92em/1.4 var(--mono);background:var(--tonal);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
 hr{border:0;border-top:1px solid var(--line);margin:26px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* app.css has this and pages.css did not: without it, a class that sets display (.btn,
+   .pc) beats the user-agent [hidden]{display:none}, so every element the markup hides goes
+   on showing — the JS-only share buttons, and every card past the first batch in the feed */
+[hidden]{display:none!important}
 .sr input,.sr label{position:absolute;width:1px;height:1px;min-height:0;opacity:0;pointer-events:none}
 /* header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:12px;padding:0 12px 0 16px;min-height:64px;background:var(--sage)}
@@ -133,6 +137,19 @@ form.contact{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .prose code{font-size:.88em}
 .prose a{color:var(--forest)}
 .post-foot{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+/* share row: a legend, then plain links and one button that only appears with JS */
+.share{margin:22px 0 20px}
+.share .legend{margin-bottom:9px}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-row .btn{min-height:44px;padding:0 14px;font-size:14px;gap:6px}
+.share .hint{margin:9px 0 0;min-height:1.1em}
+.share .hint:empty{display:none}
+.share-url{width:100%;margin-top:6px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+ background:var(--sage);color:var(--ink);font:400 14px/1.4 var(--mono)}
+.rssline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:16px 0 0;font-size:14px;color:var(--mute)}
+.rssline a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--forest);text-decoration:none}
+.rssline a:hover{text-decoration:underline}
+.rssline span{font-size:13px}
 .post-cta{margin:0 0 22px;padding:16px 18px;background:var(--tonal);border-radius:16px;font-size:15px}
 .post-nav{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 18px}
 .pn-a{display:grid;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);
@@ -170,7 +187,7 @@ form.contact{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* static pages should print as plain prose, not chrome */
 @media print{
- .top,footer.site nav,.pillrow,.skip,.more,.pc-more,.post-nav{display:none!important}
+ .top,footer.site nav,.pillrow,.skip,.more,.pc-more,.post-nav,.share,.rssline{display:none!important}
  .grid{display:block}
  .pc{display:block;border:0;border-bottom:1px solid #d9e1d2;border-radius:0;margin-bottom:14px;padding-bottom:10px}
  .pc-thumb{display:none}

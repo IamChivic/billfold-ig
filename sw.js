@@ -2,7 +2,7 @@
    works with no connection. Bump VERSION to force a clean refresh of every
    cached file (otherwise navigation is network-first and assets update in the
    background, so a normal reload already picks changes up). */
-const VERSION = 'billfold-v13';
+const VERSION = 'billfold-v14';
 const SHELL = [
   'index.html',
   'css/app.css',
@@ -30,6 +30,7 @@ const SHELL = [
   'blog-json-backup.html',
   'blog-free-tools-cost.html',
   'js/blog.js',
+  'js/share.js',
   'img/blog/invoice-in-minutes.svg',
   'img/blog/best-free-invoice-generators.svg',
   'img/blog/professional-invoice-without-word.svg',

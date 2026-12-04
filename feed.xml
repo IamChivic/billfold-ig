@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+ <title>Billfold — Writing</title>
+ <link>https://iamchivic.github.io/billfold-ig/blog.html</link>
+ <atom:link href="https://iamchivic.github.io/billfold-ig/feed.xml" rel="self" type="application/rss+xml"/>
+ <description>Notes on invoicing, small-business record-keeping, and software that does not want your data.</description>
+ <language>en</language>
+ <copyright>Copyright (c) 2026 IamChivic. MIT licensed.</copyright>
+ <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0000</lastBuildDate>
+ <generator>tools/build-blog.py</generator>
+ <image>
+  <url>https://iamchivic.github.io/billfold-ig/icons/icon-192.png</url>
+  <title>Billfold — Writing</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog.html</link>
+ </image>
+ <item>
+  <title>Free Invoice Generator: Create and Download Invoices in Minutes</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-online-invoice-maker.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-online-invoice-maker.html</guid>
+  <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+  <category>Basics</category>
+  <description>Four minutes from blank form to downloaded PDF — and the two print settings that decide whether the address bar ends up on your client’s copy.</description>
+ </item>
+ <item>
+  <title>7 Best Free Invoice Generators for Small Businesses</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-best-free-invoice-generators.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-best-free-invoice-generators.html</guid>
+  <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+  <category>Tools</category>
+  <description>There is no single best free invoice generator — only the best one for your constraint. Seven options, each with the catch stated plainly.</description>
+ </item>
+ <item>
+  <title>How to Make a Professional Invoice Without Microsoft Word</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-invoice-without-word.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-invoice-without-word.html</guid>
+  <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+  <category>Basics</category>
+  <description>Word is a word processor being asked to do arithmetic and page layout. The breakages are predictable — and they all show up on the client’s side.</description>
+ </item>
+ <item>
+  <title>How to Create an Invoice Online for Free</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-free-invoice-generator.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-free-invoice-generator.html</guid>
+  <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+  <category>Basics</category>
+  <description>Six steps, about five minutes — and one thing to check first: whether the free invoice generator you picked will still let you download it once it has you.</description>
+ </item>
+ <item>
+  <title>Invoice vs Receipt: What’s the Difference?</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-invoice-vs-receipt.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-invoice-vs-receipt.html</guid>
+  <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+  <category>Basics</category>
+  <description>One is a request, the other is an acknowledgement. Confusing them is the most common paperwork mistake in small business — and the easiest to fix.</description>
+ </item>
+ <item>
+  <title>Your invoice number is a record, not a detail</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-invoice-number.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-invoice-number.html</guid>
+  <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+  <category>Records</category>
+  <description>A number is the one field on the page that has to be unique forever. Two invoices claiming the same identity is worse than no number at all.</description>
+ </item>
+ <item>
+  <title>What actually happens when you press Download PDF</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-print-to-pdf.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-print-to-pdf.html</guid>
+  <pubDate>Fri, 27 Nov 2026 09:00:00 +0000</pubDate>
+  <category>Internals</category>
+  <description>No library, no server: the button calls the browser print dialog and your machine writes the file. Which explains the URL that sometimes appears.</description>
+ </item>
+ <item>
+  <title>The fields an invoice needs, and the ones it does not</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-invoice-fields.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-invoice-fields.html</guid>
+  <pubDate>Fri, 20 Nov 2026 09:00:00 +0000</pubDate>
+  <category>Basics</category>
+  <description>Most invoice problems are not cosmetic: a missing date, an unclear total, terms nobody read. A short checklist, and the fields you can drop.</description>
+ </item>
+ <item>
+  <title>Invoicing from a phone with no signal</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-offline-invoicing.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-offline-invoicing.html</guid>
+  <pubDate>Fri, 13 Nov 2026 09:00:00 +0000</pubDate>
+  <category>Offline</category>
+  <description>The moment you want to write an invoice is usually the moment the network is worst. What works with no signal, and what does not.</description>
+ </item>
+ <item>
+  <title>Chasing a late payment without burning the client</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-chasing-late-payments.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-chasing-late-payments.html</guid>
+  <pubDate>Fri, 06 Nov 2026 09:00:00 +0000</pubDate>
+  <category>Money</category>
+  <description>Almost every late invoice is a filing problem, not a conspiracy. A calm sequence, and how to make the document easy to pay once it is found.</description>
+ </item>
+ <item>
+  <title>Where your invoices actually live</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-where-data-lives.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-where-data-lives.html</guid>
+  <pubDate>Fri, 30 Oct 2026 09:00:00 +0000</pubDate>
+  <category>Privacy</category>
+  <description>&quot;It stays on your device&quot; is easy to say. Here is the exact list of what is written, where, and what deletes it.</description>
+ </item>
+ <item>
+  <title>A logo, a watermark, and when to use neither</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-logo-and-watermark.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-logo-and-watermark.html</guid>
+  <pubDate>Fri, 23 Oct 2026 09:00:00 +0000</pubDate>
+  <category>Design</category>
+  <description>Both are additions, in a document whose job is to be read once and paid. Use them when they help, and leave the space empty when they do not.</description>
+ </item>
+ <item>
+  <title>Your backup is a text file you can read</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-json-backup.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-json-backup.html</guid>
+  <pubDate>Fri, 16 Oct 2026 09:00:00 +0000</pubDate>
+  <category>Data</category>
+  <description>No proprietary archive, no viewer to install. A backup you cannot read in a text editor is not a backup you control.</description>
+ </item>
+ <item>
+  <title>If the tool is free, who reads your invoices?</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-free-tools-cost.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-free-tools-cost.html</guid>
+  <pubDate>Fri, 09 Oct 2026 09:00:00 +0000</pubDate>
+  <category>Privacy</category>
+  <description>Free software is paid for somehow. The useful question is not what it costs but what the price is, and who pays it.</description>
+ </item>
+</channel>
+</rss>

@@ -52,6 +52,9 @@ via the browser's own print dialog, and it can put a drawn or typed signature on
 - **MIT licensed** — read it, fork it, sell it, self-host it. The app is a folder of static
   files with no build step, so the licence is the only thing between you and running it
   yourself.
+- **Following and sharing** — an RSS 2.0 feed generated from the same table as the cards, so
+  it cannot go stale, and a share row on every post: copy link, Email, X and LinkedIn as plain
+  links. No share widgets, so no third-party requests.
 - **A blog** — fourteen posts on invoicing and privacy, in a card grid that is three columns on
   a desktop, two on a tablet and one on a phone. Every card has a 16:9 cover, a title, a
   two-line excerpt and **Read more**, and the feed reveals six at a time behind **Load more**.
@@ -103,6 +106,7 @@ python3 -m http.server 8000
 index.html          markup, <style id="pg"> (the print page-size rule), head links and JSON-LD
 blog.html           the feed: a responsive card grid with Load more
 blog-*.html         fourteen posts, one static file each
+feed.xml            RSS 2.0, generated from the same table of posts
 about.html          what the tool is, what it does not do, and seven questions answered
 privacy.html        every storage key, every third party, and how to delete all of it
 contact.html        the Formspree form, with a plain-POST path for no-JavaScript
@@ -112,6 +116,7 @@ css/fonts.css       @font-face declarations pointing at fonts/
 js/app.js           all behaviour: state, totals, templates, storage, print, install, SW
 js/contact.js       progressive enhancement for the contact form only
 js/blog.js          the Load more behaviour for the feed
+js/share.js         copy-link and native share on a post
 img/blog/           fourteen 16:9 SVG covers, hand-authored, about 1.5 KB each
 manifest.webmanifest  name, colours and icons for installing to a home screen
 sw.js               service worker: precaches all four pages and serves them offline
@@ -150,7 +155,7 @@ service worker is caching the app.
 visit, so the app opens and works with no network. It is also what makes the PWA installable.
 
 - **Pages** are network-first, so an ordinary reload always picks up a new deploy and falls
-  back to the cached copy only when the network fails. There are eighteen documents now, and
+  back to the cached copy only when the network fails. There are nineteen documents now, and
   they are cached *by their own URL*: the earlier version stored every navigation under the key
   `index.html`, which would have made `/about.html` open the editor once offline. The app shell
   is still the last resort, for a page that was never cached.
@@ -388,6 +393,49 @@ Each post carries a `BlogPosting` with a published date, section, publisher and 
 `BreadcrumbList`; the index carries a `Blog`, a `CollectionPage`, a `BreadcrumbList` and an
 `ItemList` of every post, which is what gives a search engine the ordering.
 
+## Follow the blog (RSS)
+
+`feed.xml` is RSS 2.0, written by the same `tools/build-blog.py` run that writes the pages, from
+the same table of posts. That matters: a hand-maintained feed goes stale silently the first time
+someone adds a post and forgets it, and a stale feed is worse than none because reader users
+stop seeing new writing.
+
+- **Absolute URLs and RFC-822 dates.** Feed items cannot use the ISO dates the page and the
+  JSON-LD use — `pubDate` has to be `Fri, 04 Dec 2026 09:00:00 +0000`. The script converts, so
+  the two formats cannot drift.
+- **`<guid isPermaLink="true">`** is the post URL, which is the same identifier the canonical tag
+  uses. Change a slug and readers will correctly show it as a new item rather than an edit.
+- **Discovery.** Every one of the nineteen pages carries
+  `<link rel="alternate" type="application/rss+xml">`, so a reader can find the feed from any
+  post, and the blog index has a visible *Subscribe via RSS* line.
+- **Not precached.** `feed.xml` is not in the service worker shell. Reading a feed offline is
+  not a thing anyone wants, and it keeps the cache to what the app actually needs.
+
+**Why a feed and not a newsletter.** A feed needs no email address, has no subscriber list to
+leak, and there is nothing to unsubscribe from — the subscription lives in the reader. That is
+the same posture as the rest of the site. If you ever pipe the feed into an email service,
+`privacy.html` becomes wrong, not just incomplete: the service would be collecting addresses,
+and the policy currently says there is no newsletter and no email capture.
+
+## Sharing a post
+
+Every post has a share row under the call to action: **Copy link**, **Email**, **X**,
+**LinkedIn**, and **Share…** where the browser supports `navigator.share`.
+
+- **Plain anchors, no widgets.** A share button that loads an embedded script would be a
+  third-party request and a tracker on a page that promises neither. These are links; nothing is
+  loaded and nothing is sent until you choose to click one.
+- **The copy button is hidden until the script runs**, so a browser with JavaScript off never
+  sees a button that cannot copy. It uses the clipboard API, falls back to the
+  select-and-`execCommand` trick on an insecure context or an old browser, and when both are
+  refused it hands the URL over in a pre-selected field instead of pointing at an address bar
+  that an installed app does not have.
+- **The result is announced**, not just coloured: a `role="status"` line changes to *Link
+  copied to the clipboard*, and the label reads *Copied* for two seconds before reverting.
+- **No Mastodon or Bluesky buttons.** Both need an instance before a share URL can be built, so
+  a generic button would either mis-route people or ask them to type a domain. Copy link is the
+  answer that works everywhere.
+
 ## Being found (SEO and schema)
 
 Each page has a unique `<title>`, a description, a canonical URL, Open Graph and Twitter card
@@ -504,8 +552,10 @@ flagged.
   anywhere on the site — a new post is a card, a file and a sitemap line, and nothing discovers
   it automatically.
 - Blog post dates are the publishing date, and they are written into the visible page, the
-  `article:published_time` tag and the `BlogPosting`. Change one and you should change all
-  three, or the page contradicts itself.
+  `article:published_time` tag, the `BlogPosting` and the RSS `pubDate`. Change one and you
+  should change all four, or the page contradicts itself. The feed is the one that uses
+  RFC-822 (`Fri, 04 Dec 2026 09:00:00 +0000`) rather than ISO, which is easy to get wrong by
+  hand and is why the feed is generated rather than maintained.
 - The FAQ answers, the SEO copy and the privacy policy are accurate as of the date on the
   privacy page. Nothing enforces that they stay accurate; if you change what the app stores or
   sends, those pages are yours to update.
