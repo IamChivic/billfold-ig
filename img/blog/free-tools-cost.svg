@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="A price tag and an eye crossed out">
+<defs><pattern id="d" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#163300" opacity=".07"/></pattern></defs>
+<rect width="1280" height="720" fill="#eef2e9"/><rect width="1280" height="720" fill="url(#d)"/>
+<path d="M430 200h300l220 220-300 300-220-220z" fill="#e2f6d3" stroke="#163300" stroke-width="12" stroke-linejoin="round"/>
+<circle cx="530" cy="292" r="34" fill="#fff" stroke="#163300" stroke-width="12"/>
+<g transform="translate(880 380)"><ellipse cx="0" cy="0" rx="150" ry="88" fill="#fff" stroke="#163300" stroke-width="12"/>
+<circle cx="0" cy="0" r="42" fill="#163300"/>
+<path d="M-190 -110L190 110" stroke="#b4330a" stroke-width="22" stroke-linecap="round"/></g>
+</svg>

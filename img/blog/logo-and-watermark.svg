@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="A logo shape overlapping a transparent watermark shape">
+<defs><pattern id="d" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#163300" opacity=".07"/></pattern></defs>
+<rect width="1280" height="720" fill="#eef2e9"/><rect width="1280" height="720" fill="url(#d)"/>
+<circle cx="540" cy="340" r="210" fill="#163300"/>
+<rect x="600" y="190" width="300" height="300" rx="18" fill="#9fe870" fill-opacity=".62" stroke="#163300" stroke-width="10"/>
+<circle cx="880" cy="520" r="60" fill="none" stroke="#163300" stroke-width="12" stroke-dasharray="18 14"/>
+</svg>

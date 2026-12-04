@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Stacked storage layers on a device">
+<defs><pattern id="d" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#163300" opacity=".07"/></pattern></defs>
+<rect width="1280" height="720" fill="#eef2e9"/><rect width="1280" height="720" fill="url(#d)"/>
+<g stroke="#163300" stroke-width="12" stroke-linejoin="round">
+<path d="M640 130l300 120-300 120-300-120z" fill="#9fe870"/>
+<path d="M340 320l300 120 300-120" fill="#e2f6d3"/>
+<path d="M340 430l300 120 300-120" fill="#fff"/>
+</g>
+</svg>

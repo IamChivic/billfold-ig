@@ -1,0 +1,623 @@
+import json, os
+
+BASE = 'https://iamchivic.github.io/billfold-ig'
+LIC = 'https://github.com/IamChivic/billfold-ig/blob/main/LICENSE'
+
+NAV = ''' <nav aria-label="Site">
+  <a href="./">Editor</a>
+  <a href="blog.html"%(cur)s>Writing</a>
+  <a href="about.html"%(about)s>About</a>
+  <a href="privacy.html"%(priv)s>Privacy</a>
+  <a href="contact.html">Contact</a>
+ </nav>'''
+
+def nav(cur=''):
+    return NAV % {'cur': ' aria-current="page"' if cur == 'blog' else '',
+                  'about': ' aria-current="page"' if cur == 'about' else '',
+                  'priv': ' aria-current="page"' if cur == 'privacy' else ''}
+
+FOOTNAV = ''' <nav aria-label="Site">
+  <a href="./">Editor</a><a href="blog.html">Writing</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a>
+ </nav>
+ <p>Billfold is free and open source, <a href="%s">MIT licensed</a>. Your data never leaves this device.</p>''' % LIC
+
+HEAD = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef2e9">
+<title>%(title)s</title>
+<meta name="description" content="%(desc)s">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="%(url)s">
+<link rel="license" href="%(lic)s" title="MIT License">
+%(social)s
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/pages.css">
+<script type="application/ld+json">
+%(ld)s
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="26" height="26">Billfold</a>
+%(nav)s
+</header>
+'''
+
+TAIL = '''<footer class="site">
+%(footnav)s
+</footer>
+%(script)s</body>
+</html>
+'''
+
+def social(title, desc, url, image, alt, kind='article', extra=''):
+    return f'''<meta property="og:type" content="{kind}">
+<meta property="og:site_name" content="Billfold">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="{alt}">{extra}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{image}">'''
+
+# ----------------------------------------------------------------------------- posts
+POSTS = [
+ dict(
+  slug='invoice-number', cover='invoice-number', topic='Records',
+  date='2026-12-04', shown='4 Dec 2026', mins=4,
+  title='Your invoice number is a record, not a detail',
+  seo='Why invoice numbering matters: what the number is for, how to pick a scheme, why you never renumber a sent invoice, and what Billfold does about it.',
+  lede='A number is the only thing on the page that has to be unique forever. Get it wrong once and you have two documents claiming the same identity.',
+  excerpt='A number is the one field on the page that has to be unique forever. Two invoices claiming the same identity is worse than no number at all.',
+  alt='Three invoice documents in sequence',
+  body='''
+<p>Every other field on an invoice can be corrected. You can reissue a document with a fixed
+address, a better description, a total that adds up. The number is different: once it has been
+sent, it is the identity of a record that both sides now hold.</p>
+
+<h2>What the number is actually for</h2>
+<p>It does three jobs, and only the first is obvious.</p>
+<ul>
+<li><b>It matches a payment to a document.</b> When the money arrives six weeks later with
+"ref: 0042" in the reference field, the number is the only reliable join.</li>
+<li><b>It shows the sequence is intact.</b> A gap in a numbering series is the first thing an
+accountant asks about. It is usually an accident, but it has to be explained either way.</li>
+<li><b>It is how you refer to the work later.</b> "As discussed on invoice 0042" is a
+sentence that needs no further context.</li>
+</ul>
+
+<h2>Pick a scheme and stay on it</h2>
+<p>Prefix plus a zero-padded counter is enough: <code>INV-0042</code>, <code>REC-0019</code>.
+The zero padding is not decorative — it sorts correctly as text, so a folder listing is also a
+chronological listing.</p>
+<p>If you invoice the same client repeatedly, resist the urge to number by client
+(<code>ACME-7</code>). You will end up with three parallel series and no single answer to "how
+many invoices did I send last year".</p>
+
+<h2>Never renumber a sent invoice</h2>
+<p>If a document is wrong, the fix is a credit note that cancels it plus a new invoice with the
+next number. Deleting and reissuing under the same number leaves you with two different
+documents bearing one identity, and the client's copy is now a forgery of your own record.</p>
+<p>Most jurisdictions want a unique, sequential series with no gaps; some impose more. This page
+is not tax advice — check what your own rules require, then keep the sequence boring.</p>
+
+<h2>What Billfold does, and does not do</h2>
+<p>It keeps one series per document type, so receipts and invoices cannot collide, and it
+autosaves the number with the rest of the document. After you print, it offers the next number
+as a suggestion with an <b>Undo</b> — a suggestion, not a silent change, because a tool that
+quietly increments your records when a print dialog is cancelled is a tool that creates gaps for
+you.</p>
+<p>It does not stop you typing the same number twice. No offline tool can, because there is no
+central register to check against. Your saved list is the register: glance at it before you send.</p>
+'''),
+
+ dict(
+  slug='print-to-pdf', cover='print-to-pdf', topic='Internals',
+  date='2026-11-27', shown='27 Nov 2026', mins=5,
+  title='What actually happens when you press Download PDF',
+  seo='How Billfold makes a PDF: no library, no server, just the browser print dialog. Why margins must be None, why a URL appears on some printouts, and what happens to your links.',
+  lede='There is no PDF library in Billfold, and no server. The button calls the same dialog you would get from Ctrl-P, and your browser writes the file.',
+  excerpt='No library, no server: the button calls the browser print dialog and your machine writes the file. Which explains the URL that sometimes appears.',
+  alt='A document printing to PDF',
+  body='''
+<p>Download PDF does two things. It sets the page size, and it calls <code>print()</code>. That
+is the whole mechanism. Everything after that point belongs to your browser, not to Billfold.</p>
+
+<h2>Why that is a feature</h2>
+<p>A PDF is a file on your disk. If the app generated it on a server, the document would have
+to be uploaded first — which is the exact thing this tool exists to avoid. Using the browser's
+own print path means the data never crosses a network boundary, including during export.</p>
+<p>It also means the PDF is as good as your browser's print engine, which is the same engine
+that prints bank statements. Fonts are embedded, text stays selectable, and links survive as
+real annotations.</p>
+
+<h2>The URL and date that sometimes appear</h2>
+<p>Every browser print dialog can add its own header and footer: the page address, the date, the
+page number. That is browser chrome, not part of the document, and no CSS can remove it — the
+only lever the page has is the margin.</p>
+<p>With margins set to zero, there is no space for the browser to put its header or footer, so
+they do not print. That is why the app sets <code>@page { margin: 0 }</code> and why the first
+time you press print it tells you to keep <b>Margins: None</b> and untick <b>Headers and
+footers</b>. If you switch to a margin preset, the address comes back.</p>
+
+<h2>Why the preview is a real page</h2>
+<p>The document element is an actual 794×1123 pixel box (A4) or 816×1056 (US Letter), scaled
+down with a transform to fit your screen. It is not a separate layout that approximates the
+print output — it is the same element, the same CSS, the same measurement. What you see really
+is what prints.</p>
+
+<h2>What breaks, honestly</h2>
+<ul>
+<li><b>Safari sometimes drops backgrounds</b> unless "Print backgrounds" is on. The totals bar
+is a filled block, so it goes grey instead of green.</li>
+<li><b>Very long documents</b> can leave a short second page. The app offers a <b>Tight
+spacing</b> switch rather than guessing, because a wrong automatic decision would silently
+change the spacing of a real invoice.</li>
+<li><b>Links are annotations</b>, so they work on screen and are invisible on paper. That is
+why a printed invoice prints the address under each payment link.</li>
+</ul>
+'''),
+
+ dict(
+  slug='invoice-fields', cover='invoice-fields', topic='Basics',
+  date='2026-11-20', shown='20 Nov 2026', mins=4,
+  title='The fields an invoice needs, and the ones it does not',
+  seo='A plain checklist for small invoices: what must be on the page for the client and the tax office, and which additions make a document worse rather than better.',
+  lede='Most invoice problems are not cosmetic. They are a missing date, an unclear total, or three lines of terms nobody read.',
+  excerpt='Most invoice problems are not cosmetic: a missing date, an unclear total, terms nobody read. A short checklist, and the fields you can drop.',
+  alt='A grid of invoice fields with one removed',
+  body='''
+<p>An invoice is a request for money with enough context to be acted on. That is a lower bar
+than most templates suggest, and a higher one than most first drafts clear.</p>
+
+<h2>The non-negotiables</h2>
+<ul>
+<li><b>Who is asking.</b> Your business name, and an address that matches your records.</li>
+<li><b>Who is being asked.</b> The client's legal name — the entity that will pay — not the
+first name of the person who hired you.</li>
+<li><b>A unique number.</b> See <a href="blog-invoice-number.html">the post on numbering</a>.</li>
+<li><b>An issue date.</b> Without it, the payment terms have no anchor.</li>
+<li><b>What was supplied.</b> Description, quantity, unit price, line amount. "Design work —
+$1,800" is a line item; "services" is a conversation.</li>
+<li><b>The total.</b> Subtotal, any tax, and the amount actually due, all adding up.</li>
+<li><b>How to pay.</b> Bank details or a payment link, printed on the document rather than
+"as discussed".</li>
+</ul>
+
+<h2>Worth adding when they apply</h2>
+<p>A due date or payment terms (both, if you want to charge late fees), a purchase order
+reference if the client needs one to pay you, your tax identifier if you have one, and a note
+about what the total includes.</p>
+
+<h2>What quietly makes a document worse</h2>
+<ul>
+<li><b>A logo you do not need.</b> It never got anyone paid. If you have no logo file, an empty
+space is more professional than a placeholder monogram.</li>
+<li><b>A watermark on a final invoice.</b> Watermarks belong on drafts and proofs. Under a
+number column they read as a photocopy of something you did not want seen.</li>
+<li><b>Terms you copied from a template.</b> "Late payment attracts 1.5% monthly" is only
+enforceable if it was on the document the client agreed to. Copying it badly is worse than
+omitting it.</li>
+<li><b>Three colours and two typefaces.</b> Every element you add is one more thing the client
+reads before they find the total.</li>
+</ul>
+
+<h2>Turn the rest off</h2>
+<p>Billfold treats each block as a switch: tax, discount, shipping, due date, signature, notes,
+payment details, logo, watermark, payment links. Start with everything you actually need, then
+turn off the rest. A short invoice with a clear total looks like a business that knows what it
+is doing — because it is one.</p>
+'''),
+
+ dict(
+  slug='offline-invoicing', cover='offline-invoicing', topic='Offline',
+  date='2026-11-13', shown='13 Nov 2026', mins=4,
+  title='Invoicing from a phone with no signal',
+  seo='How to make an invoice offline: install Billfold to the home screen, work with no connection, print to PDF locally. And the limits you should know before you rely on it.',
+  lede='Site visits, market stalls, studios in basements. The moment you want to write an invoice is usually the moment the network is worst.',
+  excerpt='The moment you want to write an invoice is usually the moment the network is worst. What works with no signal, and what does not.',
+  alt='A phone working with no connection',
+  body='''
+<p>A web app that needs a connection is a web app with a landlord. Billfold is built the other
+way: the files live on your device after the first visit, and the document lives there anyway.</p>
+
+<h2>Making it work before you lose signal</h2>
+<ol>
+<li>Open the site once on a connection.</li>
+<li>Install it: <b>⋮ → Install app</b> on Android, or Share → <i>Add to Home Screen</i> on
+iOS. iOS has no install prompt — the button explains the manual route rather than doing
+nothing.</li>
+<li>Wait for the pill in the ⋮ menu to read <b>Offline ready</b>. That means the service worker
+has cached the whole app.</li>
+</ol>
+<p>Now it opens from the home screen with no address bar and no network.</p>
+
+<h2>What works offline</h2>
+<ul>
+<li>Everything in the editor: line items, tax, discounts, templates, logo, watermark, signature.</li>
+<li>Autosave and saved documents, which are written to the device, not posted anywhere.</li>
+<li>Printing to PDF, because the PDF is produced by your browser's print dialog.</li>
+<li>The writing pages you have already opened — this post included, if you read it once.</li>
+</ul>
+
+<h2>What does not</h2>
+<ul>
+<li><b>Sync.</b> There is no server, so two devices do not talk. Export JSON on one, import it on
+the other.</li>
+<li><b>Recovery.</b> Clearing site data without a backup deletes the documents, and nothing
+else holds a copy.</li>
+<li><b>The contact form.</b> It posts to a form service and needs a connection. The app itself
+has no network code at all.</li>
+</ul>
+
+<p>Before a long trip: take a JSON backup, and open the app once while you still have signal.
+That is the whole ritual.</p>
+'''),
+
+ dict(
+  slug='chasing-late-payments', cover='chasing-late-payments', topic='Money',
+  date='2026-11-06', shown='6 Nov 2026', mins=5,
+  title='Chasing a late payment without burning the client',
+  seo='A short, calm sequence for chasing an overdue invoice: what to send on day one, when to call, what a formal notice should say, and how to make the document easy to pay.',
+  lede='Almost every late invoice is a filing problem, not a cash-flow conspiracy. The chase works better when the document is easy to find and the ask is specific.',
+  excerpt='Almost every late invoice is a filing problem, not a conspiracy. A calm sequence, and how to make the document easy to pay once it is found.',
+  alt='A calendar with one overdue day and a clock',
+  body='''
+<p>Before anything else, check the document. A surprising share of "late" invoices were never
+received, went to a personal address, or reference a purchase order nobody quoted.</p>
+
+<h2>Day one after the due date</h2>
+<p>One short email, no apology for chasing. Restate the number, the amount and the due date, and
+attach the invoice as a PDF rather than pointing at a portal the client has to log into. Reply
+to the thread that contains the work if there is one.</p>
+
+<h2>Day seven</h2>
+<p>Call. Account queries resolve faster in a two-minute conversation than in four emails. Ask
+which system it is sitting in and who approves it. You are looking for a date, not an apology.</p>
+
+<h2>Day fourteen</h2>
+<p>A formal notice: still polite, entirely specific. What is owed, for what, by when, and what
+happens if it is not paid. If your invoice stated a late fee before the work started, this is
+where you mention it — not as a threat, as a reminder of the terms already agreed.</p>
+
+<h2>Make the document easy to pay</h2>
+<ul>
+<li><b>Put the number in the subject line.</b> "Invoice INV-0042 — overdue" survives a search;
+"Quick question" does not.</li>
+<li><b>Print a payment link on the PDF</b>, next to the bank details, with the address written
+underneath. A link that only works when clicked is useless once someone prints it.</li>
+<li><b>Repeat the reference</b> in your email body, so the client can copy one string into their
+bank's reference field.</li>
+</ul>
+
+<h2>Keep the record</h2>
+<p>Every chase, and every promise of a date, belongs next to the invoice. The document is the
+index; the story lives in your messages. When a client asks why you are escalating, the answer
+is the sequence of dates you can produce without effort.</p>
+'''),
+
+ dict(
+  slug='where-data-lives', cover='where-data-lives', topic='Privacy',
+  date='2026-10-30', shown='30 Oct 2026', mins=4,
+  title='Where your invoices actually live',
+  seo='A concrete tour of Billfold storage: five localStorage keys, one browser profile, no server. What survives a reload, what does not survive clearing site data, and how to move a document between devices.',
+  lede='"It stays on your device" is easy to say. Here is the exact list of what is written, where, and what deletes it.',
+  excerpt='"It stays on your device" is easy to say. Here is the exact list of what is written, where, and what deletes it.',
+  alt='Stacked storage layers on a device',
+  body='''
+<p>Billfold has no backend, so there is no database to describe. There are five keys in your
+browser's <code>localStorage</code>, and that is the whole store.</p>
+
+<table>
+<caption>Everything Billfold writes</caption>
+<thead><tr><th scope="col">Key</th><th scope="col">Contents</th></tr></thead>
+<tbody>
+<tr><td><code>billfold.current</code></td><td>The document you are editing, autosaved as you type.</td></tr>
+<tr><td><code>billfold.docs</code></td><td>Documents you saved or duplicated.</td></tr>
+<tr><td><code>billfold.brand</code></td><td>Your brand preset: business details, template, colour, font, labels.</td></tr>
+<tr><td><code>billfold.tip</code></td><td>One flag: the print-dialog tip has been shown.</td></tr>
+<tr><td><code>billfold.install</code></td><td>One flag: the install banner was dismissed.</td></tr>
+</tbody>
+</table>
+
+<h2>What that means in practice</h2>
+<ul>
+<li><b>It is per browser profile.</b> A different browser, or a different profile, is a
+different store. Private windows are separate and disappear when you close them — do not
+invoice from one.</li>
+<li><b>Clearing site data deletes it.</b> Same for <b>Clear all data</b> in the app, which also
+resets the form and the two flags.</li>
+<li><b>Anything with access to your profile can read it.</b> That includes a backup of the
+profile and anyone using the device unlocked. Treat a shared machine accordingly.</li>
+<li><b>It is not encrypted.</b> Encryption with a key we also store would be theatre. If a
+document needs to be secret at rest, this is not the tool for it.</li>
+</ul>
+
+<h2>Moving a document between devices</h2>
+<p>Export a JSON file from <i>Saved on this device</i> — either the whole list or one card —
+and import it on the other device. Import merges by document id, so importing the same file
+twice updates in place instead of making duplicates.</p>
+
+<h2>Why not the cloud</h2>
+<p>A server means a copy, a retention policy and a breach surface, for a document that is one
+page long. The absence of that server is a design decision, not a missing feature — and it is
+why there is no account to cancel.</p>
+'''),
+
+ dict(
+  slug='logo-and-watermark', cover='logo-and-watermark', topic='Design',
+  date='2026-10-23', shown='23 Oct 2026', mins=3,
+  title='A logo, a watermark, and when to use neither',
+  seo='Practical rules for invoice branding: logo size and placement, watermark opacity that does not fight the numbers, and why a blank header beats a placeholder mark.',
+  lede='Both are additions, in a document whose job is to be read once and paid. Use them when they help, and leave the space empty when they do not.',
+  excerpt='Both are additions, in a document whose job is to be read once and paid. Use them when they help, and leave the space empty when they do not.',
+  alt='A logo shape overlapping a transparent watermark shape',
+  body='''
+<h2>The logo</h2>
+<p>Aim for a mark roughly twice the height of the body text — around 48 to 72 pixels on an A4
+page. Bigger reads as a flyer; smaller becomes a smudge nobody can identify.</p>
+<ul>
+<li><b>Use a transparent PNG or an SVG.</b> A white box around a logo looks like a screenshot.</li>
+<li><b>Keep it out of the text column.</b> Header only. A logo behind the numbers makes both
+harder to read.</li>
+<li><b>If you do not have one, leave the space blank.</b> Billfold's logo slot stays empty until
+you upload a file — no placeholder monogram, because a made-up mark on a client document is
+worse than no mark.</li>
+</ul>
+
+<h2>The watermark</h2>
+<p>A watermark is a status signal: this document is not final. Draft, sample, unpaid, proof. Two
+rules keep it from becoming a defect.</p>
+<ul>
+<li><b>Opacity in the 8–15% range.</b> If the totals bar is still a solid block and the numbers
+are easy to read, it is subtle enough.</li>
+<li><b>Behind everything.</b> Billfold draws it on its own layer under the content, greyscaled,
+so it cannot sit on top of a figure and change what a number looks like.</li>
+</ul>
+<p>On a final invoice, turn it off. A document that says <i>PAID</i> across the middle, printed
+before the money arrived, is a document that will be screenshotted at the worst possible moment.</p>
+
+<h2>What the switches are for</h2>
+<p>Every block in Billfold is a switch, including the logo and the watermark. The best-looking
+invoice is usually the shortest one that still answers every question the client has.</p>
+'''),
+
+ dict(
+  slug='json-backup', cover='json-backup', topic='Data',
+  date='2026-10-16', shown='16 Oct 2026', mins=3,
+  title='Your backup is a text file you can read',
+  seo='What a Billfold JSON export contains, how to check one is real before you need it, how import merges documents by id, and why an open format outlives the app.',
+  lede='No proprietary archive, no "download our viewer". A backup you cannot read in a text editor is not a backup you control.',
+  excerpt='No proprietary archive, no viewer to install. A backup you cannot read in a text editor is not a backup you control.',
+  alt='Curly braces around a readable text backup',
+  body='''
+<p>Export all as JSON writes one file containing every saved document, and the brand preset.
+Open it in any text editor and you will find the same values the app is holding: numbers,
+line items as <code>[description, qty, unit price, locked]</code>, your business details.</p>
+
+<h2>Why plain JSON</h2>
+<p>Because it survives the app. A JSON file can be read by a spreadsheet, a script, or a
+successor tool that has never heard of Billfold. An encrypted proprietary archive from a vendor
+that stops answering emails is a paperweight.</p>
+
+<h2>Check a backup before you need it</h2>
+<p>Untested backups have a habit of being zero bytes. Once, when you save one:</p>
+<ul>
+<li>Open it and search for your invoice number. If it is there, the document is in the file.</li>
+<li>Import it back into the same device. Import merges by document id, so a re-import updates in
+place rather than creating a second copy — a safe way to prove the round trip works.</li>
+</ul>
+
+<h2>A rhythm that survives</h2>
+<p>One file per quarter, named with the date, kept somewhere that is not the same device. The
+app's autosave is not a backup — it is the same single copy, kept warm.</p>
+
+<h2>The honest edge</h2>
+<p>Images inside a document — a logo, a watermark, a drawn signature — are stored as base64
+inside the JSON. A large phone photo can bloat a backup and, in the app, exhaust the storage
+quota. Resize before uploading and the file stays small enough to email.</p>
+'''),
+
+ dict(
+  slug='free-tools-cost', cover='free-tools-cost', topic='Privacy',
+  date='2026-10-09', shown='9 Oct 2026', mins=4,
+  title='If the tool is free, who reads your invoices?',
+  seo='How to tell whether a free invoicing tool is really free: four questions about accounts, network calls, export, and whether the source can be read.',
+  lede='Free software is paid for somehow. The useful question is not "how much does it cost" but "what is the price, and who pays it".',
+  excerpt='Free software is paid for somehow. The useful question is not what it costs but what the price is, and who pays it.',
+  alt='A price tag and an eye crossed out',
+  body='''
+<p>There are three common ways an invoicing tool makes money without charging you. It sells
+attention, it sells a later upgrade, or it sells what it can learn. All three put your client
+list somewhere you do not control.</p>
+
+<h2>Four questions to ask any free invoice tool</h2>
+<ol>
+<li><b>Does it need an account?</b> An email address is the unit of tracking. If you cannot
+write an invoice without one, your documents live behind a login.</li>
+<li><b>Does saving require a network call?</b> Watch the network tab, or just try it with the
+connection off. If nothing saves, the save is happening on their server.</li>
+<li><b>Can you get everything out</b> — every document, in a format that is not their archive
+— without asking permission?</li>
+<li><b>Can you read the source?</b> A licence that forbids reading the code is a promise you
+cannot check.</li>
+</ol>
+
+<h2>Billfold's answers, plainly</h2>
+<ul>
+<li>No account, anywhere in the app.</li>
+<li>No network code at all: the app never makes a request after it loads. The only exception on
+this site is the <a href="contact.html">contact form</a>, which you have to press.</li>
+<li>Everything exports as JSON, and the whole app is static files you can copy.</li>
+<li>The code is <a href="%s">MIT licensed</a> and readable.</li>
+</ul>
+
+<h2>The cost that does exist</h2>
+<p>Hosting, a domain, and the hours that go into it. Billfold covers those with static files on
+free hosting and no server to run, and it is a small tool on purpose. If it ever grows a paid
+feature, the honest version of that sentence is: the free parts stay free, and the app still
+works with the network off.</p>
+''' % LIC),
+]
+
+ORDER = POSTS  # newest first
+BY_SLUG = {p['slug']: i for i, p in enumerate(POSTS)}
+
+def ld_post(p, i):
+    newer = POSTS[i - 1] if i > 0 else None
+    older = POSTS[i + 1] if i + 1 < len(POSTS) else None
+    d = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BlogPosting",
+         "@id": f"{BASE}/blog-{p['slug']}.html#post",
+         "headline": p['title'],
+         "description": p['seo'],
+         "url": f"{BASE}/blog-{p['slug']}.html",
+         "mainEntityOfPage": {"@type": "WebPage", "@id": f"{BASE}/blog-{p['slug']}.html"},
+         "datePublished": p['date'] + "T09:00:00+00:00",
+         "dateModified": p['date'] + "T09:00:00+00:00",
+         "inLanguage": "en",
+         "articleSection": p['topic'],
+         "author": {"@type": "Organization", "name": "Billfold", "url": BASE + "/"},
+         "publisher": {"@type": "Organization", "name": "Billfold", "url": BASE + "/",
+                       "logo": {"@type": "ImageObject", "url": BASE + "/icons/icon-512.png"}},
+         "image": {"@type": "ImageObject", "url": f"{BASE}/img/blog/{p['cover']}.svg",
+                   "width": 1280, "height": 720},
+         "isPartOf": {"@type": "Blog", "name": "Billfold — Writing", "url": BASE + "/blog.html"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Billfold", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Writing", "item": BASE + "/blog.html"},
+            {"@type": "ListItem", "position": 3, "name": p['title'],
+             "item": f"{BASE}/blog-{p['slug']}.html"}]}]}
+    return json.dumps(d, indent=1)
+
+def post_link(p, rel, arrow):
+    return (f'<a class="pn-a" href="blog-{p["slug"]}.html">\n'
+            f'    <small>{rel}</small>\n'
+            f'    <b>{arrow} {p["title"]}</b>\n'
+            f'   </a>')
+
+for i, p in enumerate(POSTS):
+    newer = POSTS[i - 1] if i > 0 else None
+    older = POSTS[i + 1] if i + 1 < len(POSTS) else None
+    pn = []
+    if newer:
+        pn.append(post_link(newer, 'Newer', '←'))
+    if older:
+        pn.append(post_link(older, 'Older', '→'))
+    html = HEAD % {
+        'title': p['title'] + ' — Billfold',
+        'desc': p['seo'],
+        'url': f"{BASE}/blog-{p['slug']}.html",
+        'lic': LIC,
+        'social': social(p['title'], p['seo'], f"{BASE}/blog-{p['slug']}.html",
+                         f"{BASE}/img/blog/{p['cover']}.svg", p['alt'], 'article',
+                         f'\n<meta property="article:published_time" content="{p["date"]}T09:00:00+00:00">'
+                         f'\n<meta property="article:section" content="{p["topic"]}">'),
+        'ld': ld_post(p, i),
+        'nav': nav('blog'),
+    }
+    html += f'''<main id="main">
+ <article class="post">
+  <header class="post-head">
+   <p class="pc-meta"><a href="blog.html">Writing</a> / {p['topic']}</p>
+   <h1>{p['title']}</h1>
+   <p class="lede">{p['lede']}</p>
+   <p class="pc-meta"><time datetime="{p['date']}">{p['shown']}</time> · {p['mins']} min read</p>
+  </header>
+  <figure class="post-cover"><img src="img/blog/{p['cover']}.svg" alt="{p['alt']}" width="1280" height="720"></figure>
+  <div class="prose post-body">{p['body'].strip()}</div>
+  <footer class="post-foot">
+   <p class="post-cta"><b>Billfold</b> makes invoices and receipts in your browser and keeps them
+   on your device. No account, no upload. <a href="./">Open the editor</a>.</p>
+   <nav class="post-nav" aria-label="More posts">{''.join(pn)}</nav>
+   <p class="post-back"><a href="blog.html">← All posts</a></p>
+  </footer>
+ </article>
+</main>
+'''
+    html += TAIL % {'footnav': FOOTNAV, 'script': ''}
+    open(f'blog-{p["slug"]}.html', 'w').write(html)
+    print('wrote blog-%s.html' % p['slug'])
+
+# ----------------------------------------------------------------------------- index
+cards = []
+for i, p in enumerate(POSTS):
+    cards.append(f'''<li class="pc">
+  <a class="pc-thumb" href="blog-{p['slug']}.html" tabindex="-1" aria-hidden="true"><img src="img/blog/{p['cover']}.svg" alt="" width="1280" height="720" loading="lazy" decoding="async"></a>
+  <div class="pc-body">
+   <p class="pc-meta"><time datetime="{p['date']}">{p['shown']}</time> · {p['topic']}</p>
+   <h2 class="pc-title"><a href="blog-{p['slug']}.html">{p['title']}</a></h2>
+   <p class="pc-ex">{p['excerpt']}</p>
+   <a class="pc-more" href="blog-{p['slug']}.html">Read more<span class="sr">: {p['title']}</span></a>
+  </div>
+ </li>''')
+
+index_ld = json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "Blog", "@id": BASE + "/blog.html#blog", "url": BASE + "/blog.html",
+     "name": "Billfold — Writing",
+     "description": "Notes on invoicing, small business record-keeping, and building software that does not want your data.",
+     "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Billfold", "url": BASE + "/"},
+     "blogPost": [{"@type": "BlogPosting", "headline": p['title'],
+                   "url": f"{BASE}/blog-{p['slug']}.html",
+                   "datePublished": p['date'] + "T09:00:00+00:00",
+                   "description": p['seo']} for p in POSTS]},
+    {"@type": "CollectionPage", "@id": BASE + "/blog.html#page", "url": BASE + "/blog.html",
+     "name": "Writing", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Billfold", "url": BASE + "/"}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Billfold", "item": BASE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Writing", "item": BASE + "/blog.html"}]},
+    {"@type": "ItemList", "name": "Posts, newest first",
+     "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/blog-{p['slug']}.html",
+                          "name": p['title']} for i, p in enumerate(POSTS)]}
+]}, indent=1)
+
+seo = ('Nine short pieces on invoice numbers, what Download PDF really does, the fields an invoice '
+       'needs, working offline, chasing late payments, and why a free tool should never want your data.')
+html = HEAD % {
+    'title': 'Writing — Billfold',
+    'desc': seo,
+    'url': BASE + '/blog.html',
+    'lic': LIC,
+    'social': social('Writing — Billfold', seo, BASE + '/blog.html', BASE + '/docs/og-card.png',
+                     'Billfold invoice preview on a phone, with the line Your data never leaves this device.',
+                     'website'),
+    'ld': index_ld,
+    'nav': nav('blog'),
+}
+html += f'''<main id="main">
+ <header class="blog-head">
+  <h1>Writing</h1>
+  <p class="lede">Notes on invoicing, record-keeping and small software that does not want your
+  data. No newsletter, no email capture, no tracking pixels — a page you can read.</p>
+ </header>
+
+ <ul class="grid" id="grid">
+{chr(10).join(cards)}
+ </ul>
+
+ <div class="more">
+  <button class="btn o" id="moreBtn" type="button" hidden>Load more posts</button>
+  <p class="hint" id="moreNote" role="status" aria-live="polite"></p>
+ </div>
+
+ <p class="caveat">Everything here is written by the person who wrote the app, so treat it as
+ one opinion with working code attached. Where a legal or tax rule is involved, check your own
+ jurisdiction — this is not advice.</p>
+</main>
+'''
+html += TAIL % {'footnav': FOOTNAV, 'script': '<script src="js/blog.js" defer></script>\n'}
+open('blog.html', 'w').write(html)
+print('wrote blog.html with %d cards' % len(cards))

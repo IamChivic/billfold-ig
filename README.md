@@ -52,6 +52,10 @@ via the browser's own print dialog, and it can put a drawn or typed signature on
 - **MIT licensed** — read it, fork it, sell it, self-host it. The app is a folder of static
   files with no build step, so the licence is the only thing between you and running it
   yourself.
+- **A blog** — nine posts on invoicing and privacy, in a card grid that is three columns on
+  a desktop, two on a tablet and one on a phone. Every card has a 16:9 cover, a title, a
+  two-line excerpt and **Read more**, and the feed reveals six at a time behind **Load more**.
+  All the cards are in the markup, so the page is crawlable and works with JavaScript off.
 - **Three more pages** — About, Privacy and Contact are plain static HTML. About explains
   what the tool does and, more usefully, what it deliberately does not do; Privacy names every
   storage key and every third party; Contact is a Formspree form with a no-JavaScript path.
@@ -97,6 +101,8 @@ python3 -m http.server 8000
 
 ```
 index.html          markup, <style id="pg"> (the print page-size rule), head links and JSON-LD
+blog.html           the feed: a responsive card grid with Load more
+blog-*.html         nine posts, one static file each
 about.html          what the tool is, what it does not do, and seven questions answered
 privacy.html        every storage key, every third party, and how to delete all of it
 contact.html        the Formspree form, with a plain-POST path for no-JavaScript
@@ -105,6 +111,8 @@ css/pages.css       styling for the three static pages (separate, so the app is 
 css/fonts.css       @font-face declarations pointing at fonts/
 js/app.js           all behaviour: state, totals, templates, storage, print, install, SW
 js/contact.js       progressive enhancement for the contact form only
+js/blog.js          the Load more behaviour for the feed
+img/blog/           nine 16:9 SVG covers, hand-authored, about 1.5 KB each
 manifest.webmanifest  name, colours and icons for installing to a home screen
 sw.js               service worker: precaches all four pages and serves them offline
 robots.txt          crawl permission and a pointer to the sitemap
@@ -112,6 +120,7 @@ sitemap.xml         the four public URLs
 icons/              icon-192/512, a maskable 512, apple-touch-icon and icon.svg source
 LICENSE             MIT
 docs/og-card.png    1200x630 social card, rendered from tools/og.html
+tools/build-blog.py  generates blog.html and blog-*.html from one table of posts
 fonts/              Inter, Source Serif 4 and JetBrains Mono as local .woff2 files
 tools/icon.html     renders the PNG icons (see "Regenerating the icons")
 .nojekyll           tells GitHub Pages to serve the files as-is
@@ -139,8 +148,8 @@ service worker is caching the app.
 visit, so the app opens and works with no network. It is also what makes the PWA installable.
 
 - **Pages** are network-first, so an ordinary reload always picks up a new deploy and falls
-  back to the cached copy only when the network fails. There are four of them, and they are
-  cached *by their own URL*: the earlier version stored every navigation under the key
+  back to the cached copy only when the network fails. There are thirteen documents now, and
+  they are cached *by their own URL*: the earlier version stored every navigation under the key
   `index.html`, which would have made `/about.html` open the editor once offline. The app shell
   is still the last resort, for a page that was never cached.
 - **Assets** are stale-while-revalidate: served from cache immediately, refreshed in the
@@ -339,6 +348,44 @@ else.
   your IP address and browser details, and the page asks you not to put invoice or client details
   in a message. This is the only part of Billfold that sends anything anywhere.
 
+## The blog
+
+`blog.html` lists nine posts; each post is its own static file (`blog-invoice-number.html` and
+so on). There is no Jekyll, no generator at runtime and no dependency: the pages are generated
+once, committed, and served as-is.
+
+**The grid.** Three columns above 1024px, two to 680px, one below. Each card is a 16:9 SVG
+cover, a date and topic, a title, an excerpt clamped to exactly two lines, and a **Read more**
+link pinned to the bottom so every card in a row is the same height. The excerpt uses
+`-webkit-line-clamp`, so it degrades to full text rather than clipping mid-sentence.
+
+**The covers** are hand-authored SVGs in `img/blog/`, about 1.5 KB each — one geometric motif
+per post, in the app's own palette. They stay sharp at any density, print cleanly, need no
+network and add nothing meaningful to the cache.
+
+**Load more, not pagination.** All nine cards are in the markup and visible; `js/blog.js` then
+hides all but the first six, so with JavaScript off the page simply shows everything. Pressing
+**Load more** reveals the next batch in place: no reload, no second URL to keep in sync, nothing
+to fetch, so it works offline. A status line under the button says *Showing 6 of 9 posts*, the
+button disappears with the last batch, and focus moves to the first newly revealed card rather
+than being dropped on the body.
+
+**Adding a post** is either three manual edits — copy a `blog-*.html`, change the head, add a
+card to `blog.html`, add the URL to `sitemap.xml` — or one edit in `tools/build-blog.py`, which
+holds every post's text in one table and writes all ten files:
+
+```sh
+python3 tools/build-blog.py
+```
+
+Use one or the other, not both: the generated files are the deployed truth, and re-running the
+script overwrites hand-edits to them. The script is an authoring tool, not part of the site —
+nothing at runtime depends on it.
+
+Each post carries a `BlogPosting` with a published date, section, publisher and cover, plus a
+`BreadcrumbList`; the index carries a `Blog`, a `CollectionPage`, a `BreadcrumbList` and an
+`ItemList` of every post, which is what gives a search engine the ordering.
+
 ## Being found (SEO and schema)
 
 Each page has a unique `<title>`, a description, a canonical URL, Open Graph and Twitter card
@@ -353,6 +400,8 @@ The JSON-LD is a `@graph` per page, and it is deliberately conservative:
 | about | `AboutPage`, `BreadcrumbList`, `FAQPage` |
 | privacy | `WebPage`, `BreadcrumbList` |
 | contact | `ContactPage`, `BreadcrumbList` |
+| blog | `Blog`, `CollectionPage`, `BreadcrumbList`, `ItemList` |
+| each post | `BlogPosting`, `BreadcrumbList` |
 
 `SoftwareApplication` carries `applicationCategory: FinanceApplication`, `isAccessibleForFree`,
 a zero-price `Offer`, `featureList`, `codeRepository` and the browsers it needs. There is **no
@@ -435,6 +484,12 @@ flagged.
 - The licence covers the code, not the fonts: Inter, Source Serif 4 and JetBrains Mono stay
   under the SIL Open Font License 1.1 — see `fonts/README.md`. Both licences allow this
   combination; if you fork for commercial use, keep the font licences intact.
+- The blog is hand-generated static HTML, so there is no RSS feed and no "latest post" widget
+  anywhere on the site — a new post is a card, a file and a sitemap line, and nothing discovers
+  it automatically.
+- Blog post dates are the publishing date, and they are written into the visible page, the
+  `article:published_time` tag and the `BlogPosting`. Change one and you should change all
+  three, or the page contradicts itself.
 - The FAQ answers, the SEO copy and the privacy policy are accurate as of the date on the
   privacy page. Nothing enforces that they stay accurate; if you change what the app stores or
   sends, those pages are yours to update.

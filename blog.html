@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef2e9">
+<title>Writing — Billfold</title>
+<meta name="description" content="Nine short pieces on invoice numbers, what Download PDF really does, the fields an invoice needs, working offline, chasing late payments, and why a free tool should never want your data.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://iamchivic.github.io/billfold-ig/blog.html">
+<link rel="license" href="https://github.com/IamChivic/billfold-ig/blob/main/LICENSE" title="MIT License">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Billfold">
+<meta property="og:title" content="Writing — Billfold">
+<meta property="og:description" content="Nine short pieces on invoice numbers, what Download PDF really does, the fields an invoice needs, working offline, chasing late payments, and why a free tool should never want your data.">
+<meta property="og:url" content="https://iamchivic.github.io/billfold-ig/blog.html">
+<meta property="og:image" content="https://iamchivic.github.io/billfold-ig/docs/og-card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Billfold invoice preview on a phone, with the line Your data never leaves this device.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Writing — Billfold">
+<meta name="twitter:description" content="Nine short pieces on invoice numbers, what Download PDF really does, the fields an invoice needs, working offline, chasing late payments, and why a free tool should never want your data.">
+<meta name="twitter:image" content="https://iamchivic.github.io/billfold-ig/docs/og-card.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/pages.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Blog",
+   "@id": "https://iamchivic.github.io/billfold-ig/blog.html#blog",
+   "url": "https://iamchivic.github.io/billfold-ig/blog.html",
+   "name": "Billfold \u2014 Writing",
+   "description": "Notes on invoicing, small business record-keeping, and building software that does not want your data.",
+   "inLanguage": "en",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Billfold",
+    "url": "https://iamchivic.github.io/billfold-ig/"
+   },
+   "blogPost": [
+    {
+     "@type": "BlogPosting",
+     "headline": "Your invoice number is a record, not a detail",
+     "url": "https://iamchivic.github.io/billfold-ig/blog-invoice-number.html",
+     "datePublished": "2026-12-04T09:00:00+00:00",
+     "description": "Why invoice numbering matters: what the number is for, how to pick a scheme, why you never renumber a sent invoice, and what Billfold does about it."
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "What actually happens when you press Download PDF",
+     "url": "https://iamchivic.github.io/billfold-ig/blog-print-to-pdf.html",
+     "datePublished": "2026-11-27T09:00:00+00:00",
+     "description": "How Billfold makes a PDF: no library, no server, just the browser print dialog. Why margins must be None, why a URL appears on some printouts, and what happens to your links."
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "The fields an invoice needs, and the ones it does not",
+     "url": "https://iamchivic.github.io/billfold-ig/blog-invoice-fields.html",
+     "datePublished": "2026-11-20T09:00:00+00:00",
+     "description": "A plain checklist for small invoices: what must be on the page for the client and the tax office, and which additions make a document worse rather than better."
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Invoicing from a phone with no signal",
+     "url": "https://iamchivic.github.io/billfold-ig/blog-offline-invoicing.html",
+     "datePublished": "2026-11-13T09:00:00+00:00",
+     "description": "How to make an invoice offline: install Billfold to the home screen, work with no connection, print to PDF locally. And the limits you should know before you rely on it."
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Chasing a late payment without burning the client",
+     "url": "https://iamchivic.github.io/billfold-ig/blog-chasing-late-payments.html",
+     "datePublished": "2026-11-06T09:00:00+00:00",
+     "description": "A short, calm sequence for chasing an overdue invoice: what to send on day one, when to call, what a formal notice should say, and how to make the document easy to pay."
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Where your invoices actually live",
+     "url": "https://iamchivic.github.io/billfold-ig/blog-where-data-lives.html",
+     "datePublished": "2026-10-30T09:00:00+00:00",
+     "description": "A concrete tour of Billfold storage: five localStorage keys, one browser profile, no server. What survives a reload, what does not survive clearing site data, and how to move a document between devices."
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "A logo, a watermark, and when to use neither",
+     "url": "https://iamchivic.github.io/billfold-ig/blog-logo-and-watermark.html",
+     "datePublished": "2026-10-23T09:00:00+00:00",
+     "description": "Practical rules for invoice branding: logo size and placement, watermark opacity that does not fight the numbers, and why a blank header beats a placeholder mark."
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Your backup is a text file you can read",
+     "url": "https://iamchivic.github.io/billfold-ig/blog-json-backup.html",
+     "datePublished": "2026-10-16T09:00:00+00:00",
+     "description": "What a Billfold JSON export contains, how to check one is real before you need it, how import merges documents by id, and why an open format outlives the app."
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "If the tool is free, who reads your invoices?",
+     "url": "https://iamchivic.github.io/billfold-ig/blog-free-tools-cost.html",
+     "datePublished": "2026-10-09T09:00:00+00:00",
+     "description": "How to tell whether a free invoicing tool is really free: four questions about accounts, network calls, export, and whether the source can be read."
+    }
+   ]
+  },
+  {
+   "@type": "CollectionPage",
+   "@id": "https://iamchivic.github.io/billfold-ig/blog.html#page",
+   "url": "https://iamchivic.github.io/billfold-ig/blog.html",
+   "name": "Writing",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Billfold",
+    "url": "https://iamchivic.github.io/billfold-ig/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Billfold",
+     "item": "https://iamchivic.github.io/billfold-ig/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://iamchivic.github.io/billfold-ig/blog.html"
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "name": "Posts, newest first",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "url": "https://iamchivic.github.io/billfold-ig/blog-invoice-number.html",
+     "name": "Your invoice number is a record, not a detail"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "url": "https://iamchivic.github.io/billfold-ig/blog-print-to-pdf.html",
+     "name": "What actually happens when you press Download PDF"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "url": "https://iamchivic.github.io/billfold-ig/blog-invoice-fields.html",
+     "name": "The fields an invoice needs, and the ones it does not"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "url": "https://iamchivic.github.io/billfold-ig/blog-offline-invoicing.html",
+     "name": "Invoicing from a phone with no signal"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "url": "https://iamchivic.github.io/billfold-ig/blog-chasing-late-payments.html",
+     "name": "Chasing a late payment without burning the client"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "url": "https://iamchivic.github.io/billfold-ig/blog-where-data-lives.html",
+     "name": "Where your invoices actually live"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "url": "https://iamchivic.github.io/billfold-ig/blog-logo-and-watermark.html",
+     "name": "A logo, a watermark, and when to use neither"
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "url": "https://iamchivic.github.io/billfold-ig/blog-json-backup.html",
+     "name": "Your backup is a text file you can read"
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "url": "https://iamchivic.github.io/billfold-ig/blog-free-tools-cost.html",
+     "name": "If the tool is free, who reads your invoices?"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="26" height="26">Billfold</a>
+ <nav aria-label="Site">
+  <a href="./">Editor</a>
+  <a href="blog.html" aria-current="page">Writing</a>
+  <a href="about.html">About</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="contact.html">Contact</a>
+ </nav>
+</header>
+<main id="main">
+ <header class="blog-head">
+  <h1>Writing</h1>
+  <p class="lede">Notes on invoicing, record-keeping and small software that does not want your
+  data. No newsletter, no email capture, no tracking pixels — a page you can read.</p>
+ </header>
+
+ <ul class="grid" id="grid">
+<li class="pc">
+  <a class="pc-thumb" href="blog-invoice-number.html" tabindex="-1" aria-hidden="true"><img src="img/blog/invoice-number.svg" alt="" width="1280" height="720" loading="lazy" decoding="async"></a>
+  <div class="pc-body">
+   <p class="pc-meta"><time datetime="2026-12-04">4 Dec 2026</time> · Records</p>
+   <h2 class="pc-title"><a href="blog-invoice-number.html">Your invoice number is a record, not a detail</a></h2>
+   <p class="pc-ex">A number is the one field on the page that has to be unique forever. Two invoices claiming the same identity is worse than no number at all.</p>
+   <a class="pc-more" href="blog-invoice-number.html">Read more<span class="sr">: Your invoice number is a record, not a detail</span></a>
+  </div>
+ </li>
+<li class="pc">
+  <a class="pc-thumb" href="blog-print-to-pdf.html" tabindex="-1" aria-hidden="true"><img src="img/blog/print-to-pdf.svg" alt="" width="1280" height="720" loading="lazy" decoding="async"></a>
+  <div class="pc-body">
+   <p class="pc-meta"><time datetime="2026-11-27">27 Nov 2026</time> · Internals</p>
+   <h2 class="pc-title"><a href="blog-print-to-pdf.html">What actually happens when you press Download PDF</a></h2>
+   <p class="pc-ex">No library, no server: the button calls the browser print dialog and your machine writes the file. Which explains the URL that sometimes appears.</p>
+   <a class="pc-more" href="blog-print-to-pdf.html">Read more<span class="sr">: What actually happens when you press Download PDF</span></a>
+  </div>
+ </li>
+<li class="pc">
+  <a class="pc-thumb" href="blog-invoice-fields.html" tabindex="-1" aria-hidden="true"><img src="img/blog/invoice-fields.svg" alt="" width="1280" height="720" loading="lazy" decoding="async"></a>
+  <div class="pc-body">
+   <p class="pc-meta"><time datetime="2026-11-20">20 Nov 2026</time> · Basics</p>
+   <h2 class="pc-title"><a href="blog-invoice-fields.html">The fields an invoice needs, and the ones it does not</a></h2>
+   <p class="pc-ex">Most invoice problems are not cosmetic: a missing date, an unclear total, terms nobody read. A short checklist, and the fields you can drop.</p>
+   <a class="pc-more" href="blog-invoice-fields.html">Read more<span class="sr">: The fields an invoice needs, and the ones it does not</span></a>
+  </div>
+ </li>
+<li class="pc">
+  <a class="pc-thumb" href="blog-offline-invoicing.html" tabindex="-1" aria-hidden="true"><img src="img/blog/offline-invoicing.svg" alt="" width="1280" height="720" loading="lazy" decoding="async"></a>
+  <div class="pc-body">
+   <p class="pc-meta"><time datetime="2026-11-13">13 Nov 2026</time> · Offline</p>
+   <h2 class="pc-title"><a href="blog-offline-invoicing.html">Invoicing from a phone with no signal</a></h2>
+   <p class="pc-ex">The moment you want to write an invoice is usually the moment the network is worst. What works with no signal, and what does not.</p>
+   <a class="pc-more" href="blog-offline-invoicing.html">Read more<span class="sr">: Invoicing from a phone with no signal</span></a>
+  </div>
+ </li>
+<li class="pc">
+  <a class="pc-thumb" href="blog-chasing-late-payments.html" tabindex="-1" aria-hidden="true"><img src="img/blog/chasing-late-payments.svg" alt="" width="1280" height="720" loading="lazy" decoding="async"></a>
+  <div class="pc-body">
+   <p class="pc-meta"><time datetime="2026-11-06">6 Nov 2026</time> · Money</p>
+   <h2 class="pc-title"><a href="blog-chasing-late-payments.html">Chasing a late payment without burning the client</a></h2>
+   <p class="pc-ex">Almost every late invoice is a filing problem, not a conspiracy. A calm sequence, and how to make the document easy to pay once it is found.</p>
+   <a class="pc-more" href="blog-chasing-late-payments.html">Read more<span class="sr">: Chasing a late payment without burning the client</span></a>
+  </div>
+ </li>
+<li class="pc">
+  <a class="pc-thumb" href="blog-where-data-lives.html" tabindex="-1" aria-hidden="true"><img src="img/blog/where-data-lives.svg" alt="" width="1280" height="720" loading="lazy" decoding="async"></a>
+  <div class="pc-body">
+   <p class="pc-meta"><time datetime="2026-10-30">30 Oct 2026</time> · Privacy</p>
+   <h2 class="pc-title"><a href="blog-where-data-lives.html">Where your invoices actually live</a></h2>
+   <p class="pc-ex">"It stays on your device" is easy to say. Here is the exact list of what is written, where, and what deletes it.</p>
+   <a class="pc-more" href="blog-where-data-lives.html">Read more<span class="sr">: Where your invoices actually live</span></a>
+  </div>
+ </li>
+<li class="pc">
+  <a class="pc-thumb" href="blog-logo-and-watermark.html" tabindex="-1" aria-hidden="true"><img src="img/blog/logo-and-watermark.svg" alt="" width="1280" height="720" loading="lazy" decoding="async"></a>
+  <div class="pc-body">
+   <p class="pc-meta"><time datetime="2026-10-23">23 Oct 2026</time> · Design</p>
+   <h2 class="pc-title"><a href="blog-logo-and-watermark.html">A logo, a watermark, and when to use neither</a></h2>
+   <p class="pc-ex">Both are additions, in a document whose job is to be read once and paid. Use them when they help, and leave the space empty when they do not.</p>
+   <a class="pc-more" href="blog-logo-and-watermark.html">Read more<span class="sr">: A logo, a watermark, and when to use neither</span></a>
+  </div>
+ </li>
+<li class="pc">
+  <a class="pc-thumb" href="blog-json-backup.html" tabindex="-1" aria-hidden="true"><img src="img/blog/json-backup.svg" alt="" width="1280" height="720" loading="lazy" decoding="async"></a>
+  <div class="pc-body">
+   <p class="pc-meta"><time datetime="2026-10-16">16 Oct 2026</time> · Data</p>
+   <h2 class="pc-title"><a href="blog-json-backup.html">Your backup is a text file you can read</a></h2>
+   <p class="pc-ex">No proprietary archive, no viewer to install. A backup you cannot read in a text editor is not a backup you control.</p>
+   <a class="pc-more" href="blog-json-backup.html">Read more<span class="sr">: Your backup is a text file you can read</span></a>
+  </div>
+ </li>
+<li class="pc">
+  <a class="pc-thumb" href="blog-free-tools-cost.html" tabindex="-1" aria-hidden="true"><img src="img/blog/free-tools-cost.svg" alt="" width="1280" height="720" loading="lazy" decoding="async"></a>
+  <div class="pc-body">
+   <p class="pc-meta"><time datetime="2026-10-09">9 Oct 2026</time> · Privacy</p>
+   <h2 class="pc-title"><a href="blog-free-tools-cost.html">If the tool is free, who reads your invoices?</a></h2>
+   <p class="pc-ex">Free software is paid for somehow. The useful question is not what it costs but what the price is, and who pays it.</p>
+   <a class="pc-more" href="blog-free-tools-cost.html">Read more<span class="sr">: If the tool is free, who reads your invoices?</span></a>
+  </div>
+ </li>
+ </ul>
+
+ <div class="more">
+  <button class="btn o" id="moreBtn" type="button" hidden>Load more posts</button>
+  <p class="hint" id="moreNote" role="status" aria-live="polite"></p>
+ </div>
+
+ <p class="caveat">Everything here is written by the person who wrote the app, so treat it as
+ one opinion with working code attached. Where a legal or tax rule is involved, check your own
+ jurisdiction — this is not advice.</p>
+</main>
+<footer class="site">
+ <nav aria-label="Site">
+  <a href="./">Editor</a><a href="blog.html">Writing</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a>
+ </nav>
+ <p>Billfold is free and open source, <a href="https://github.com/IamChivic/billfold-ig/blob/main/LICENSE">MIT licensed</a>. Your data never leaves this device.</p>
+</footer>
+<script src="js/blog.js" defer></script>
+</body>
+</html>
