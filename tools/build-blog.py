@@ -76,6 +76,186 @@ def social(title, desc, url, image, alt, kind='article', extra=''):
 # ----------------------------------------------------------------------------- posts
 POSTS = [
  dict(
+  slug='free-invoice-generator', cover='free-invoice-generator', topic='Basics',
+  date='2026-12-04', shown='4 Dec 2026', mins=6,
+  title='How to Create an Invoice Online for Free',
+  seo_title='Free Invoice Generator: How to Create an Invoice Online for Free',
+  seo='A free invoice generator that runs in your browser: fill the form, print to PDF, send. No account, no upload, no watermark — and what to check before you send.',
+  kw=['free invoice generator', 'create an invoice online', 'invoice template', 'invoice PDF', 'free invoicing'],
+  lede='Six steps, about five minutes, and one thing to check first: whether the free invoice generator you picked will still let you download your invoice once it has you.',
+  excerpt='Six steps, about five minutes — and one thing to check first: whether the free invoice generator you picked will still let you download it once it has you.',
+  alt='A blank invoice form with no charge attached',
+  body='''
+<p>You need an invoice today. You do not want to create an account, verify an email, pick a plan
+or discover at the last step that the PDF arrives with someone else’s logo across the bottom.
+A good <b>free invoice generator</b> should be a form and a print button. Here is the whole job, and
+then how to tell a real free invoice generator from a funnel.</p>
+
+<h2>1. Open it — no sign-up</h2>
+<p>Billfold opens straight into the editor. There is nothing to confirm and no email address to
+give, because there is no account: the whole app is a page in your browser. Everything you type
+is saved on your own device as you go — which is the part most free invoice generators get
+wrong, because they save your client list on their server and let you look at it.</p>
+
+<h2>2. Fill in the two names</h2>
+<p>Yours under <b>From</b>, theirs under <b>Bill to</b>. Use the client’s legal entity name — the
+one that pays — not the first name of the person who hired you. If this is a receipt rather than
+an invoice, flip the type switch at the top: the same fields relabel themselves to
+<i>Received from</i>, <i>Paid on</i> and <i>Total paid</i>.</p>
+
+<h2>3. Give it a number and a date</h2>
+<p><code>INV-0042</code> is fine: a prefix and a zero-padded counter. The padding is not
+decoration — it sorts correctly as text. Set the issue date, and if you want to charge a late
+fee, a due date too. Billfold keeps one series for invoices and another for receipts, so they
+cannot collide. More on that in
+<a href="blog-invoice-number.html">why the number is a record</a>.</p>
+
+<h2>4. Add the line items</h2>
+<p>Description, quantity, unit price. “Brand identity refresh — 1 — 1,800.00” is a line item;
+“services” is a conversation you will have twice. Add, delete, reorder — and once a line is
+agreed with the client, lock it so a stray swipe cannot change it. Totals, tax, discount and
+shipping recalculate as you type.</p>
+
+<h2>5. Say how you want to be paid</h2>
+<p>Bank details, or a payment link. Billfold prints link labels as buttons and writes the
+address underneath, so the link still works when the invoice is printed on paper. Only
+<code>http(s)</code>, <code>mailto</code> and <code>tel</code> survive, so a mistyped URL is
+flagged on the field instead of becoming a dead button.</p>
+
+<h2>6. Print to PDF and send it</h2>
+<p>Press <b>Download PDF</b>. That opens your browser’s print dialog — the PDF is produced on
+your device, not on a server. Two settings matter: keep <b>Margins: None</b> and untick
+<b>Headers and footers</b>. That is what keeps the web address and the date off the page. The
+first print shows this once, then stops mentioning it.</p>
+
+<h2>What a free invoice generator should give you</h2>
+<p>Free is a business model, and the model is usually the product. Five tests, in the order they
+cost you time:</p>
+<ul>
+<li><b>No account.</b> If an email address is the entry fee, the invoice sits behind a login you
+do not control.</li>
+<li><b>No watermark.</b> A logo you cannot remove is a screenshot of the tool on your client’s
+document.</li>
+<li><b>No paywall on the download.</b> The classic funnel: build the invoice free, pay to export
+it. Watch for “preview” buttons that never produce a file.</li>
+<li><b>Nothing uploaded.</b> Try it with the network off. If saving stops working, the save was
+happening on their server.</li>
+<li><b>An export you can read.</b> A JSON or CSV file, not a proprietary archive that needs their
+viewer.</li>
+</ul>
+<p>The free invoice generator on this site passes all five, which is the point of it being
+<a href="https://github.com/IamChivic/billfold-ig">open source under the MIT licence</a>: you can
+check the claim instead of trusting it. The app makes no network request at all after it
+loads.</p>
+
+<h2>What you cannot expect for free</h2>
+<p>The honest edge of a browser-only tool: there is <b>no sync</b> between devices (export JSON,
+import it elsewhere), <b>no payment processing</b> (it prints a link, it never touches a card),
+<b>no automatic reminders</b>, and <b>no recovery</b> if you clear site data without a backup.
+If you need those, you need an account somewhere — and now you know what that account costs.</p>
+
+<h2>Before you press send</h2>
+<ol>
+<li>The number is one you have not used before.</li>
+<li>The dates make sense: issued today, due in terms you actually stated.</li>
+<li>The total adds up, including any tax line.</li>
+<li>The payment details are on the document, not “as discussed”.</li>
+<li>The client’s name is the entity that pays.</li>
+<li>The PDF opens, one page, no address bar across the top.</li>
+</ol>
+<p>Then send it from your own mail client, with the number in the subject line. The document is
+yours; nothing about this step needs a middleman.</p>
+'''),
+
+ dict(
+  slug='invoice-vs-receipt', cover='invoice-vs-receipt', topic='Basics',
+  date='2026-12-04', shown='4 Dec 2026', mins=5,
+  title='Invoice vs Receipt: What’s the Difference?',
+  seo='Invoice vs receipt: an invoice asks for money, a receipt proves it arrived. When to issue each, what happens if you send the wrong one, and why deposits need both.',
+  kw=['invoice vs receipt', 'difference between invoice and receipt', 'paid invoice', 'receipt template', 'proof of payment'],
+  lede='One is a request, the other is an acknowledgement. Confusing them is the most common paperwork mistake in small business — and the easiest to fix.',
+  excerpt='One is a request, the other is an acknowledgement. Confusing them is the most common paperwork mistake in small business — and the easiest to fix.',
+  alt='An invoice requesting payment and a receipt proving payment',
+  body='''
+<p>They look almost identical, which is why they get mixed up. The invoice vs receipt
+distinction is not the layout — it is <b>time</b>: an invoice comes before the money, a receipt
+comes after it.</p>
+
+<h2>Invoice vs receipt in one line</h2>
+<ul>
+<li><b>Invoice</b> — “here is what you owe, and how to pay it.” Issued by the seller, before
+payment.</li>
+<li><b>Receipt</b> — “here is your money, received, on this date.” Issued by the seller, after
+payment.</li>
+</ul>
+
+<table>
+<caption>Invoice and receipt, side by side</caption>
+<thead><tr><th scope="col"></th><th scope="col">Invoice</th><th scope="col">Receipt</th></tr></thead>
+<tbody>
+<tr><td><b>Purpose</b></td><td>Request payment</td><td>Acknowledge payment</td></tr>
+<tr><td><b>Timing</b></td><td>Before the money arrives</td><td>When it arrives</td></tr>
+<tr><td><b>Key dates</b></td><td>Issue date, due date</td><td>Date paid</td></tr>
+<tr><td><b>Amount</b></td><td>Total due</td><td>Total paid, and by what method</td></tr>
+<tr><td><b>Status word</b></td><td>Sent, overdue, part-paid</td><td>Paid in full</td></tr>
+<tr><td><b>If it is wrong</b></td><td>Credit note, then a new invoice</td><td>Void and reissue</td></tr>
+</tbody>
+</table>
+
+<h2>“Paid invoice” is not a receipt</h2>
+<p>Stamping an invoice <i>PAID</i> is a useful annotation and nothing more. The invoice’s job was
+to ask; it cannot also prove the answer. A receipt is a separate document with its own number,
+its own date and a payment method on it.</p>
+<p>If a client or an accountant asks for proof of payment, send the receipt. If they ask what was
+owed, send the invoice. Sending one when they want the other is how a simple query becomes a
+three-week email thread.</p>
+
+<h2>Deposits are where people get caught</h2>
+<p>Take a 50% deposit on a 4,000 job and you now owe two documents, not one:</p>
+<ol>
+<li>A <b>receipt</b> for the 2,000 that arrived, dated the day it arrived, referencing the
+invoice you issued for the whole job.</li>
+<li>An <b>invoice</b> for the remaining 2,000 when the work is delivered — not a copy of the
+original with a tick on it, because the original asked for 4,000 and half of that has been
+answered.</li>
+</ol>
+<p>If you only ever send one document, send the invoice for the balance and note the deposit
+against it. What you must not do is treat the deposit receipt as settled, because “we have a
+receipt for 2,000” is also true of a job that was quoted at 2,000.</p>
+
+<h2>What each one actually needs</h2>
+<h3>On an invoice</h3>
+<p>Your details, the client’s legal name, a unique number, issue date, what was supplied with
+quantities and prices, the total including tax, and how to pay. The full list is in
+<a href="blog-invoice-fields.html">the fields an invoice needs</a>.</p>
+<h3>On a receipt</h3>
+<p>The same identifying details, plus three things an invoice does not have: <b>the date the
+money arrived</b>, <b>the method</b> (cash, card, transfer), and <b>the reference</b> tying it
+back to the invoice it settles. A receipt without a reference is a screenshot of a payment, not
+a document.</p>
+
+<h2>Same fields, different labels</h2>
+<p>Because the two differ mostly in wording, Billfold builds them from one form. Flip the switch
+at the top and the same page becomes a receipt: <i>Bill to</i> turns into <i>Received from</i>,
+<i>Due</i> into <i>Paid on</i>, <i>Status</i> (Sent / Paid) into <i>Method</i> (cash, card, bank
+transfer), and <i>Total due</i> into <i>Total paid</i>. Each type keeps its own number series, so
+<code>INV-0042</code> and <code>REC-0019</code> cannot collide, and a saved receipt reopens as a
+receipt.</p>
+
+<h2>The tax question, briefly</h2>
+<p>In some places tax is due when you invoice; in others, when you are paid — which means the
+invoice and the receipt can fall in different tax periods, and the pair is not interchangeable
+for reporting. That is the one part of this page that depends entirely on where you are. Ask
+whoever does your books; it is a two-minute question with a real answer.</p>
+
+<h2>The rule that survives contact with clients</h2>
+<p>If you remember one line from this page, make it the invoice vs receipt rule: invoice
+before the money, receipt after it, both numbered, both referenced to each other. Keep
+a copy of each on the device that made them. Everything else — the logo, the colour, the
+template — is decoration.</p>
+'''),
+
+ dict(
   slug='invoice-number', cover='invoice-number', topic='Records',
   date='2026-12-04', shown='4 Dec 2026', mins=4,
   title='Your invoice number is a record, not a detail',
@@ -501,6 +681,8 @@ def ld_post(p, i):
             {"@type": "ListItem", "position": 2, "name": "Writing", "item": BASE + "/blog.html"},
             {"@type": "ListItem", "position": 3, "name": p['title'],
              "item": f"{BASE}/blog-{p['slug']}.html"}]}]}
+    if p.get('kw'):
+        d["@graph"][0]["keywords"] = ", ".join(p['kw'])
     return json.dumps(d, indent=1)
 
 def post_link(p, rel, arrow):
@@ -517,12 +699,13 @@ for i, p in enumerate(POSTS):
         pn.append(post_link(newer, 'Newer', '←'))
     if older:
         pn.append(post_link(older, 'Older', '→'))
+    stitle = p.get('seo_title') or p['title']
     html = HEAD % {
-        'title': p['title'] + ' — Billfold',
+        'title': stitle if p.get('seo_title') else stitle + ' — Billfold',
         'desc': p['seo'],
         'url': f"{BASE}/blog-{p['slug']}.html",
         'lic': LIC,
-        'social': social(p['title'], p['seo'], f"{BASE}/blog-{p['slug']}.html",
+        'social': social(stitle, p['seo'], f"{BASE}/blog-{p['slug']}.html",
                          f"{BASE}/img/blog/{p['cover']}.svg", p['alt'], 'article',
                          f'\n<meta property="article:published_time" content="{p["date"]}T09:00:00+00:00">'
                          f'\n<meta property="article:section" content="{p["topic"]}">'),

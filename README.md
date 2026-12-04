@@ -52,7 +52,7 @@ via the browser's own print dialog, and it can put a drawn or typed signature on
 - **MIT licensed** — read it, fork it, sell it, self-host it. The app is a folder of static
   files with no build step, so the licence is the only thing between you and running it
   yourself.
-- **A blog** — nine posts on invoicing and privacy, in a card grid that is three columns on
+- **A blog** — eleven posts on invoicing and privacy, in a card grid that is three columns on
   a desktop, two on a tablet and one on a phone. Every card has a 16:9 cover, a title, a
   two-line excerpt and **Read more**, and the feed reveals six at a time behind **Load more**.
   All the cards are in the markup, so the page is crawlable and works with JavaScript off.
@@ -102,7 +102,7 @@ python3 -m http.server 8000
 ```
 index.html          markup, <style id="pg"> (the print page-size rule), head links and JSON-LD
 blog.html           the feed: a responsive card grid with Load more
-blog-*.html         nine posts, one static file each
+blog-*.html         eleven posts, one static file each
 about.html          what the tool is, what it does not do, and seven questions answered
 privacy.html        every storage key, every third party, and how to delete all of it
 contact.html        the Formspree form, with a plain-POST path for no-JavaScript
@@ -112,7 +112,7 @@ css/fonts.css       @font-face declarations pointing at fonts/
 js/app.js           all behaviour: state, totals, templates, storage, print, install, SW
 js/contact.js       progressive enhancement for the contact form only
 js/blog.js          the Load more behaviour for the feed
-img/blog/           nine 16:9 SVG covers, hand-authored, about 1.5 KB each
+img/blog/           eleven 16:9 SVG covers, hand-authored, about 1.5 KB each
 manifest.webmanifest  name, colours and icons for installing to a home screen
 sw.js               service worker: precaches all four pages and serves them offline
 robots.txt          crawl permission and a pointer to the sitemap
@@ -148,7 +148,7 @@ service worker is caching the app.
 visit, so the app opens and works with no network. It is also what makes the PWA installable.
 
 - **Pages** are network-first, so an ordinary reload always picks up a new deploy and falls
-  back to the cached copy only when the network fails. There are thirteen documents now, and
+  back to the cached copy only when the network fails. There are fifteen documents now, and
   they are cached *by their own URL*: the earlier version stored every navigation under the key
   `index.html`, which would have made `/about.html` open the editor once offline. The app shell
   is still the last resort, for a page that was never cached.
@@ -350,7 +350,7 @@ else.
 
 ## The blog
 
-`blog.html` lists nine posts; each post is its own static file (`blog-invoice-number.html` and
+`blog.html` lists eleven posts; each post is its own static file (`blog-invoice-number.html` and
 so on). There is no Jekyll, no generator at runtime and no dependency: the pages are generated
 once, committed, and served as-is.
 
@@ -372,7 +372,7 @@ than being dropped on the body.
 
 **Adding a post** is either three manual edits — copy a `blog-*.html`, change the head, add a
 card to `blog.html`, add the URL to `sitemap.xml` — or one edit in `tools/build-blog.py`, which
-holds every post's text in one table and writes all ten files:
+holds every post's text in one table and writes all twelve files:
 
 ```sh
 python3 tools/build-blog.py
