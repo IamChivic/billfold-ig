@@ -76,6 +76,284 @@ def social(title, desc, url, image, alt, kind='article', extra=''):
 # ----------------------------------------------------------------------------- posts
 POSTS = [
  dict(
+  slug='online-invoice-maker', cover='invoice-in-minutes', topic='Basics',
+  date='2026-12-04', shown='4 Dec 2026', mins=4,
+  title='Free Invoice Generator: Create and Download Invoices in Minutes',
+  seo_title='Online Invoice Maker: Create and Download an Invoice in Minutes',
+  seo='An online invoice maker that takes about four minutes: fill the form, check the total, print to PDF, send. No account, no upload, no watermark.',
+  kw=['online invoice maker', 'free invoice generator', 'create invoice online', 'download invoice PDF'],
+  lede='Four minutes from blank form to downloaded PDF. Here is where each minute goes, and the two print settings that decide whether the web address ends up at the top of your client’s invoice.',
+  excerpt='Four minutes from blank form to downloaded PDF — and the two print settings that decide whether the address bar ends up on your client’s copy.',
+  alt='A form turning into a downloaded PDF while a clock runs',
+  body='''
+<p>Most of the time spent “making an invoice” is not invoicing. It is signing up, finding the
+template, fighting a table that splits across pages, and hunting for where the download button
+went. A good <b>online invoice maker</b> should remove all four. Here is the whole job, timed.</p>
+
+<h2>The four minutes, roughly</h2>
+<table>
+<caption>Where the time actually goes</caption>
+<thead><tr><th scope="col">Clock</th><th scope="col">What you are doing</th></tr></thead>
+<tbody>
+<tr><td>0:00–1:00</td><td>Names, number, dates</td></tr>
+<tr><td>1:00–2:30</td><td>Line items, quantities, prices</td></tr>
+<tr><td>2:30–3:30</td><td>Tax or discount, and how to pay</td></tr>
+<tr><td>3:30–4:00</td><td>Print to PDF and check the file</td></tr>
+</tbody>
+</table>
+
+<h2>Minute one — who, what number, when</h2>
+<p>Your business details go in once, and a brand preset keeps them for every document after
+this. Then the client’s legal entity name — the one that will pay — the number
+(<code>INV-0042</code>), and the issue date. Add a due date if you intend to charge a late fee;
+terms without a date are a wish.</p>
+
+<h2>Minutes two and three — the items</h2>
+<p>One line per thing supplied: description, quantity, unit price. The line amount and the
+subtotal recalculate as you type, which is the single biggest reason to use an online invoice
+maker rather than a document — the arithmetic cannot drift out of step with the items. Once a
+line is agreed with the client, lock it: a locked row cannot be edited, moved or deleted by a
+stray swipe.</p>
+
+<h2>Minute four — totals and payment</h2>
+<p>Tax with a label that matches what you actually charge, a percentage or fixed discount, and a
+shipping line if there is one. Then how you want to be paid: bank details, or a payment link,
+which prints as a button with the address underneath so it still works on paper.</p>
+
+<h2>What “download” actually means</h2>
+<p>There is no PDF server in this. <b>Download PDF</b> opens your browser’s print dialog and your
+own machine writes the file. Two settings in that dialog are the difference between a clean page
+and an embarrassing one:</p>
+<ul>
+<li><b>Margins: None.</b> With any margin preset, the browser has somewhere to put its own header
+— the web address and the date — and it will.</li>
+<li><b>Headers and footers: off.</b> Same reason. Untick it and the URL disappears from the top
+of the page and the page number from the bottom.</li>
+</ul>
+<p>Everything else is already set: A4 or Letter, the right page size, the fonts embedded. More
+detail in <a href="blog-print-to-pdf.html">what happens when you press Download PDF</a>.</p>
+
+<h2>The ten-second check before you send</h2>
+<ol>
+<li>The PDF is <b>one page</b>. If a few rows spilled onto a second sheet, the Tight spacing
+switch usually pulls them back.</li>
+<li>There is <b>no address bar</b> across the top.</li>
+<li>The <b>total</b> matches what you expect, including tax.</li>
+<li>The <b>client name</b> is the entity that pays, spelled as it appears on their remittance.</li>
+<li>The <b>due date</b> is a date, not a description of a date.</li>
+</ol>
+
+<h2>Name the file, keep the file</h2>
+<p>Rename it <code>INV-0042-northline.pdf</code> before it goes into a folder — the number makes
+it findable a year from now, when “invoice.pdf” is one of nine. Send it from your own mail client
+with the number in the subject line, and keep the copy you exported.</p>
+<p>The saved document in the app is not a backup: it is the same single copy, kept warm. Export
+the list as JSON if losing it would hurt — see
+<a href="blog-json-backup.html">your backup is a text file</a>.</p>
+
+<h2>Why an online invoice maker that uploads is slower</h2>
+<p>Every tool that keeps your documents on a server needs a round trip to save one, an account
+to know whose it is, and a retention policy to decide when it dies. None of that makes the
+invoice better; all of it adds steps between you and the download button. This one keeps the
+document in the browser’s own storage, which is why the four minutes above contain no sign-up.</p>
+<p>If you want the longer version of this argument, it is in
+<a href="blog-where-data-lives.html">where your invoices actually live</a>, and the honest
+limits are in <a href="blog-free-invoice-generator.html">the free invoice generator guide</a>.</p>
+'''),
+
+ dict(
+  slug='best-free-invoice-generators', cover='best-free-invoice-generators', topic='Tools',
+  date='2026-12-04', shown='4 Dec 2026', mins=7,
+  title='7 Best Free Invoice Generators for Small Businesses',
+  seo='Seven free invoice generators compared by the one thing that decides it: whether they need an account, where your data ends up, and what free really gives you.',
+  kw=['free invoice generator', 'best free invoice generator', 'free invoicing software', 'small business invoicing'],
+  lede='There is no single best free invoice generator — only the best one for the constraint you actually have. Here are seven, sorted by what they are good at.',
+  excerpt='There is no single best free invoice generator — only the best one for your constraint. Seven options, each with the catch stated plainly.',
+  alt='A ranked list with the first entry highlighted',
+  body='''
+<p>Every “best of” list is really a list of trade-offs with the trade-offs left out. So each free
+invoice generator below says what it is for <b>and</b> what it costs you, and the comparison is by
+constraint rather than by number. Details and free-tier limits change; check them before you commit a client list
+to any of these. Everything here is as of December 2026.</p>
+
+<h2>1. Invoice Ninja — if you want the source</h2>
+<p>Open source, and the only entry you can run on your own server. Invoicing, recurring invoices,
+quotes, and client portals are all there; the hosted version has a free tier with limits on
+clients.</p>
+<p><b>The catch:</b> it is a real system with a setup, not a page — the more so for a free invoice
+generator you host yourself. Self-hosting means you own the
+backups and the upgrades, and the hosted route is an account like any other.</p>
+
+<h2>2. Wave — if you want bookkeeping too</h2>
+<p>Free invoicing that sits on top of free small-business accounting: income, expenses, reports.
+For a one-person business that wants the invoices and the books in one place, it is hard to
+beat on price.</p>
+<p><b>The catch:</b> it needs an account, and the free accounting is paid for elsewhere — through
+payment processing and payroll, and it is aimed mainly at the US and Canada. Your invoices live
+on their servers.</p>
+
+<h2>3. Zoho Invoice — if you are already in Zoho</h2>
+<p>A genuinely free invoicing product inside the Zoho suite, with recurring billing, estimates and
+a client portal.</p>
+<p><b>The catch:</b> a Zoho account, and the product is a doorway into a much larger suite. If
+you already use Zoho for mail or CRM, this is the obvious pick; if not, you are opening an
+account to use one app.</p>
+
+<h2>4. Canva — if you want it to look designed</h2>
+<p>The best-looking invoice templates anywhere, editable with no design skill. If your invoices
+are as much brand as paperwork — a studio, a maker, a photographer — nothing else here comes
+close on appearance.</p>
+<p><b>The catch:</b> Canva has no invoice logic. No numbering, no arithmetic, no saved client
+records. You are editing a picture of an invoice and doing the sums yourself, which is how
+totals drift out of step with line items.</p>
+
+<h2>5. PayPal — if the money already arrives there</h2>
+<p>Create and send an invoice from the account you already take payments into. Free to send;
+the cost appears when you are paid.</p>
+<p><b>The catch:</b> an account, per-transaction fees, and your client sees PayPal’s branding
+around your document. Fine if the payment rail is the point; odd if it is not.</p>
+
+<h2>6. Square Invoices — if you take cards in person</h2>
+<p>Free plan, and invoices tied to the card reader you already use at a market stall. Estimates,
+reminders, and payment status in one place.</p>
+<p><b>The catch:</b> an account, and the free plan only makes sense if you are inside Square’s
+payment economics. Otherwise you are signing up for a card processor to write a PDF.</p>
+
+<h2>7. Billfold — if you cannot create an account</h2>
+<p>This one is ours, and it is last on purpose. Browser-only: no account, no upload, and it
+works offline as an installed app. It prints to PDF through your own browser rather than a
+server, exports every saved document as JSON, and is MIT licensed — so the claim that the app
+makes no network request at all is one you can check in the source rather than take on
+trust.</p>
+<p><b>The catch:</b> no sync between devices, no automatic reminders, no payment processing, and
+no recovery if you clear site data with no backup. It is a document maker, not a business
+system.</p>
+
+<h2>The free invoice generators, side by side</h2>
+<table>
+<caption>What each one asks for, and what it gives back</caption>
+<thead><tr><th scope="col">Tool</th><th scope="col">Account</th><th scope="col">Your data</th><th scope="col">Pick it when</th></tr></thead>
+<tbody>
+<tr><td>Invoice Ninja</td><td>Hosted: yes</td><td>Their server, or yours</td><td>You want to self-host</td></tr>
+<tr><td>Wave</td><td>Yes</td><td>Their server</td><td>You want books and invoices</td></tr>
+<tr><td>Zoho Invoice</td><td>Yes</td><td>Their server</td><td>You already use Zoho</td></tr>
+<tr><td>Canva</td><td>Yes</td><td>Their server</td><td>Looks matter most</td></tr>
+<tr><td>PayPal</td><td>Yes</td><td>Their server</td><td>The client pays by PayPal</td></tr>
+<tr><td>Square</td><td>Yes</td><td>Their server</td><td>You take cards with Square</td></tr>
+<tr><td>Billfold</td><td>No</td><td>Your device only</td><td>You want no account at all</td></tr>
+</tbody>
+</table>
+
+<h2>How to choose in one line</h2>
+<ul>
+<li><b>Need accounting:</b> Wave.</li>
+<li><b>Need card payments and reminders:</b> Square or PayPal, depending on where the money
+already lands.</li>
+<li><b>Need it to look beautiful:</b> Canva, and double-check the arithmetic yourself.</li>
+<li><b>Need control:</b> Invoice Ninja, self-hosted.</li>
+<li><b>Need no account, no upload, and a PDF in ninety seconds:</b> Billfold.</li>
+</ul>
+
+<h2>What none of them should charge you for</h2>
+<p>Whatever the tier, four things are not premium features: a <b>unique invoice number</b>, a
+<b>total that adds up</b>, a <b>PDF without a watermark</b>, and <b>getting your own data back
+out</b>. If a free invoice generator gates the download, watermarks the document, or holds your
+export until you subscribe, that is the whole answer about what it is for.</p>
+<p>Two of the seven are open source in some form, which is the only way to verify any of the
+above without taking a vendor’s word for it. That is worth more than a feature table.</p>
+'''),
+
+ dict(
+  slug='invoice-without-word', cover='professional-invoice-without-word', topic='Basics',
+  date='2026-12-04', shown='4 Dec 2026', mins=6,
+  title='How to Make a Professional Invoice Without Microsoft Word',
+  seo_title='Create Invoice Online Without Microsoft Word — Billfold',
+  seo='Word invoices break: totals recalculated by hand, tables that split across pages, fonts that vanish elsewhere. How to create invoice online instead.',
+  kw=['create invoice online', 'invoice without Word', 'professional invoice', 'invoice template Word'],
+  lede='Word is a word processor being asked to do arithmetic and layout it was never built for. The breakages are predictable, and they all show up on the client’s side.',
+  excerpt='Word is a word processor being asked to do arithmetic and page layout. The breakages are predictable — and they all show up on the client’s side.',
+  alt='The same invoice done badly and done well',
+  body='''
+<p>Reaching for Word makes sense: it is already open, it has a table tool, and there is a
+template somewhere in the office folder. The problem is not taste. It is that a document editor
+does not know what an invoice is — it cannot add up a column, remember a client, or keep two
+documents from claiming the same number.</p>
+
+<h2>The five ways a Word invoice breaks</h2>
+<ol>
+<li><b>You do the arithmetic.</b> Change a quantity and the subtotal, tax and total are now
+three separate edits. One forgotten recalculation and the client is holding a document that does
+not add up — which is the one thing an invoice must never do.</li>
+<li><b>Tables split across pages.</b> Add a row and the table jumps, orphan rows land on page
+two with no header, and the totals block separates from the items it totals.</li>
+<li><b>Fonts disappear on other machines.</b> Your carefully chosen typeface becomes something
+else the moment the file is opened on a computer that does not have it, and the layout shifts
+with it.</li>
+<li><b>“Save as PDF” adds margins.</b> Word exports the page <i>plus</i> its own page setup. The
+page size may not match the client’s printer, and the header or footer you did not notice
+arrives on their copy.</li>
+<li><b>Two files, no identity.</b> The invoice lives as <code>invoice-final-v3.docx</code> on
+your laptop. Nobody can tell which copy was sent, and there is no number tying it to the
+payment.</li>
+</ol>
+
+<h2>What “professional” actually means</h2>
+<p>It is rarely decoration. An invoice reads as professional when it is <i>boring and
+complete</i>:</p>
+<ul>
+<li><b>Consistent numbering.</b> One series, no gaps, the same format every time.</li>
+<li><b>Arithmetic that adds up</b> — and stays correct after the last edit.</li>
+<li><b>One page</b>, with the items, totals and payment details all on it.</li>
+<li><b>Legible type.</b> One family, two sizes, a clear hierarchy between labels and amounts.</li>
+<li><b>Aligned numbers.</b> Right-aligned amounts in a column, because that is how they are
+read.</li>
+<li><b>Payment instructions that are instructions</b>, not a suggestion to get in touch.</li>
+</ul>
+<p>The details are in <a href="blog-invoice-fields.html">the fields an invoice needs</a>; none of
+them are features of Word.</p>
+
+<h2>The alternative: create invoice online</h2>
+<p>The fix is not a better template. You do not need Word to create invoice online — you need a
+form that already knows what an invoice is: where the maths is done for you, the page is a page,
+and the number is a record.</p>
+<ol>
+<li><b>Open the editor.</b> No sign-up, no template gallery to browse. The form is the
+template.</li>
+<li><b>Fill the two parties.</b> Your business block, then the client’s legal entity name.</li>
+<li><b>Number and date it.</b> A prefix and a zero-padded counter — <code>INV-0042</code> —
+and the issue date. The app keeps invoices and receipts in separate series so they cannot
+collide.</li>
+<li><b>Add the items.</b> Description, quantity, unit price. The line amounts and subtotal are
+computed, so an edit can never leave the total behind.</li>
+<li><b>Totals and payment.</b> Tax with your own label, an optional discount or shipping line,
+then bank details or a payment link.</li>
+<li><b>Print to PDF.</b> Your browser writes the file. Keep <b>Margins: None</b> and untick
+<b>Headers and footers</b>, and nothing but your document ends up on the page.</li>
+</ol>
+<p>That is about four minutes, and the output is a real A4 or Letter page — not a document that
+reflows on someone else’s screen. If the numbers are the part that worries you, the walkthrough
+in <a href="blog-online-invoice-maker.html">creating one in minutes</a> goes minute by minute.</p>
+
+<h2>Three habits that make the difference</h2>
+<ul>
+<li><b>Lock what is agreed.</b> Once a line is settled with the client, freeze it, so a stray
+swipe cannot change a figure they have already seen.</li>
+<li><b>Send through your own mail</b>, with the invoice number in the subject line. A number in
+a subject line survives a search six weeks later; “Quick invoice” does not.</li>
+<li><b>Keep the file and the copy.</b> Name the PDF after the number, and export the saved
+documents as JSON now and then — the autosave is the same single copy, kept warm, not a
+backup.</li>
+</ul>
+
+<h2>When Word is still the right answer</h2>
+<p>If you send two invoices a year to one client and the numbers never change, a template is
+fine — there is no glory in switching tools to save nothing. But once you create invoice online
+once and the arithmetic stays correct through the last edit, the template feels like work. The moment the totals move, the client list grows, or a document has to match what you
+filed last quarter, a form beats a document — because the form remembers what the document
+forgets.</p>
+'''),
+
+ dict(
   slug='free-invoice-generator', cover='free-invoice-generator', topic='Basics',
   date='2026-12-04', shown='4 Dec 2026', mins=6,
   title='How to Create an Invoice Online for Free',
