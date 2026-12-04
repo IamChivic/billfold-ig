@@ -49,6 +49,9 @@ via the browser's own print dialog, and it can put a drawn or typed signature on
   default for every new document.
 - **Accessible** — real labels on every field, a focus trap and Escape handling on the
   customise sheet, `aria-pressed` segmented controls, and `aria-invalid` on bad numbers.
+- **MIT licensed** — read it, fork it, sell it, self-host it. The app is a folder of static
+  files with no build step, so the licence is the only thing between you and running it
+  yourself.
 - **Three more pages** — About, Privacy and Contact are plain static HTML. About explains
   what the tool does and, more usefully, what it deliberately does not do; Privacy names every
   storage key and every third party; Contact is a Formspree form with a no-JavaScript path.
@@ -107,6 +110,7 @@ sw.js               service worker: precaches all four pages and serves them off
 robots.txt          crawl permission and a pointer to the sitemap
 sitemap.xml         the four public URLs
 icons/              icon-192/512, a maskable 512, apple-touch-icon and icon.svg source
+LICENSE             MIT
 docs/og-card.png    1200x630 social card, rendered from tools/og.html
 fonts/              Inter, Source Serif 4 and JetBrains Mono as local .woff2 files
 tools/icon.html     renders the PNG icons (see "Regenerating the icons")
@@ -428,6 +432,9 @@ flagged.
   They are correct for this deployment and wrong for yours until you change them.
 - `docs/og-card.png` is a screenshot of `tools/og.html`. If the design changes, re-render it —
   the command is at the end of *Regenerating the icons*.
+- The licence covers the code, not the fonts: Inter, Source Serif 4 and JetBrains Mono stay
+  under the SIL Open Font License 1.1 — see `fonts/README.md`. Both licences allow this
+  combination; if you fork for commercial use, keep the font licences intact.
 - The FAQ answers, the SEO copy and the privacy policy are accurate as of the date on the
   privacy page. Nothing enforces that they stay accurate; if you change what the app stores or
   sends, those pages are yours to update.
@@ -436,5 +443,18 @@ flagged.
 
 Typefaces: **Inter** (Rasmus Andersson), **Source Serif 4** (Frank Grießhammer / Adobe) and
 **JetBrains Mono** (JetBrains). All three are licensed under the SIL Open Font License 1.1 —
-see [`fonts/README.md`](fonts/README.md). The app code itself has no license yet; add one
-before you rely on it.
+see [`fonts/README.md`](fonts/README.md). The fonts keep their own licence; everything in this
+repository that is not a font file is MIT, below.
+
+## Licence
+
+**MIT.** See [`LICENSE`](LICENSE). Short version: use it, copy it, change it, sell it, host it —
+keep the copyright notice and the warranty disclaimer, and that is the whole deal.
+
+The app is a folder of static files, so the licence is the only thing standing between you and
+self-hosting it. That is on purpose: a tool that keeps your data on your own device should also
+let you keep the tool. The privacy promise only holds if you can read the code that makes it,
+and a licence that forbids reading it would defeat the point.
+
+The same licence is declared in the JSON-LD on every page
+(`"license": "https://opensource.org/licenses/MIT"`) and stated in the footer of the site.
