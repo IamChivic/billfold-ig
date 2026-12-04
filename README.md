@@ -115,7 +115,9 @@ js/blog.js          the Load more behaviour for the feed
 img/blog/           fourteen 16:9 SVG covers, hand-authored, about 1.5 KB each
 manifest.webmanifest  name, colours and icons for installing to a home screen
 sw.js               service worker: precaches all four pages and serves them offline
-robots.txt          crawl permission and a pointer to the sitemap
+robots.txt          inert at this path: robots.txt is only read at the host root, which this
+                    deployment does not own. Kept to document intent; move it to the root on
+                    your own domain
 sitemap.xml         the four public URLs
 icons/              icon-192/512, a maskable 512, apple-touch-icon and icon.svg source
 LICENSE             MIT
@@ -389,8 +391,18 @@ Each post carries a `BlogPosting` with a published date, section, publisher and 
 ## Being found (SEO and schema)
 
 Each page has a unique `<title>`, a description, a canonical URL, Open Graph and Twitter card
-tags, and a 1200×630 image rendered from `tools/og.html` into `docs/og-card.png`. `robots.txt`
-allows everything and points at `sitemap.xml`, which lists the four public URLs.
+tags, and a 1200×630 image rendered from `tools/og.html` into `docs/og-card.png`.
+`sitemap.xml` lists all nineteen public URLs.
+
+**The `robots.txt` in this repo is inert, and that is worth knowing before you rely on it.** A
+robots file is only honoured at the **host root** — `https://iamchivic.github.io/robots.txt` —
+and GitHub Pages site paths are not a host root. `https://iamchivic.github.io/` currently
+returns 404, so nobody owns that root and our `/billfold-ig/robots.txt` is never read as a robots
+file. Its `Sitemap:` line therefore does nothing; the file is kept only because it documents the
+intent, and a fork on its own domain should move it to the root where it starts working.
+
+The consequence: **submitting `sitemap.xml` by hand in Search Console is the only discovery
+path this deployment has.** Nothing else points a crawler at it.
 
 The JSON-LD is a `@graph` per page, and it is deliberately conservative:
 
@@ -479,6 +491,10 @@ flagged.
   us, because there is no server of ours to delete it from.
 - `robots.txt`, `sitemap.xml` and the canonical URLs hardcode `iamchivic.github.io/billfold-ig`.
   They are correct for this deployment and wrong for yours until you change them.
+- The `robots.txt` here is at `/billfold-ig/robots.txt`, which is not a host root, so no crawler
+  reads it — see *Being found*. The sitemap has to be submitted to Search Console by hand. To
+  fix it properly, either put a robots.txt in a repo named `iamchivic.github.io` (which creates
+  the host root) or move the whole site to its own domain.
 - `docs/og-card.png` is a screenshot of `tools/og.html`. If the design changes, re-render it —
   the command is at the end of *Regenerating the icons*.
 - The licence covers the code, not the fonts: Inter, Source Serif 4 and JetBrains Mono stay
