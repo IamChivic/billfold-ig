@@ -31,6 +31,7 @@
   <button id="menuSave" role="menuitem">Save to this device</button>
   <button data-go="saved" role="menuitem">Saved on this device</button>
   <button id="menuInstall" role="menuitem">Install app</button>
+  <button id="menuClear" role="menuitem">Clear all data…</button>
   <span class="pill" id="offPill" role="presentation" style="padding:10px 14px">Online only</span>
  </div>
 </header>
@@ -198,19 +199,26 @@ Routing 323274567 · Account 00481726</textarea></label>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
   <button class="btn s" id="saveCur">Save current document</button><button class="btn t s" id="exp">Export all as JSON</button><button class="btn t s" id="imp">Import JSON</button><input type="file" id="impIn" accept="application/json,.json" class="sr" aria-label="Choose a Billfold backup file">
   <button class="btn o s" data-go="edit" style="margin-left:auto">Back to editor</button>
-  <button class="btn o s" id="clr">Clear all data</button>
- </div>
- <div class="confirm" id="clrBox" hidden>
-  <b>Clear everything stored on this device?</b>
-  <p class="hint">This removes the document you are editing, every saved document, your brand preset, logo, watermark and signature. Nothing is stored anywhere else, so there is no copy to restore — export a backup first if you want one.</p>
-  <div class="rowb"><button class="btn s" id="clrYes" type="button">Delete everything</button><button class="btn t s" id="clrNo" type="button">Keep my data</button></div>
  </div>
  <p class="hint printless" style="margin:0 0 14px">Export writes every saved document to one JSON file, and each card can export on its own. Import accepts a full backup or a single exported document, and you can drop a .json file anywhere on this page.</p>
  <div id="list"></div>
+ <div class="danger">
+  <div>
+   <b>Clear all data</b>
+   <p class="hint">Removes the document you are editing, every saved document, your brand preset, logo, watermark and signature. Nothing is stored anywhere else, so there is no copy to restore.</p>
+  </div>
+  <button class="btn o s" id="clr" type="button">Clear all data</button>
+ </div>
  <p class="foot">Your data never leaves this device.</p>
 </section>
 
 <div class="scrim" id="scrim" hidden></div>
+<div class="scrim" id="clrScrim" hidden></div>
+<div class="dlg" id="clrBox" hidden role="alertdialog" aria-modal="true" aria-labelledby="clrT" aria-describedby="clrD" tabindex="-1">
+ <b id="clrT">Clear everything stored on this device?</b>
+ <p class="hint" id="clrD">This removes the document you are editing, every saved document, your brand preset, logo, watermark and signature. Nothing is stored anywhere else, so there is no copy to restore — export a backup first if you want one.</p>
+ <div class="rowb"><button class="btn d s" id="clrYes" type="button">Delete everything</button><button class="btn s" id="clrNo" type="button">Keep my data</button></div>
+</div>
 <aside class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Customise" tabindex="-1">
  <h2>Customise</h2>
  <div class="in">

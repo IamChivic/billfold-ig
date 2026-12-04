@@ -201,7 +201,7 @@ $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#bPrev').onclick=()=>go('preview');$('#scrim').onclick=closeSheet;$('#done').onclick=closeSheet;
 $('#menuBtn').onclick=()=>{const h=$('#menu').hidden;$('#menu').hidden=!h;$('#menuBtn').setAttribute('aria-expanded',h);if(h)$('#menu button').focus()};
 addEventListener('keydown',e=>{
- if(e.key==='Escape'){closeSheet();if(!$('#menu').hidden){$('#menu').hidden=true;$('#menuBtn').focus()}}
+ if(e.key==='Escape'){if(!$('#clrBox').hidden){closeClr();return}closeSheet();if(!$('#menu').hidden){$('#menu').hidden=true;$('#menuBtn').focus()}}
  const sh=$('#sheet');
  if(e.key==='Tab'&&!sh.hidden){const f=$$('#sheet button,#sheet input,#sheet select,#sheet textarea').filter(x=>x.offsetParent!==null),a=f[0],z=f[f.length-1],ac=document.activeElement;if(e.shiftKey&&(ac===a||ac===sh)){e.preventDefault();z.focus()}else if(!e.shiftKey&&ac===z){e.preventDefault();a.focus()}}
  if(!$('#menu').hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const it=$$('#menu button'),i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:-1)+it.length)%it.length].focus()}
@@ -315,8 +315,14 @@ $('#saveCur').onclick=saveCur;$('#menuSave').onclick=()=>{$('#menu').hidden=true
 /* Clear all data. Two taps, because there is no server and therefore no copy to
    restore from. ready=false first so the debounced autosave cannot write the
    document back on its way out, then every Billfold key is removed. */
-$('#clr').onclick=()=>{$('#clrBox').hidden=false;$('#clr').hidden=true;$('#clrYes').focus()};
-$('#clrNo').onclick=()=>{$('#clrBox').hidden=true;$('#clr').hidden=false;$('#clr').focus()};
+/* One dialog, opened from the menu and from the saved view. A privacy control
+   nobody can find is not a privacy control, and the menu is where you look. */
+function openClr(){$('#menu').hidden=true;$('#menuBtn').setAttribute('aria-expanded','false');
+ $('#clrScrim').hidden=false;$('#clrBox').hidden=false;$('#clrNo').focus()}
+function closeClr(){$('#clrScrim').hidden=true;$('#clrBox').hidden=true;
+ const back=$('#clr').offsetParent!==null?$('#clr'):$('#menuBtn');back.focus()}
+$('#clr').onclick=$('#menuClear').onclick=openClr;
+$('#clrNo').onclick=closeClr;$('#clrScrim').onclick=closeClr;
 $('#clrYes').onclick=()=>{
  ready=false;clearTimeout(asT);
  [KEY,BKEY,DKEY,'billfold.tip','billfold.install'].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});

@@ -249,11 +249,23 @@ link annotations, so they are tappable on screen as well as readable on paper.
 
 ## Clearing everything
 
-Saved on this device → **Clear all data** asks once, in place, and then removes the document
-being edited, every saved document, the brand preset and the two small preference flags. It
-says plainly that there is no copy to restore, because there is no server — the app disables
-its own autosave first so the debounced write cannot put the document back on the way out,
-then reloads into an empty form and toasts that everything is cleared.
+**Clear all data** is in two places, because a privacy control nobody can find is not a
+privacy control:
+
+- **⋮ menu → Clear all data…**, one tap from the editor whatever you are doing.
+- **Saved on this device**, in its own bordered card at the bottom of the list — deliberately
+  not in the same row as Save / Export / Import, where a destructive control next to three
+  safe ones is a trap.
+
+Both open the same confirmation dialog (`role="alertdialog"`, focus on **Keep my data**, Escape
+and a scrim tap to cancel). **Delete everything** is the outlined red button, never the filled
+primary — the safe choice is the one that looks like the obvious next step.
+
+Confirming disables autosave first (`ready = false`) so the debounced write cannot put the
+document back on the way out, removes every Billfold key, then reloads into an empty form and
+says so. The dialog spells out what goes — the document being edited, every saved document,
+the brand preset, logo, watermark and signature — and that there is no copy to restore,
+because there is no server.
 
 ## How the preview works
 
