@@ -22,8 +22,8 @@ button{cursor:pointer}
 .icon{width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:22px;display:grid;place-items:center}
 .icon:hover{background:#dfe8d6}
 .menu{position:absolute;right:12px;top:58px;min-width:230px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 8px 28px rgba(14,15,12,.18)}
-.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 14px;border-radius:10px;min-height:44px}
-.menu button:hover{background:var(--tonal)}
+.menu button,.menu a{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 14px;border-radius:10px;min-height:44px;color:inherit;text-decoration:none}
+.menu button:hover,.menu a:hover{background:var(--tonal)}
 [hidden]{display:none!important}
 /* banners */
 .banner{display:flex;align-items:center;gap:10px;margin:0 12px 10px;padding:10px 12px 10px 16px;background:var(--tonal);border-radius:16px;font-size:14px}
@@ -146,6 +146,7 @@ canvas{width:100%;height:110px;border:1px dashed #7d8c73;border-radius:12px;back
 .bar b{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .bar .btn.o{border-color:#fff;color:#fff;padding:0 16px}
 .foot{margin:14px 20px 24px;text-align:center;font-size:13px;color:var(--mute)}
+.foot a{color:var(--forest);text-underline-offset:2px}
 /* preview pane */
 .acts{display:flex;gap:8px;flex-wrap:wrap;padding:4px 12px 12px}
 .acts .btn{flex:1;min-width:calc(50% - 4px)}

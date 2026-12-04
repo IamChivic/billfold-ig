@@ -49,6 +49,12 @@ via the browser's own print dialog, and it can put a drawn or typed signature on
   default for every new document.
 - **Accessible** — real labels on every field, a focus trap and Escape handling on the
   customise sheet, `aria-pressed` segmented controls, and `aria-invalid` on bad numbers.
+- **Three more pages** — About, Privacy and Contact are plain static HTML. About explains
+  what the tool does and, more usefully, what it deliberately does not do; Privacy names every
+  storage key and every third party; Contact is a Formspree form with a no-JavaScript path.
+- **Findable, and honestly described** — canonical URLs, Open Graph and Twitter cards, a
+  `robots.txt`, a `sitemap.xml`, and schema.org JSON-LD. No invented aggregate ratings, no fake
+  review counts: the schema says what the app is, that it is free, and where the source lives.
 
 ## Line items on a phone
 
@@ -87,13 +93,21 @@ python3 -m http.server 8000
 ## Structure
 
 ```
-index.html          markup, <style id="pg"> (the print page-size rule) and the head links
+index.html          markup, <style id="pg"> (the print page-size rule), head links and JSON-LD
+about.html          what the tool is, what it does not do, and seven questions answered
+privacy.html        every storage key, every third party, and how to delete all of it
+contact.html        the Formspree form, with a plain-POST path for no-JavaScript
 css/app.css         all app and document styling, including the print rules
+css/pages.css       styling for the three static pages (separate, so the app is unaffected)
 css/fonts.css       @font-face declarations pointing at fonts/
 js/app.js           all behaviour: state, totals, templates, storage, print, install, SW
+js/contact.js       progressive enhancement for the contact form only
 manifest.webmanifest  name, colours and icons for installing to a home screen
-sw.js               service worker: precaches the shell and serves it offline
+sw.js               service worker: precaches all four pages and serves them offline
+robots.txt          crawl permission and a pointer to the sitemap
+sitemap.xml         the four public URLs
 icons/              icon-192/512, a maskable 512, apple-touch-icon and icon.svg source
+docs/og-card.png    1200x630 social card, rendered from tools/og.html
 fonts/              Inter, Source Serif 4 and JetBrains Mono as local .woff2 files
 tools/icon.html     renders the PNG icons (see "Regenerating the icons")
 .nojekyll           tells GitHub Pages to serve the files as-is
@@ -121,7 +135,10 @@ service worker is caching the app.
 visit, so the app opens and works with no network. It is also what makes the PWA installable.
 
 - **Pages** are network-first, so an ordinary reload always picks up a new deploy and falls
-  back to the cached copy only when the network fails.
+  back to the cached copy only when the network fails. There are four of them, and they are
+  cached *by their own URL*: the earlier version stored every navigation under the key
+  `index.html`, which would have made `/about.html` open the editor once offline. The app shell
+  is still the last resort, for a page that was never cached.
 - **Assets** are stale-while-revalidate: served from cache immediately, refreshed in the
   background.
 - To force a clean refresh of everything at once, change `VERSION` at the top of `sw.js`; the
@@ -144,6 +161,17 @@ chromium-browser --headless=new --hide-scrollbars --default-background-color=000
 maskable icons need) and `g` the glyph size as a fraction of the size. The shipped files use
 `192 r=0.22 g=0.58`, `512 r=0.22 g=0.58`, `512 r=0 g=0.44` (maskable) and `180 r=0 g=0.58`
 (apple-touch-icon). `icons/icon.svg` is the same artwork as vector source.
+
+The social card is the same trick, at 1200×630:
+
+```sh
+chromium-browser --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+  --window-size=1200,630 --virtual-time-budget=4000 \
+  --screenshot=docs/og-card.png "http://127.0.0.1:8833/tools/og.html"
+```
+
+It is a static document on purpose — no animation and self-hosted fonts — so it renders the
+same on any machine.
 
 ## Printing to PDF
 
@@ -267,6 +295,72 @@ says so. The dialog spells out what goes — the document being edited, every sa
 the brand preset, logo, watermark and signature — and that there is no copy to restore,
 because there is no server.
 
+## The other three pages
+
+Static HTML, no framework, no build step. They share `css/pages.css` and the same tokens as the
+app, so they read as the same product, and they carry the same header and footer navigation as
+the ⋮ menu — every page can reach the editor in one tap.
+
+- **about.html** — why the tool exists, how it works in about fifteen lines, and *what it does
+  not do*: no payment processing, no accounting, no sync, no recovery, no archive of what you
+  made, no tax advice. Then seven questions answered in `<details>` accordions.
+- **privacy.html** — the short version first, then a table of the five `localStorage` keys, the
+  two things that ever leave the device (the contact form, and GitHub's host logs), the list of
+  what we do not do, and how to delete everything without asking anyone.
+- **contact.html** — the form, what to expect, and a note that no document can be attached
+  because the app has no network code at all.
+
+All three print as plain prose: the header, the footer nav and the buttons are hidden in print
+and outbound links print their URL in brackets so a paper copy still tells you where to go.
+
+## The contact form
+
+The form posts to **Formspree** at `https://formspree.io/f/xnpvabdp`, and that string appears in
+exactly one place: the `action` attribute in `contact.html`. A fork changes it there and nowhere
+else.
+
+- **No JavaScript, still works.** The markup is a plain `<form method="POST">`; `js/contact.js`
+  only intercepts it to avoid the page reload. Native validation runs either way, and Formspree's
+  `_next` sends people back to `contact.html?sent=1`, where a thank-you is shown.
+- **It refuses rather than pretends.** If the endpoint is missing or still a placeholder, the
+  button is disabled and says *Form not connected yet*, and the status line explains where to set
+  it. The guard checks the id against a deny list, not just its shape — `REPLACE_ME` matches a
+  naive "looks like an id" test, which is exactly how a fork would otherwise ship a form that
+  accepts a message and quietly drops it.
+- **Errors come from Formspree, not from us.** A 422 body is read as `{errors:[{field,message}]}`
+  and the messages are shown as given, with the named field marked `aria-invalid`. A network
+  failure says so plainly and re-enables the button.
+- **A honeypot** (`_gotcha`, hidden, `tabindex="-1"`, `aria-hidden`) absorbs naive spam bots.
+- **The privacy cost is stated on the page**, not buried: Formspree receives what you typed plus
+  your IP address and browser details, and the page asks you not to put invoice or client details
+  in a message. This is the only part of Billfold that sends anything anywhere.
+
+## Being found (SEO and schema)
+
+Each page has a unique `<title>`, a description, a canonical URL, Open Graph and Twitter card
+tags, and a 1200×630 image rendered from `tools/og.html` into `docs/og-card.png`. `robots.txt`
+allows everything and points at `sitemap.xml`, which lists the four public URLs.
+
+The JSON-LD is a `@graph` per page, and it is deliberately conservative:
+
+| Page | Types |
+| --- | --- |
+| index | `WebSite`, `Organization`, `SoftwareApplication` |
+| about | `AboutPage`, `BreadcrumbList`, `FAQPage` |
+| privacy | `WebPage`, `BreadcrumbList` |
+| contact | `ContactPage`, `BreadcrumbList` |
+
+`SoftwareApplication` carries `applicationCategory: FinanceApplication`, `isAccessibleForFree`,
+a zero-price `Offer`, `featureList`, `codeRepository` and the browsers it needs. There is **no
+`aggregateRating` and no `review`** — nobody has rated this tool, and inventing a rating to win
+a star in search results would be the precise opposite of what the app promises. The `FAQPage`
+on about.html mirrors questions that are visible on the page, which is what search engines
+require.
+
+If you fork this to your own domain, the absolute URLs live in one place per page — the
+canonical/`og:url` tags and the JSON-LD `@graph` — plus `robots.txt` and `sitemap.xml`. Search
+for `iamchivic.github.io` and replace all of it.
+
 ## How the preview works
 
 The preview is a real 794×1123px (A4) or 816×1056px (Letter) page element, scaled with a CSS
@@ -285,7 +379,12 @@ Everything is in this browser profile's `localStorage`, under three keys:
 | `billfold.brand` | the brand preset applied to new documents |
 
 Clearing site data removes all three. **Export all as JSON** in *Saved on this device* is the
-only backup — take one before clearing browser data or moving to another device.
+only backup — take one before clearing browser data or moving to another device. **Clear all
+data** in the ⋮ menu wipes the same three keys plus the two flags in one confirmation.
+
+The contact form is the one exception to "nothing leaves this device": it posts to Formspree,
+never to a server of ours, because there is no server of ours. See
+[The contact form](#the-contact-form) and `privacy.html`.
 
 ## Number input
 
@@ -320,7 +419,18 @@ flagged.
   anyone can unlock it. It exists to stop accidents, not to enforce anything.
 - After you change `css/app.css` or `js/app.js`, hard-reload while the service worker is
   registered — it serves the cached copy first (stale-while-revalidate), so an ordinary
-  reload can appear to ignore your edit.
+  reload can appear to ignore your edit. `css/pages.css` and `js/contact.js` are precached, so
+  they need the same treatment, or a `VERSION` bump in `sw.js`.
+- The contact form needs a connection — the rest of Billfold does not. Messages sent through it
+  are stored by Formspree and forwarded by email; deleting your copy of a message means asking
+  us, because there is no server of ours to delete it from.
+- `robots.txt`, `sitemap.xml` and the canonical URLs hardcode `iamchivic.github.io/billfold-ig`.
+  They are correct for this deployment and wrong for yours until you change them.
+- `docs/og-card.png` is a screenshot of `tools/og.html`. If the design changes, re-render it —
+  the command is at the end of *Regenerating the icons*.
+- The FAQ answers, the SEO copy and the privacy policy are accurate as of the date on the
+  privacy page. Nothing enforces that they stay accurate; if you change what the app stores or
+  sends, those pages are yours to update.
 
 ## Credits
 

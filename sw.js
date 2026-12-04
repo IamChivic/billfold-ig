@@ -2,13 +2,18 @@
    works with no connection. Bump VERSION to force a clean refresh of every
    cached file (otherwise navigation is network-first and assets update in the
    background, so a normal reload already picks changes up). */
-const VERSION = 'billfold-v7';
+const VERSION = 'billfold-v8';
 const SHELL = [
   'index.html',
   'css/app.css',
   'css/fonts.css',
   'js/app.js',
   'manifest.webmanifest',
+  'about.html',
+  'privacy.html',
+  'contact.html',
+  'css/pages.css',
+  'js/contact.js',
   'icons/icon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',
@@ -44,17 +49,21 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  /* Pages: always try the network first so a new version is picked up, and fall
-     back to the cached shell when offline. */
+  /* Pages: network first so a new version is picked up. Cache by the page's own
+     URL now that there are four of them — caching every navigation under
+     'index.html' would make /about.html open the editor when offline. The shell
+     is still the last resort, for a page that was never cached. */
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(VERSION);
       try {
         const res = await fetch(req);
-        if (res && res.ok) cache.put('index.html', res.clone());
+        if (res && res.ok) cache.put(req, res.clone());
         return res;
       } catch (_) {
-        return (await cache.match('index.html', { ignoreSearch: true })) || Response.error();
+        return (await cache.match(req, { ignoreSearch: true }))
+          || (await cache.match('index.html', { ignoreSearch: true }))
+          || Response.error();
       }
     })());
     return;

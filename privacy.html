@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef2e9">
+<title>Privacy policy — Billfold</title>
+<meta name="description" content="What Billfold stores, where it stores it, and the one thing that ever leaves your device. No accounts, no analytics, no cookies, no third-party scripts.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://iamchivic.github.io/billfold-ig/privacy.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Billfold">
+<meta property="og:title" content="Privacy policy — Billfold">
+<meta property="og:description" content="What Billfold stores, where, and the one thing that ever leaves your device.">
+<meta property="og:url" content="https://iamchivic.github.io/billfold-ig/privacy.html">
+<meta property="og:image" content="https://iamchivic.github.io/billfold-ig/docs/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Billfold invoice preview on a phone, with the line Your data never leaves this device.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iamchivic.github.io/billfold-ig/docs/og-card.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/pages.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://iamchivic.github.io/billfold-ig/privacy.html#page",
+   "url": "https://iamchivic.github.io/billfold-ig/privacy.html",
+   "name": "Privacy policy",
+   "description": "What Billfold stores, where it stores it, and what leaves the device.",
+   "inLanguage": "en",
+   "isPartOf": { "@type": "WebSite", "name": "Billfold", "url": "https://iamchivic.github.io/billfold-ig/" },
+   "dateModified": "2026-12-04"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Billfold", "item": "https://iamchivic.github.io/billfold-ig/" },
+    { "@type": "ListItem", "position": 2, "name": "Privacy policy", "item": "https://iamchivic.github.io/billfold-ig/privacy.html" }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="26" height="26">Billfold</a>
+ <nav aria-label="Site">
+  <a href="./">Editor</a>
+  <a href="about.html">About</a>
+  <a href="privacy.html" aria-current="page">Privacy</a>
+  <a href="contact.html">Contact</a>
+ </nav>
+</header>
+
+<main id="main">
+ <h1>Privacy policy</h1>
+ <p class="meta">Last updated 4 December 2026. This policy covers the Billfold app and these pages.</p>
+ <p class="lede">The short version: Billfold keeps your documents in this browser on this device, sends nothing anywhere, and has no accounts, analytics, cookies or third-party scripts. The only exception is the contact form, which you have to choose to use.</p>
+
+ <div class="card">
+  <h2>1. What the app stores</h2>
+  <p>Invoices and receipts are written to your browser's <code>localStorage</code> for this site. There are five keys, and nothing else is stored:</p>
+  <table>
+   <caption>Everything Billfold writes to your device</caption>
+   <thead><tr><th scope="col">Key</th><th scope="col">What it holds</th></tr></thead>
+   <tbody>
+    <tr><td><code>billfold.current</code></td><td>The document you are editing, autosaved as you type, so a reload does not lose it.</td></tr>
+    <tr><td><code>billfold.docs</code></td><td>The documents you chose to save or duplicate.</td></tr>
+    <tr><td><code>billfold.brand</code></td><td>Your brand preset: business details, template, colour, font and labels applied to new documents.</td></tr>
+    <tr><td><code>billfold.tip</code></td><td>One flag, set once, recording that the print-dialog tip has been shown.</td></tr>
+    <tr><td><code>billfold.install</code></td><td>One flag recording that you dismissed the install banner.</td></tr>
+   </tbody>
+  </table>
+  <p>Uploaded logos, watermarks and drawn signatures are stored inside those same values as base64 image data. They stay on the device like everything else.</p>
+  <p>If you install Billfold to a home screen, a service worker also caches the app's own files — HTML, CSS, JavaScript, fonts and icons — in the browser's cache storage, so the app opens offline. That cache contains the app, never your documents.</p>
+
+  <h2>2. What leaves your device</h2>
+  <p>Nothing, unless you choose one of the two cases below.</p>
+  <h3>a. The contact form</h3>
+  <p>The contact page posts to <b>Formspree</b>, a third-party form service, which forwards your message to us by email. When you submit it, Formspree receives what you typed — name, email address, subject and message — along with your IP address and browser details. Formspree is the processor for that data; their handling is described in the <a href="https://formspree.io/legal/privacy-policy">Formspree privacy policy</a>. Their servers are in the United States.</p>
+  <p class="caveat">Please do not put invoice contents or client details in the contact form. It is the one place data leaves this device, and there is no reason for it to carry billing information.</p>
+  <h3>b. Ordinary web hosting</h3>
+  <p>These pages are served by GitHub Pages. Like any web host, GitHub sees the IP address your browser connects from and standard request details, and keeps its own logs. That log is GitHub's, governed by the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>; we have no access to it and cannot read it.</p>
+
+  <h2>3. What we do not do</h2>
+  <ul>
+   <li><b>No accounts.</b> There is no sign-up, no login, no password, no email address required.</li>
+   <li><b>No analytics and no telemetry.</b> No page-view counter, no session recording, no error reporting service.</li>
+   <li><b>No cookies.</b> The app never writes one.</li>
+   <li><b>No third-party scripts or fonts.</b> Fonts are self-hosted in this repository and the app loads nothing from another origin.</li>
+   <li><b>No ads and no trackers.</b> Nothing to consent to, so there is no consent banner.</li>
+   <li><b>No profiling.</b> Nothing is inferred about you, and your documents are not read, indexed or mined.</li>
+  </ul>
+
+  <h2>4. Your documents</h2>
+  <p>Invoices are rendered and printed by your own browser. Downloading a PDF uses the browser's print dialog; the file is produced on your device and no copy is uploaded. Payment links you type are printed as ordinary links — Billfold does not call them, and does not know whether they were used.</p>
+
+  <h2>5. How long data is kept, and how to delete it</h2>
+  <p>For as long as you keep it. There is no server, so there is no retention period to describe and nothing for us to delete.</p>
+  <p>You are in control, without asking anyone:</p>
+  <ul>
+   <li><b>Clear all data</b> in the app (<b>⋮</b> menu, or the bottom of <i>Saved on this device</i>) removes the document being edited, every saved document, the brand preset, logo, watermark, signature and the two flags, then reloads into an empty form.</li>
+   <li><b>Clear site data</b> in your browser's settings does the same thing more thoroughly, including the offline cache.</li>
+   <li><b>Export</b> your saved documents as JSON first if you want a copy — it is the only backup, because nothing else holds one.</li>
+  </ul>
+
+  <h2>6. Children</h2>
+  <p>Billfold is a business tool and is not directed at children. It collects no personal information at all, so it collects none from children either.</p>
+
+  <h2>7. Your rights</h2>
+  <p>Under the GDPR, the UK GDPR, CCPA and similar laws you can ask to see, correct, export or delete personal data held about you. The only personal data we could hold is a contact-form message you sent us, and we will delete it on request — write from the same address, or say so in the message. Everything else never reached us: it is on your device, already under your control.</p>
+  <p>We do not sell or share personal information, and there is no targeted advertising to opt out of.</p>
+
+  <h2>8. Security</h2>
+  <p>Pages are served over HTTPS. Because documents never leave the device, the main risk to them is local: anyone with access to your unlocked browser profile, or to a backup of it, can read what is in <code>localStorage</code>. Treat a shared or borrowed device accordingly, and use <b>Clear all data</b> when you are done.</p>
+
+  <h2>9. Changes to this policy</h2>
+  <p>If the app's behaviour changes — for example if a feature ever needed a network request — this page changes with it and the date above moves. The history of every change is public in the <a href="https://github.com/IamChivic/billfold-ig">repository</a>, so you do not have to take our word for what changed.</p>
+
+  <h2>10. Contact</h2>
+  <p>Questions about this policy, or a request to delete a message you sent: use the <a href="contact.html">contact form</a> and choose <i>Privacy question</i>.</p>
+
+  <div class="pillrow">
+   <a class="btn" href="./">Open the editor</a>
+   <a class="btn o" href="about.html">About Billfold</a>
+  </div>
+ </div>
+</main>
+
+<footer class="site">
+ <nav aria-label="Site">
+  <a href="./">Editor</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a>
+ </nav>
+ <p>Billfold is free and open source. Your data never leaves this device.</p>
+</footer>
+</body>
+</html>

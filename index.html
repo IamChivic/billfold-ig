@@ -9,14 +9,87 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Billfold">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Billfold</title>
-<meta name="description" content="Billfold - a private, offline invoice and receipt maker. No account, no upload: your data never leaves this device.">
+<title>Billfold — free offline invoice and receipt maker, no account, no upload</title>
+<meta name="description" content="Billfold makes invoices and receipts in your browser and saves them on your phone. No account, no sign-up, no upload: your client data never leaves the device.">
+<meta name="keywords" content="invoice maker, receipt maker, free invoice generator, offline invoice, private invoicing, no account invoice, PDF invoice">
+<meta name="author" content="Billfold">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://iamchivic.github.io/billfold-ig/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Billfold">
+<meta property="og:title" content="Billfold — invoices and receipts that never leave your device">
+<meta property="og:description" content="A free, open-source invoice and receipt maker. No account, no upload, works offline. Print to PDF with your browser's own print dialog.">
+<meta property="og:url" content="https://iamchivic.github.io/billfold-ig/">
+<meta property="og:image" content="https://iamchivic.github.io/billfold-ig/docs/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Billfold invoice preview on a phone, with the line Your data never leaves this device.">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Billfold — invoices and receipts that never leave your device">
+<meta name="twitter:description" content="A free, open-source invoice and receipt maker. No account, no upload, works offline.">
+<meta name="twitter:image" content="https://iamchivic.github.io/billfold-ig/docs/og-card.png">
+<meta name="twitter:image:alt" content="Billfold invoice preview on a phone, with the line Your data never leaves this device.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/app.css">
 <style id="pg">@page{size:A4;margin:0}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://iamchivic.github.io/billfold-ig/#website",
+   "url": "https://iamchivic.github.io/billfold-ig/",
+   "name": "Billfold",
+   "description": "A free, private, offline invoice and receipt maker that runs entirely in the browser.",
+   "inLanguage": "en",
+   "publisher": { "@id": "https://iamchivic.github.io/billfold-ig/#org" }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://iamchivic.github.io/billfold-ig/#org",
+   "name": "Billfold",
+   "url": "https://iamchivic.github.io/billfold-ig/",
+   "logo": { "@type": "ImageObject", "url": "https://iamchivic.github.io/billfold-ig/icons/icon-512.png", "width": 512, "height": 512 },
+   "sameAs": [ "https://github.com/IamChivic/billfold-ig" ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://iamchivic.github.io/billfold-ig/#app",
+   "name": "Billfold",
+   "url": "https://iamchivic.github.io/billfold-ig/",
+   "description": "An invoice and receipt maker that runs entirely in the browser. Documents are stored in the device's own local storage and printed to PDF with the browser's print dialog. There is no account, no server and no upload.",
+   "applicationCategory": "FinanceApplication",
+   "applicationSubCategory": "Invoicing",
+   "operatingSystem": "Any modern web browser (Chrome, Safari, Firefox, Edge)",
+   "browserRequirements": "Requires JavaScript and localStorage",
+   "isAccessibleForFree": true,
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/OnlineOnly" },
+   "featureList": [
+    "Invoices and receipts from one form",
+    "Line items with drag-to-reorder, swipe-to-delete and per-item lock",
+    "Eight print templates, accent colour and font choice",
+    "Logo and watermark upload with placement and opacity",
+    "Tax, percentage or fixed discount and shipping",
+    "Signature drawn or typed",
+    "Payment links printed as clickable PDF annotations",
+    "Saved documents with JSON export and import",
+    "Autosave to the device, works offline as an installed app"
+   ],
+   "screenshot": "https://iamchivic.github.io/billfold-ig/docs/og-card.png",
+   "softwareHelp": { "@type": "CreativeWork", "url": "https://iamchivic.github.io/billfold-ig/about.html" },
+   "codeRepository": "https://github.com/IamChivic/billfold-ig",
+   "license": "https://github.com/IamChivic/billfold-ig",
+   "isPartOf": { "@id": "https://iamchivic.github.io/billfold-ig/#website" },
+   "publisher": { "@id": "https://iamchivic.github.io/billfold-ig/#org" }
+  }
+ ]
+}
+</script>
 </head>
 <body data-view="edit" data-mode="invoice">
 
@@ -32,6 +105,9 @@
   <button data-go="saved" role="menuitem">Saved on this device</button>
   <button id="menuInstall" role="menuitem">Install app</button>
   <button id="menuClear" role="menuitem">Clear all data…</button>
+  <a href="about.html" role="menuitem">About Billfold</a>
+  <a href="privacy.html" role="menuitem">Privacy policy</a>
+  <a href="contact.html" role="menuitem">Contact</a>
   <span class="pill" id="offPill" role="presentation" style="padding:10px 14px">Online only</span>
  </div>
 </header>
@@ -152,7 +228,7 @@ Routing 323274567 · Account 00481726</textarea></label>
   </div>
  </details>
 
- <p class="foot">Your data never leaves this device.</p>
+ <p class="foot"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a><br>Your data never leaves this device.</p>
  <div class="bar">
   <div class="tot"><small>Total</small><b id="grand">$0.00</b></div>
   <button class="btn o" id="bPrev" type="button">Preview</button>
@@ -209,7 +285,7 @@ Routing 323274567 · Account 00481726</textarea></label>
   </div>
   <button class="btn o s" id="clr" type="button">Clear all data</button>
  </div>
- <p class="foot">Your data never leaves this device.</p>
+ <p class="foot"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a><br>Your data never leaves this device.</p>
 </section>
 
 <div class="scrim" id="scrim" hidden></div>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Billfold social card</title>
+<!-- Rendered to docs/og-card.png at 1200x630. Static by design: no animation, no
+     external fonts, so it screenshots identically on any machine. -->
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+:root{--lime:#9fe870;--forest:#163300;--ink:#0e0f0c;--mute:#566350;--sage:#eef2e9;--card:#fff;--line:#d9e1d2;--tonal:#e2f6d3;
+ --sans:'Inter',system-ui,sans-serif;--serif:'Source Serif 4',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{margin:0}
+.card{width:1200px;height:630px;background:var(--sage);display:grid;grid-template-columns:1fr 470px;gap:40px;align-items:center;padding:0 72px;overflow:hidden}
+.brandrow{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.brandrow img{width:52px;height:52px;border-radius:14px}
+.brandrow span{font:800 30px/1 var(--sans);letter-spacing:-.03em;color:var(--forest)}
+h1{margin:0 0 18px;font:800 62px/1.04 var(--sans);letter-spacing:-.045em;color:var(--forest)}
+h1 em{font-style:normal;color:var(--forest);background:var(--lime);padding:0 10px;border-radius:12px;box-decoration-break:clone}
+p{margin:0 0 12px;font:400 23px/1.45 var(--sans);color:var(--mute);max-width:600px}
+ul{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+li{font:600 17px/1 var(--sans);color:var(--forest);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:12px 18px}
+li.on{background:var(--forest);color:var(--lime);border-color:var(--forest)}
+/* the page, drawn small */
+.sheet{width:470px;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(14,15,12,.22);padding:34px 34px 28px;font-family:var(--sans);color:var(--ink);transform:rotate(-1.2deg)}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.sh b{display:block;font:800 17px/1.2 var(--sans);color:var(--forest)}
+.sh small{font:400 11.5px/1.5 var(--sans);color:var(--mute);display:block}
+.badge{width:44px;height:44px;border-radius:11px;background:var(--forest);color:var(--lime);display:grid;place-items:center;font:800 15px/1 var(--sans)}
+h2{margin:20px 0 14px;font:800 34px/1 var(--sans);letter-spacing:-.04em;color:var(--forest)}
+.tr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eef1ea;font:400 13px/1.4 var(--sans)}
+.tr span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+.tot{margin-top:16px;display:flex;justify-content:space-between;align-items:center;background:var(--forest);color:#fff;border-radius:10px;padding:14px 16px;font:800 19px/1 var(--sans);letter-spacing:-.02em}
+.tot small{font:600 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--lime);display:block;margin-bottom:6px}
+.foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font:600 11.5px/1.5 var(--sans);color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.foot b{color:var(--forest)}
+</style>
+</head>
+<body>
+<div class="card">
+ <div>
+  <div class="brandrow"><img src="../icons/icon-192.png" alt=""><span>Billfold</span></div>
+  <h1>Invoices that never <em>leave your device</em></h1>
+  <p>A free invoice and receipt maker that runs entirely in the browser. No account, no upload, works offline.</p>
+  <ul>
+   <li class="on">No account</li><li>No tracking</li><li>Works offline</li><li>Open source</li>
+  </ul>
+ </div>
+ <div class="sheet" aria-hidden="true">
+  <div class="sh">
+   <div><b>Alder &amp; Finch Studio</b><small>48 Marlow Street<br>Portland, OR 97205</small></div>
+   <div class="badge">A&amp;F</div>
+  </div>
+  <h2>Invoice</h2>
+  <div class="tr"><span>Brand identity refresh</span><span>$1,800.00</span></div>
+  <div class="tr"><span>Packaging illustrations × 6</span><span>$720.00</span></div>
+  <div class="tr"><span>Website copy edit × 4</span><span>$340.00</span></div>
+  <div class="tr"><span>Subtotal</span><span>$2,860.00</span></div>
+  <div class="tr"><span>Sales tax (8%)</span><span>$228.80</span></div>
+  <div class="tot"><span><small>Total due</small>$3,088.80</span><span style="font:600 12px/1 var(--sans);color:var(--lime)">INV-0042</span></div>
+  <div class="foot"><span><b>Your data never leaves this device.</b></span><span>Printed locally</span></div>
+ </div>
+</div>
+</body>
+</html>

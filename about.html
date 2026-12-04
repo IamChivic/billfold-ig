@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef2e9">
+<title>About Billfold — a private invoice tool, and nothing else</title>
+<meta name="description" content="Why Billfold exists: an invoice and receipt maker for people who do not want an account, a subscription or their client data in someone else's cloud.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://iamchivic.github.io/billfold-ig/about.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Billfold">
+<meta property="og:title" content="About Billfold — a private invoice tool, and nothing else">
+<meta property="og:description" content="Why Billfold exists: invoices on your own device, no account, no upload, source you can read and self-host.">
+<meta property="og:url" content="https://iamchivic.github.io/billfold-ig/about.html">
+<meta property="og:image" content="https://iamchivic.github.io/billfold-ig/docs/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Billfold invoice preview on a phone, with the line Your data never leaves this device.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Billfold — a private invoice tool, and nothing else">
+<meta name="twitter:description" content="Invoices on your own device. No account, no upload, source you can read and self-host.">
+<meta name="twitter:image" content="https://iamchivic.github.io/billfold-ig/docs/og-card.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/pages.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "AboutPage",
+   "@id": "https://iamchivic.github.io/billfold-ig/about.html#page",
+   "url": "https://iamchivic.github.io/billfold-ig/about.html",
+   "name": "About Billfold",
+   "description": "Why Billfold exists and what it deliberately does not do.",
+   "inLanguage": "en",
+   "isPartOf": { "@type": "WebSite", "name": "Billfold", "url": "https://iamchivic.github.io/billfold-ig/" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Billfold", "item": "https://iamchivic.github.io/billfold-ig/" },
+    { "@type": "ListItem", "position": 2, "name": "About", "item": "https://iamchivic.github.io/billfold-ig/about.html" }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    { "@type": "Question", "name": "Is Billfold really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. There is no account, no subscription, no trial and no document limit. The whole app is static files you can also copy and host yourself." } },
+    { "@type": "Question", "name": "Do I need an account to make an invoice?", "acceptedAnswer": { "@type": "Answer", "text": "No. Billfold opens straight into the editor. Nothing asks for an email address, and there is nothing to sign in to." } },
+    { "@type": "Question", "name": "Where are my invoices stored?", "acceptedAnswer": { "@type": "Answer", "text": "In this browser profile's local storage on this device, under the keys billfold.current, billfold.docs and billfold.brand. They are never uploaded, and clearing site data or using Clear all data removes them." } },
+    { "@type": "Question", "name": "Does Billfold work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Installed to a home screen it opens with no connection, because a service worker keeps the app files on the device. Printing to PDF happens locally in the browser's print dialog." } },
+    { "@type": "Question", "name": "Can I use Billfold on two devices?", "acceptedAnswer": { "@type": "Answer", "text": "Not with sync, because there is no server to sync through. Export your saved documents as JSON on one device and import that file on the other." } },
+    { "@type": "Question", "name": "Can you see my invoices?", "acceptedAnswer": { "@type": "Answer", "text": "No. There is no backend and no analytics. The only thing that ever leaves the device is a message you choose to send from the contact form." } },
+    { "@type": "Question", "name": "Can I self-host Billfold?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is a static site: index.html, css, js, fonts, icons, a web manifest and a service worker. Copy the folder to any static host, or run it from a local folder. There is no build step and no database." } }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="26" height="26">Billfold</a>
+ <nav aria-label="Site">
+  <a href="./">Editor</a>
+  <a href="about.html" aria-current="page">About</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="contact.html">Contact</a>
+ </nav>
+</header>
+
+<main id="main">
+ <h1>A private invoice tool, and nothing else.</h1>
+ <p class="lede">Billfold writes invoices and receipts in your browser and keeps them on your own device. No account, no dashboard, no cloud copy of your client's details.</p>
+
+ <div class="card">
+  <h2>Why it exists</h2>
+  <p>Sending a one-page invoice should not need a subscription, an email address and a copy of your billing history on someone else's server. Most invoicing tools are built that way because the business model needs it — a login is how you get counted, and a cloud copy is how you get locked in.</p>
+  <p>For a freelancer on a phone, none of that is required. The document is a page, the page prints to PDF, and the PDF goes to the client. Billfold is that, and it stops there.</p>
+
+  <h2>How it works</h2>
+  <p>One HTML page, one stylesheet for the app, one for these pages, and one script. No framework, no build step, no bundler, no dependency to audit — the fonts are self-hosted, and nothing is loaded from a third-party server.</p>
+  <ul>
+   <li><b>The editor</b> fills a real 794×1123px (A4) or 816×1056px (Letter) page element, scaled to fit your screen, so what you see is what prints.</li>
+   <li><b>Autosave</b> writes the document to <code>localStorage</code> as you type, so a reload or a dead battery does not lose your work.</li>
+   <li><b>A service worker</b> keeps the app files on the device, so it opens with no connection.</li>
+   <li><b>Printing</b> uses the browser's own print dialog — the PDF is produced on your device, not on a server.</li>
+  </ul>
+
+  <h2>What it deliberately does not do</h2>
+  <p>Being honest about the edges is part of the promise:</p>
+  <div class="notes">
+   <p class="note"><b>No payment processing</b>You can print a payment link, but Billfold never touches a card or a bank account.</p>
+   <p class="note"><b>No accounting</b>No ledger, no reconciliation, no VAT return. It is a document, not a book of record.</p>
+   <p class="note"><b>No sync</b>Two devices means export and import a JSON file. There is no server to sync through.</p>
+   <p class="note"><b>No recovery</b>If you clear site data without a backup, the documents are gone. Nothing anywhere else holds a copy.</p>
+   <p class="note"><b>No archive of what you made</b>Events, downloads and print jobs are not logged — by us or anyone.</p>
+   <p class="note"><b>No tax or legal advice</b>Labels and totals are yours to get right.</p>
+  </div>
+
+  <h2>Freedom, in practice</h2>
+  <p>The source is on <a href="https://github.com/IamChivic/billfold-ig">GitHub</a> — read it, fork it, change the templates, self-host it. There is no lock-in worth the name: your data exports as JSON, and the app exports as a folder of files.</p>
+  <p>Nothing here phones home. That is not a policy we ask you to trust, it is a property of the code: there is no network call in the app at all, apart from the contact form on this site.</p>
+
+  <h2>Questions</h2>
+  <details>
+   <summary>Is Billfold really free?</summary>
+   <p>Yes. No account, no subscription, no trial, no document limit. The whole app is static files you can also copy and host yourself.</p>
+  </details>
+  <details>
+   <summary>Do I need an account to make an invoice?</summary>
+   <p>No. Billfold opens straight into the editor. Nothing asks for an email address, and there is nothing to sign in to.</p>
+  </details>
+  <details>
+   <summary>Where are my invoices stored?</summary>
+   <p>In this browser profile's local storage on this device, under the keys <code>billfold.current</code>, <code>billfold.docs</code> and <code>billfold.brand</code>. They are never uploaded. <b>Clear all data</b> in the app, or clearing site data in the browser, removes them.</p>
+  </details>
+  <details>
+   <summary>Does it work offline?</summary>
+   <p>Yes. Installed to a home screen it opens with no connection, because a service worker keeps the app files on the device. The PDF is produced by your browser's print dialog, locally.</p>
+  </details>
+  <details>
+   <summary>Can I use it on two devices?</summary>
+   <p>Not with sync — there is no server to sync through. Export your saved documents as JSON on one device and import that file on the other.</p>
+  </details>
+  <details>
+   <summary>Can you see my invoices?</summary>
+   <p>No. There is no backend and no analytics. The only thing that ever leaves the device is a message you choose to send from the <a href="contact.html">contact form</a>.</p>
+  </details>
+  <details>
+   <summary>Can I self-host it?</summary>
+   <p>Yes. It is a static site: <code>index.html</code>, <code>css</code>, <code>js</code>, <code>fonts</code>, <code>icons</code>, a web manifest and a service worker. Copy the folder to any static host, or run it from a local folder. No build step, no database, no backend.</p>
+  </details>
+
+  <div class="pillrow">
+   <a class="btn" href="./">Open the editor</a>
+   <a class="btn o" href="privacy.html">Read the privacy policy</a>
+  </div>
+ </div>
+</main>
+
+<footer class="site">
+ <nav aria-label="Site">
+  <a href="./">Editor</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a>
+ </nav>
+ <p>Billfold is free and open source. Your data never leaves this device.</p>
+</footer>
+</body>
+</html>

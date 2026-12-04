@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef2e9">
+<title>Contact — Billfold</title>
+<meta name="description" content="Report a bug, suggest a feature or ask a privacy question about Billfold. The form is the only part of the site that sends anything off your device.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://iamchivic.github.io/billfold-ig/contact.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Billfold">
+<meta property="og:title" content="Contact — Billfold">
+<meta property="og:description" content="Bugs, ideas and privacy questions. No account needed to write to us.">
+<meta property="og:url" content="https://iamchivic.github.io/billfold-ig/contact.html">
+<meta property="og:image" content="https://iamchivic.github.io/billfold-ig/docs/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Billfold invoice preview on a phone, with the line Your data never leaves this device.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iamchivic.github.io/billfold-ig/docs/og-card.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/pages.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ContactPage",
+   "@id": "https://iamchivic.github.io/billfold-ig/contact.html#page",
+   "url": "https://iamchivic.github.io/billfold-ig/contact.html",
+   "name": "Contact Billfold",
+   "description": "Report a bug, suggest a feature or ask a privacy question about Billfold.",
+   "inLanguage": "en",
+   "isPartOf": { "@type": "WebSite", "name": "Billfold", "url": "https://iamchivic.github.io/billfold-ig/" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Billfold", "item": "https://iamchivic.github.io/billfold-ig/" },
+    { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://iamchivic.github.io/billfold-ig/contact.html" }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="26" height="26">Billfold</a>
+ <nav aria-label="Site">
+  <a href="./">Editor</a>
+  <a href="about.html">About</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="contact.html" aria-current="page">Contact</a>
+ </nav>
+</header>
+
+<main id="main">
+ <h1>Contact</h1>
+ <p class="lede">Bugs, ideas and privacy questions are all welcome. No account and no email address on file — the form just sends a message.</p>
+
+ <div class="card">
+  <h2>Send a message</h2>
+  <p class="caveat"><b>This form is the only part of Billfold that sends anything off your device.</b> It posts to Formspree, a form service, which emails the message to us. There is no Billfold server, so nothing else is transmitted — and there is no reason to put invoice or client details in here.</p>
+
+  <form class="contact" id="cf" action="https://formspree.io/f/xnpvabdp" method="POST">
+   <input type="hidden" name="_subject" value="Billfold — contact form">
+   <input type="hidden" name="_next" value="https://iamchivic.github.io/billfold-ig/contact.html?sent=1">
+   <p class="sr" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+
+   <div class="two">
+    <label class="f">Your name<input type="text" name="name" id="cfName" autocomplete="name" required maxlength="120" placeholder="Maren Alder"></label>
+    <label class="f">Email<input type="email" name="email" id="cfEmail" autocomplete="email" inputmode="email" required maxlength="200" placeholder="you@example.com"></label>
+   </div>
+
+   <label class="f">What is this about<select name="topic" id="cfTopic" required>
+    <option value="Bug report">A bug</option>
+    <option value="Feature idea">A feature idea</option>
+    <option value="Privacy question">A privacy question</option>
+    <option value="Self-hosting help">Self-hosting help</option>
+    <option value="Something else">Something else</option>
+   </select></label>
+
+   <label class="f">Message<textarea name="message" id="cfMsg" required maxlength="4000" placeholder="What happened, what you expected, and which browser and phone you were using."></textarea></label>
+
+   <label class="check"><input type="checkbox" name="consent" value="yes" required><span>I understand this message is handled by Formspree, a third-party service, and that it is sent from my device only when I press send.</span></label>
+
+   <p class="status" id="cfStatus" role="status" aria-live="polite"></p>
+
+   <div class="pillrow">
+    <button class="btn" type="submit" id="cfSend">Send message</button>
+    <a class="btn o" href="https://github.com/IamChivic/billfold-ig/issues">Open an issue instead</a>
+   </div>
+   <p class="hint">Prefer not to use a form service? The GitHub issue tracker needs no formspree account and is public by design — but it is public, so do not paste anything private there either.</p>
+  </form>
+ </div>
+
+ <div class="card">
+  <h2>What to expect</h2>
+  <p>Billfold is a small open-source project, so replies come when they come — but every message is read. Bug reports are most useful with the browser, the phone and what you expected to happen.</p>
+  <p>For anything that looks like a security or privacy problem, say so in the message and it gets looked at first.</p>
+
+  <h2>Your documents are not part of this</h2>
+  <p>Nothing from the editor is attached to a message, and nothing can be: the app has no network code at all. If you want us to see a document, export it as JSON from <i>Saved on this device</i> and attach it yourself — after checking it is something you are willing to share.</p>
+ </div>
+</main>
+
+<footer class="site">
+ <nav aria-label="Site">
+  <a href="./">Editor</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a>
+ </nav>
+ <p>Billfold is free and open source. Your data never leaves this device.</p>
+</footer>
+<script src="js/contact.js" defer></script>
+</body>
+</html>
