@@ -457,6 +457,21 @@ Each page has a unique `<title>`, a description, a canonical URL, Open Graph and
 tags, and a 1200×630 image rendered from `tools/og.html` into `docs/og-card.png`.
 `sitemap.xml` lists all twenty-three public URLs.
 
+**Post covers are shipped twice, in two formats, on purpose.** The article shows
+`img/blog/<cover>.svg` — vector, ~2 KB, crisp at any zoom. The `og:image`, the `twitter:image`
+and the `BlogPosting` image all point at `img/blog/<cover>.png`, because an SVG preview image
+silently does not work: the file returns 200 with `image/svg+xml`, Facebook, LinkedIn, X, Slack,
+WhatsApp and Discord all decline to rasterise it, and the card renders with no picture at all and
+no error anywhere. Google's structured-data guidance has the same gap — the accepted formats are
+BMP, GIF, JPEG, PNG and WebP, and SVG is not among them. `tools/og-covers.py` regenerates the
+PNGs from the SVGs with cairosvg, at the 1280×720 that `og:image:width` and `og:image:height`
+declare. **Run it whenever a cover changes**, and commit the PNG with the SVG — it is the only
+third-party dependency in the repository, and only for that step.
+
+Both previews still cache hard. After changing one, re-scrape it in the Facebook Sharing Debugger
+and the LinkedIn Post Inspector; Slack and WhatsApp cache per message, so the only refresh there
+is a new link.
+
 **The `robots.txt` in this repo is inert, and that is worth knowing before you rely on it.** A
 robots file is only honoured at the **host root** — `https://iamchivic.github.io/robots.txt` —
 and GitHub Pages site paths are not a host root. `https://iamchivic.github.io/` currently

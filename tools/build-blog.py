@@ -70,13 +70,15 @@ def social(title, desc, url, image, alt, kind='article', extra=''):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{image}">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="{alt}">{extra}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{image}">'''
+<meta name="twitter:image" content="{image}">
+<meta name="twitter:image:alt" content="{alt}">'''
 
 # ----------------------------------------------------------------------------- posts
 POSTS = [
@@ -1357,7 +1359,7 @@ def ld_post(p, i):
          "author": {"@type": "Organization", "name": "Billfold", "url": BASE + "/"},
          "publisher": {"@type": "Organization", "name": "Billfold", "url": BASE + "/",
                        "logo": {"@type": "ImageObject", "url": BASE + "/icons/icon-512.png"}},
-         "image": {"@type": "ImageObject", "url": f"{BASE}/img/blog/{p['cover']}.svg",
+         "image": {"@type": "ImageObject", "url": f"{BASE}/img/blog/{p['cover']}.png",
                    "width": 1280, "height": 720},
          "isPartOf": {"@type": "Blog", "name": "Billfold — Writing", "url": BASE + "/blog.html"}},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -1435,7 +1437,7 @@ for i, p in enumerate(POSTS):
         'lic': LIC,
         'base': BASE,
         'social': social(stitle, p['seo'], f"{BASE}/blog-{p['slug']}.html",
-                         f"{BASE}/img/blog/{p['cover']}.svg", p['alt'], 'article',
+                         f"{BASE}/img/blog/{p['cover']}.png", p['alt'], 'article',
                          f'\n<meta property="article:published_time" content="{p["date"]}T09:00:00+00:00">'
                          f'\n<meta property="article:section" content="{p["topic"]}">'),
         'ld': ld_post(p, i),
