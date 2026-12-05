@@ -7,7 +7,7 @@
  <description>Notes on invoicing, small-business record-keeping, and software that does not want your data.</description>
  <language>en</language>
  <copyright>Copyright (c) 2026 IamChivic. MIT licensed.</copyright>
- <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0000</lastBuildDate>
+ <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0000</lastBuildDate>
  <generator>tools/build-blog.py</generator>
  <image>
   <url>https://iamchivic.github.io/billfold-ig/icons/icon-192.png</url>
@@ -18,7 +18,7 @@
   <title>The Google Docs Invoice Template, and Where It Breaks</title>
   <link>https://iamchivic.github.io/billfold-ig/blog-invoice-template-google-docs.html</link>
   <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-invoice-template-google-docs.html</guid>
-  <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+  <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
   <category>Tools</category>
   <description>The complaints about a Docs invoice template are usually about how it looks — which is the one thing that is fine. The costs are elsewhere.</description>
  </item>
@@ -26,7 +26,7 @@
   <title>Invoicing for Photographers: Booking Fees, Licences and the Balance</title>
   <link>https://iamchivic.github.io/billfold-ig/blog-invoice-for-photographers.html</link>
   <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-invoice-for-photographers.html</guid>
-  <pubDate>Tue, 22 Dec 2026 09:00:00 +0000</pubDate>
+  <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
   <category>Basics</category>
   <description>A photography invoice is two documents wearing one hat: payment for your time, and a licence for the pictures. Keeping them apart prevents the argument that arrives six months later.</description>
  </item>
@@ -34,7 +34,7 @@
   <title>Payment Terms That Get Paid: Net 7, Net 30 and Due on Receipt</title>
   <link>https://iamchivic.github.io/billfold-ig/blog-payment-terms-explained.html</link>
   <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-payment-terms-explained.html</guid>
-  <pubDate>Tue, 15 Dec 2026 09:00:00 +0000</pubDate>
+  <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
   <category>Money</category>
   <description>“Net 30” means 30 days from the invoice date — not from when they opened the email, and not the end of the month. That single ambiguity delays more invoices than any other.</description>
  </item>
@@ -42,7 +42,7 @@
   <title>Quote, Estimate, Proforma, Invoice, Receipt: The Documents in Order</title>
   <link>https://iamchivic.github.io/billfold-ig/blog-invoice-document-types.html</link>
   <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-invoice-document-types.html</guid>
-  <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+  <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
   <category>Basics</category>
   <description>Only one of the six documents around a payment actually asks for money — and only one fixes a mistake. The order that keeps the record clean.</description>
  </item>

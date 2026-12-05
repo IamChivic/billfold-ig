@@ -84,7 +84,7 @@ def social(title, desc, url, image, alt, kind='article', extra=''):
 POSTS = [
  dict(
   slug='invoice-template-google-docs', cover='invoice-template-google-docs', topic='Tools',
-  date='2026-12-29', shown='29 Dec 2026', mins=7,
+  date='2026-12-05', shown='5 Dec 2026', mins=7,
   title='The Google Docs Invoice Template, and Where It Breaks',
   seo_title='Google Docs Invoice Template: Where It Works and Where It Breaks',
   seo='A Google Docs invoice template is free, familiar and better than its reputation. It fails in three places that are not the layout: the arithmetic is yours, the file stays editable, and the page break.',
@@ -170,7 +170,7 @@ is nobody’s working copy. The trade is that a generator is still just a form �
 your records for you, and it will not chase anyone. That part was always yours.</p>'''),
  dict(
   slug='invoice-for-photographers', cover='invoice-for-photographers', topic='Basics',
-  date='2026-12-22', shown='22 Dec 2026', mins=6,
+  date='2026-12-05', shown='5 Dec 2026', mins=6,
   title='Invoicing for Photographers: Booking Fees, Licences and the Balance',
   seo_title='Photography Invoice: Booking Fee vs Deposit, the Licence Line, the Balance',
   seo='What belongs on a photography invoice: booking fee versus deposit, the licence line most photographers leave in the contract, costs that are not your fee, and what to do when a shoot is cancelled.',
@@ -261,7 +261,7 @@ ones. This is how the paperwork fits together, not legal advice — check your o
 before relying on a booking fee being non-refundable.</p>'''),
  dict(
   slug='payment-terms-explained', cover='payment-terms-explained', topic='Money',
-  date='2026-12-15', shown='15 Dec 2026', mins=6,
+  date='2026-12-05', shown='5 Dec 2026', mins=6,
   title='Payment Terms That Get Paid: Net 7, Net 30 and Due on Receipt',
   seo_title='Net 30 Meaning and Payment Terms: What to Write on an Invoice',
   seo='What net 30, net 14 and due on receipt actually mean, which terms suit which client, why a stated due date beats a term, and how to handle a client whose process runs on 60 days.',
@@ -345,7 +345,7 @@ whether a given clause is enforceable all vary by country. This is how to write 
 legal advice on what you can charge.</p>'''),
  dict(
   slug='invoice-document-types', cover='invoice-document-types', topic='Basics',
-  date='2026-12-11', shown='11 Dec 2026', mins=10,
+  date='2026-12-05', shown='5 Dec 2026', mins=10,
   title='Quote, Estimate, Proforma, Invoice, Receipt: The Documents in Order',
   seo_title='Quote vs Invoice vs Proforma vs Receipt: The Six Invoice Documents, In Order',
   seo='Six documents surround one payment: quote, estimate, proforma, invoice, receipt and credit note. What each one does, which of them asks for money, and the order that keeps the record clean.',

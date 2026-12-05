@@ -77,6 +77,14 @@ six at once, this checklist can go.
 ## Date hygiene
 
 `date` drives three things at once: the visible `<time>`, `article:published_time` in the JSON-LD,
-and the RSS `pubDate` (converted to RFC-822 by the script). Keep dates one week apart and in the
-past — five posts currently share `2026-12-04`, which makes the index and the feed look
-machine-generated.
+and the RSS `pubDate` (converted to RFC-822 by the script).
+
+Two rules, both learned the hard way:
+
+- **Never date a post in the future.** Four posts were dated 11–29 December while it was still the
+  5th, and Google rendered “in 6 days” as the snippet date instead of a date. It looks like a
+  countdown, not a publication date. Every post is now ≤ today.
+- **Spread them anyway.** Ten posts currently share 5 and 4 December, because batches get written
+  in one sitting. That is truthful, and it still makes the index look machine-generated. One a week
+  is the shape to aim for; the fix is writing fewer at a time, not back-dating them into a fake
+  history.
