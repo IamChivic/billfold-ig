@@ -76,6 +76,16 @@ drift the moment one is missed:
 Steps 5–8 are the ones that get forgotten. If a script grows a `--new` mode that touches all
 six at once, this checklist can go.
 
+## Known overlaps to resolve
+
+- **`blog-free-tools-cost` (Oct) and `blog-no-signup-no-watermark-invoice` (Dec) argue the same
+  thing.** The older post asks four questions about a free tool; the newer one runs five checks on
+  one. They now cross-link, which is the minimum, but they compete for the same queries. Either
+  merge them, or re-angle the older one toward privacy specifically — "who reads your invoices" is
+  a sharper question than "what does free mean" — so the pair becomes why and how rather than two
+  versions of how.
+- **Three posts target the head term** (see the warning at the top). Still unresolved.
+
 ## Date hygiene
 
 `date` drives three things at once: the visible `<time>`, `article:published_time` in the JSON-LD,
