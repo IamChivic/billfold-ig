@@ -432,6 +432,21 @@ Every post has a share row under the call to action: **Copy link**, **Email**, *
   that an installed app does not have.
 - **The result is announced**, not just coloured: a `role="status"` line changes to *Link
   copied to the clipboard*, and the label reads *Copied* for two seconds before reverting.
+- **Icons are drawn in the repo, not licensed in.** Each button carries a 17px monoline mark —
+  chain link, envelope, the X glyph, LinkedIn's `in`, share arrow — as inline `<svg>` paths in
+  `tools/build-blog.py`. One CSS rule paints them all (`.share-row .btn svg`), so they inherit
+  the button ink rather than carrying brand colours that would fight the sage and forest palette.
+  Two stock sets were tried first and both were wrong here: the free SVG sheet offered
+  Facebook, Instagram, Twitter, Pinterest, WhatsApp, YouTube, Twitch and Discord — and no
+  LinkedIn, X or mail, which are the three this row actually links to — while its EPS twin was
+  half embedded bitmaps and needed a PostScript interpreter (and a Ghostscript install) to read
+  at all. Both also come with an attribution requirement, which sits badly beside a repository
+  that tells you the code is MIT. Drawing them keeps the licence answer to one sentence.
+- **On a phone the row is a two-column grid**, and one line above 520px. A flex row put the last
+  pill alone on its own line, which reads as a bug; columns don't leave an orphan. There is
+  deliberately no "last button spans both columns" rule — the row shows anywhere from three to
+  five buttons depending on whether copy and native share are available, and `nth-child` counts
+  the hidden ones, so that rule lands on the wrong button in some state.
 - **No Mastodon or Bluesky buttons.** Both need an instance before a share URL can be built, so
   a generic button would either mis-route people or ask them to type a domain. Copy link is the
   answer that works everywhere.

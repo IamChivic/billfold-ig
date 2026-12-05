@@ -968,6 +968,29 @@ def ld_post(p, i):
         d["@graph"][0]["keywords"] = ", ".join(p['kw'])
     return json.dumps(d, indent=1)
 
+# Icons are 24-unit paths drawn here, not taken from a stock set. The collection that
+# prompted this had Facebook, Instagram, Twitter, Pinterest, WhatsApp, YouTube, Twitch
+# and Discord — no LinkedIn, X or mail, which are the three this row links to — and the
+# EPS version of it was half embedded bitmaps. Paint lives in .share-row .btn svg in
+# pages.css, so the marks inherit the ink colour and cannot drift from the type. They
+# are decorative: aria-hidden, with the label beside them doing the naming.
+I_MAIL = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+          '<rect x="3.2" y="5.6" width="17.6" height="12.8" rx="2.4"/>'
+          '<path d="M4.2 7.6 10.9 12.2a2 2 0 0 0 2.2 0l6.7-4.6"/></svg>')
+I_X = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+       '<path d="M5.6 4.6 18.4 19.4M18.4 4.6 5.6 19.4"/></svg>')
+I_IN = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+        '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="3.6"/>'
+        '<path d="M8.2 10.6V17.1M12.4 17.1V10.6M12.4 13.3a2.45 2.45 0 0 1 4.9 0V17.1"/>'
+        '<circle cx="8.2" cy="7.7" r="1.1" fill="currentColor" stroke="none"/></svg>')
+I_LINK = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+          '<path d="M9.8 14.2 14.2 9.8"/>'
+          '<path d="M12.4 8.2 13.9 6.7a3.2 3.2 0 0 1 4.5 4.5L16.9 12.7"/>'
+          '<path d="M11.6 15.8 10.1 17.3a3.2 3.2 0 0 1-4.5-4.5L7.1 11.3"/></svg>')
+I_SHARE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+           '<path d="M12 4.2V13.6M8.4 7.8 12 4.2l3.6 3.6"/>'
+           '<path d="M5.4 13v5.2a1.6 1.6 0 0 0 1.6 1.6h10a1.6 1.6 0 0 0 1.6-1.6V13"/></svg>')
+
 def share_block(p):
     """Plain links only. A share widget would be a third-party script on a page that
     promises it makes no requests, and a link the reader has to click is not the same
@@ -978,11 +1001,11 @@ def share_block(p):
    <aside class="share" aria-label="Share this post">
     <p class="legend">Share this post</p>
     <div class="share-row">
-     <button class="btn o s" type="button" data-share-copy hidden>Copy link</button>
-     <button class="btn o s" type="button" data-share-native hidden>Share…</button>
-     <a class="btn o s" href="mailto:?subject={q('Billfold: ' + p['title'])}&amp;body={q(p['excerpt'] + chr(10) + chr(10) + u)}">Email</a>
-     <a class="btn o s" href="https://x.com/intent/tweet?text={q(p['title'])}&amp;url={q(u)}" target="_blank" rel="noopener noreferrer">X</a>
-     <a class="btn o s" href="https://www.linkedin.com/sharing/share-offsite/?url={q(u)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+     <button class="btn o s" type="button" data-share-copy hidden>{I_LINK}<span data-label>Copy link</span></button>
+     <button class="btn o s" type="button" data-share-native hidden>{I_SHARE}<span data-label>Share…</span></button>
+     <a class="btn o s" href="mailto:?subject={q('Billfold: ' + p['title'])}&amp;body={q(p['excerpt'] + chr(10) + chr(10) + u)}">{I_MAIL}Email</a>
+     <a class="btn o s" href="https://x.com/intent/tweet?text={q(p['title'])}&amp;url={q(u)}" target="_blank" rel="noopener noreferrer">{I_X}X</a>
+     <a class="btn o s" href="https://www.linkedin.com/sharing/share-offsite/?url={q(u)}" target="_blank" rel="noopener noreferrer">{I_IN}LinkedIn</a>
     </div>
     <p class="hint" data-share-note role="status" aria-live="polite"></p>
     <p class="hint">A feed of every post: <a href="feed.xml">RSS</a>.</p>

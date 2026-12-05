@@ -7,6 +7,9 @@
  if (!row) return;
  const note = row.querySelector('[data-share-note]');
  const copy = row.querySelector('[data-share-copy]');
+ /* The label lives in its own span: writing textContent on the button would delete
+    the icon that now sits in front of it. */
+ const copyLabel = copy && (copy.querySelector('[data-label]') || copy);
  const nativeBtn = row.querySelector('[data-share-native]');
  const canonical = document.querySelector('link[rel="canonical"]');
  const url = (canonical && canonical.href) || location.href;
@@ -33,9 +36,9 @@
      field.remove();
      if (!ok) throw new Error('copy refused');
     }
-    copy.textContent = 'Copied';
+    copyLabel.textContent = 'Copied';
     say('Link copied to the clipboard.');
-    setTimeout(() => { copy.textContent = 'Copy link'; }, 2000);
+    setTimeout(() => { copyLabel.textContent = 'Copy link'; }, 2000);
    } catch (_) {
     /* Installed as an app there is no address bar to copy from, so the fallback has
        to hand the URL over rather than point at chrome that is not there. */

@@ -141,7 +141,10 @@ form.contact{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .share{margin:22px 0 20px}
 .share .legend{margin-bottom:9px}
 .share-row{display:flex;flex-wrap:wrap;gap:8px}
-.share-row .btn{min-height:44px;padding:0 14px;font-size:14px;gap:6px}
+.share-row .btn{min-height:44px;padding:0 12px;font-size:13.5px;gap:5px}
+/* paint for the inline marks: one rule, so the glyphs inherit the button ink and a
+   theme change moves the icons with the type instead of leaving them behind */
+.share-row .btn svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .share .hint{margin:9px 0 0;min-height:1.1em}
 .share .hint:empty{display:none}
 .share-url{width:100%;margin-top:6px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
@@ -158,6 +161,16 @@ form.contact{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .pn-a small{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
 .pn-a b{font-size:14.5px;font-weight:650;line-height:1.35}
 .post-back{margin:0}
+/* A wrapped flex row put the last pill alone on its own line, which reads as a
+   mistake rather than a layout. Two plain columns instead. No spanning rule: the
+   row has three to five visible buttons depending on whether copy and native share
+   are supported, and nth-child counts the hidden ones, so any "make the last one
+   full width" rule lands on the wrong button in some state — it put X alone in a
+   halved row and stretched LinkedIn across the column. */
+@media(max-width:520px){
+ .share-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .share-row .btn{padding:0 10px}
+ }
 /* blog breakpoints: three columns, then two, then one */
 @media(max-width:1023px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* four-column tables at 390px leave ~72px for the first column: drop a point of type and
