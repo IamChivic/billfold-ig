@@ -81,6 +81,146 @@ def social(title, desc, url, image, alt, kind='article', extra=''):
 # ----------------------------------------------------------------------------- posts
 POSTS = [
  dict(
+  slug='invoice-document-types', cover='invoice-document-types', topic='Basics',
+  date='2026-12-11', shown='11 Dec 2026', mins=7,
+  title='Quote, Estimate, Proforma, Invoice, Receipt: The Documents in Order',
+  seo_title='Quote vs Invoice vs Proforma vs Receipt: The Six Invoice Documents, In Order',
+  seo='Six documents surround one payment: quote, estimate, proforma, invoice, receipt and credit note. What each one does, which of them asks for money, and the order that keeps the record clean.',
+  kw=['quote vs invoice', 'proforma invoice', 'invoice vs receipt', 'credit note', 'estimate vs quote', 'types of invoice documents'],
+  lede='Only one of the six documents around a payment actually asks for money. Confusing them is how a job ends with two invoices for the same work, or a tax return with a gap nobody can explain.',
+  excerpt='Only one of the six documents around a payment actually asks for money — and only one fixes a mistake. The order that keeps the record clean.',
+  alt='Three documents in order: a quote, an invoice and a paid receipt',
+  body='''
+<p>A payment attracts six kinds of paperwork: quote, estimate, proforma, invoice, receipt and
+credit note. Each has one job, and the jobs are not interchangeable. Most invoicing problems are
+not arithmetic — they are one document doing another document’s job.</p>
+
+<h2>Which one does what</h2>
+
+<table>
+<caption>The six documents, in the order money moves</caption>
+<thead><tr><th scope="col">Document</th><th scope="col">Its job</th><th scope="col">Issued</th><th scope="col">Creates a debt?</th></tr></thead>
+<tbody>
+<tr><td><b>Quote</b></td><td>Offers a fixed price for defined work</td><td>Before the work</td><td>No, until it is accepted</td></tr>
+<tr><td><b>Estimate</b></td><td>Puts a rough figure on work</td><td>Before the work</td><td>No</td></tr>
+<tr><td><b>Proforma</b></td><td>Shows what the invoice <i>will</i> say</td><td>Before payment</td><td>No</td></tr>
+<tr><td><b>Invoice</b></td><td>Asks for the money</td><td>On or after delivery</td><td><b>Yes</b></td></tr>
+<tr><td><b>Receipt</b></td><td>Confirms the money arrived</td><td>After payment</td><td>No — it settles one</td></tr>
+<tr><td><b>Credit note</b></td><td>Reduces or cancels an invoice</td><td>When something was wrong</td><td>No — it reduces one</td></tr>
+</tbody>
+</table>
+
+<p>Read that fourth column again, because it is the whole article: <b>only the invoice asks for
+money</b>. Everything else either describes money, or confirms it.</p>
+
+<h2>A quote and an estimate are not the same document</h2>
+<p>A <b>quote</b> is an offer. You name a price for a scope, the client accepts, and you are held
+to it — that is the point of getting one. An <b>estimate</b> is a guess with better manners: if
+the job turns out to be twice the work, an estimate lets you say so and a quote does not.</p>
+<p>Where this costs money is the client who receives an estimate and reads it as a quote. Two
+habits prevent it: put the word on the document in the biggest type it can take, and write the
+scope on it — “estimate, based on 12 hours, subject to survey”. If the number will not move,
+send a quote and call it one. If it might, an estimate with the assumption stated is more honest
+than a quote you will have to renegotiate.</p>
+<p>Neither one is a contract by itself, and neither should be numbered in your invoice series.</p>
+
+<h2>A proforma is a preview, not a bill</h2>
+<p>The word means “as a matter of form”. A proforma invoice looks almost exactly like an invoice
+and asks for nothing: it says <i>this is what the invoice will look like when I raise it</i>. Four
+situations where that is genuinely useful:</p>
+<ul>
+<li><b>Customs.</b> Goods crossing a border often need a priced document before the commercial
+invoice exists.</li>
+<li><b>A new client’s purchase order.</b> Their finance team needs a figure and a reference
+before they can open a PO or release a budget.</li>
+<li><b>An international transfer.</b> Someone sending money to an account in another country
+wants the exact amount and reference before they commit.</li>
+<li><b>Prepayment.</b> You want paying up front but cannot invoice work you have not done.</li>
+</ul>
+<p>Two rules keep it from becoming a problem. Mark it <b>PROFORMA</b> where the word “invoice”
+would otherwise sit, and number it in its own series — <code>P-0001</code>, not <code>0007</code>
+— so your invoice sequence has no gaps when a proforma is never paid. And do not treat it as a
+tax document: in most systems you cannot reclaim tax on a proforma, only on the final invoice,
+so a client who files one and then receives the real thing has done the paperwork twice.</p>
+
+<h2>The invoice is the only document that asks for money</h2>
+<p>It needs to be unmistakable about six things: who is owed, who owes, what for, how much, by
+when, and how to pay. A unique sequential number and an issue date make it a record rather than a
+letter. If you are registered for tax, the tax rate and the tax amount belong on it too.</p>
+<p>There is a longer checklist in <a href="blog-invoice-fields.html">the fields an invoice needs,
+and the ones it does not</a>, and a separate argument for why <a href="blog-invoice-number.html">the
+invoice number is a record, not a detail</a>. The short version: this is the document a court, an
+accountant and a tax authority will all want, so it is the one worth getting right.</p>
+
+<h2>A receipt answers the invoice</h2>
+<p>A receipt is not the invoice with a smile on it. It records that a specific amount arrived, on
+a specific date, by a specific method, against a specific invoice number. That last part matters:
+an unallocated receipt is a payment floating without a home, which is how “I definitely paid
+this” becomes a two-week thread.</p>
+<p>Stamping <b>PAID</b> across the invoice is an annotation, not a receipt — the invoice’s job was
+to ask, and it cannot also prove the answer. There is more on that distinction in
+<a href="blog-invoice-vs-receipt.html">invoice vs receipt</a>.</p>
+
+<h2>Credit notes are how you fix an invoice, never by editing it</h2>
+<p>Once an invoice has gone to a client — and especially once it has been filed — it is part of
+the record. Editing it in place produces two versions of one number, which is worse than the
+mistake. The correction is a <b>credit note</b>: it references the original invoice number, states
+the reason, shows the amount as a reduction, and carries the same tax treatment as the invoice it
+corrects.</p>
+<p>Then, if money is still due, you issue a fresh invoice. Never renumber, never delete, never
+overwrite. A credit note is also the answer when work was cancelled after invoicing, when the
+quantity turned out lower, or when you charged the wrong rate.</p>
+
+<h2>Numbering six documents without creating a gap</h2>
+<p>One sequence per document type, and never reuse a number. Invoices want a plain, sequential
+series that a tax inspector can walk through without finding holes; everything else can carry a
+prefix — <code>Q-</code>, <code>P-</code>, <code>CN-</code> — and be dated. The rule that saves
+you an afternoon with an accountant is simply: no number is ever issued twice for two different
+documents.</p>
+
+<h2>A deposit, worked through in order</h2>
+<p>Four thousand for the job, half up front. Here is the whole chain, and the order is not
+optional:</p>
+<ol>
+<li><b>Quote</b> for 4,000, scope written down. Client accepts.</li>
+<li><b>Proforma</b> only if their finance team needs one to raise a purchase order. If not, skip it.</li>
+<li><b>Invoice 1</b> for the 2,000 deposit — or one invoice for the full 4,000 with staged payment
+terms. Pick one of those approaches; do not do both.</li>
+<li><b>Receipt</b> for the 2,000, dated the day it arrived, referencing invoice 1.</li>
+<li><b>Invoice 2</b> for the remaining 2,000 on delivery, stating “balance after 2,000 deposit
+received on 14 January against invoice 1”. That sentence is the difference between a clean file
+and a client who thinks they have been billed twice.</li>
+<li><b>Receipt</b> for the balance.</li>
+<li>If the scope shrank along the way: <b>credit note</b> against invoice 2, then a new invoice for
+the corrected amount. Not a corrected copy of invoice 2.</li>
+</ol>
+
+<h2>The mistakes that cost money</h2>
+<table>
+<caption>What each mix-up actually does</caption>
+<thead><tr><th scope="col">What happened</th><th scope="col">What it costs</th></tr></thead>
+<tbody>
+<tr><td>An estimate was sent, a quote was understood</td><td>You absorb the overrun, or spend the last week of the job arguing about it</td></tr>
+<tr><td>A proforma was numbered in the invoice series</td><td>A gap in the sequence that needs explaining later</td></tr>
+<tr><td>A sent invoice was edited to fix a figure</td><td>Two versions of one number, and no way to tell which the client filed</td></tr>
+<tr><td>A wrong invoice was deleted</td><td>A hole in a sequence that is supposed to have none</td></tr>
+<tr><td>A receipt was issued for a deposit, and nothing for the balance</td><td>The job looks settled. It is not</td></tr>
+<tr><td>The invoice was marked PAID instead of a receipt being issued</td><td>Proof that satisfies neither an accountant nor a payment dispute</td></tr>
+</tbody>
+</table>
+
+<h2>What you can safely skip</h2>
+<p>Not every job needs all six. A single afternoon’s work for a client who pays on the spot is
+fine with an invoice and a receipt. Quotes earn their place when scope can drift. Proformas earn
+theirs when a border or a purchase order is involved. Credit notes earn theirs the first time you
+get something wrong, which will be eventually.</p>
+<p>Skipping a document is fine. Issuing two documents for the same money is not.</p>
+
+<p class="caveat">Names and requirements vary. Some countries have no such thing as a proforma
+invoice, some require a credit note to carry its own tax breakdown, and what counts as a valid
+tax invoice differs everywhere. This is the plain-English ordering, not legal or tax advice —
+check your own authority for the formal version.</p>'''),
+ dict(
   slug='online-invoice-maker', cover='invoice-in-minutes', topic='Basics',
   date='2026-12-04', shown='4 Dec 2026', mins=4,
   title='Free Invoice Generator: Create and Download Invoices in Minutes',
@@ -1116,7 +1256,7 @@ html += f'''<main id="main">
   <h1>Writing</h1>
   <p class="lede">Notes on invoicing, record-keeping and small software that does not want your
   data. No newsletter, no email capture, no tracking pixels — a page you can read.</p>
-  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Fourteen posts, no account, nothing
+  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Fifteen posts, no account, nothing
   to unsubscribe from.</span></p>
  </header>
 

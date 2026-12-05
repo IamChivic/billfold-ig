@@ -1,0 +1,79 @@
+# Content plan
+
+Working backlog for the blog. Fifteen posts are live; the list below is what is worth writing
+next, ordered by what I would do first rather than by how good the idea sounds.
+
+None of this is measured. There are no keyword volumes in here — these are judgements about what
+someone is trying to do when they type a phrase, not data. Search Console will be a better guide
+than this file after four weeks, so read it, then go and look at impressions.
+
+**One warning before adding anything.** `blog-online-invoice-maker.html`,
+`blog-free-invoice-generator.html` and `blog-best-free-invoice-generators.html` all target the
+head term "free invoice generator / online invoice maker" and therefore compete with each other.
+Do not add a fourth. New pages should carry a modifier: a profession, a device, a format, a
+country, or an alternative-to. At some point two of those three want merging or re-angling.
+
+## Bucket 1 — professions
+
+Each one exists because the profession's invoice does something structurally different. Ten pages
+that all say "here are six fields an invoice needs" is a doorway pattern and reads as filler, so
+write three or four of these properly rather than the whole list thinly.
+
+| Status | Slug | Angle that makes it a real post |
+|---|---|---|
+| next | `invoice-for-photographers` | Booking fee vs deposit, a licence line, cancellation language, why the balance is a second invoice |
+| next | `invoice-for-tradespeople` | Materials and labour as separate lines, quote number reused as the job reference, the "not VAT registered" line |
+| — | `invoice-for-consultants` | Retainer vs project, milestone billing, pass-through expenses, day rates need a stated period |
+| — | `invoice-for-tutors` | Monthly recurring, prepaid lesson packs, a no-show line, the payer is often not the student |
+| — | `invoice-for-web-designers` | Deposits, third-party costs passed through, maintenance as its own recurring line |
+| — | `invoice-for-therapists` | Session date vs invoice date, minimum clinical detail, a receipt an insurer will accept |
+
+## Bucket 2 — education
+
+| Status | Slug | Why it pulls |
+|---|---|---|
+| next | `payment-terms-explained` | Net 7/14/30, due on receipt, deposits. Searched the week people start freelancing; links to the late-payments post |
+| next | `credit-notes` | The correction mechanism nobody explains plainly; feeds the document-types post |
+| — | `late-fees` | "Can I actually charge this?" — sequel to `blog-chasing-late-payments.html` |
+| — | `international-invoices` | Currency, an exchange-rate line, tax when the client is abroad |
+| — | `invoice-required-fields` | Biggest volume and the riskiest: a per-country comparison with a "check your own authority" caveat, never tax advice |
+
+## Bucket 3 — tool intent (long-tail only)
+
+| Status | Slug | Intent it catches |
+|---|---|---|
+| next | `invoice-template-google-docs` | Enormous. Honest answer: it works, then page breaks and no arithmetic do the damage |
+| — | `invoice-template-excel` | Same shape, different audience: print area, totals that do not update, one row spilling to page 2 |
+| — | `invoice-in-canva` | Very high volume. Be fair: Canva makes it pretty, it does not add up your totals |
+| next | `no-signup-no-watermark-invoice` | Modifier page matching the product's promise point for point |
+| — | `offline-invoice-app` | The real differentiator; almost no good competition |
+| — | `invoice-template-by-country` | Cheapest traffic in this niche, but each page needs genuinely correct local fields — four pages, not one |
+
+## Publish checklist
+
+Publishing is cheap but it is **not** one edit. Six places still count posts by hand, and they
+drift the moment one is missed:
+
+1. Add the entry to `POSTS` in `tools/build-blog.py` (newest first). Needs `slug`, `cover`,
+   `topic`, `date`, `shown`, `mins`, `title`, `seo` (unique), `kw`, `lede`, `excerpt`, `alt`,
+   `body`.
+2. Author `img/blog/<cover>.svg` — 1280×720, `#eef2e9` background, dot pattern, `#163300`
+   strokes, ~1.5 KB, wordless like the others.
+3. `python3 tools/build-blog.py` — regenerates all 15+ posts, `blog.html` and `feed.xml`. The
+   feed and the JSON-LD read from the same table, so they cannot go stale.
+4. Add the URL to `sitemap.xml` by hand (`<lastmod>` = the post date).
+5. Add the post **and** its cover to the precache list in `sw.js`, and bump `VERSION`.
+6. Update the post count in the `blog.html` lede inside `tools/build-blog.py` ("Fifteen posts, no
+   account…") and in `README.md`.
+7. Push, wait for Pages, then submit the URL in Search Console by hand — `robots.txt` is inert at
+   this path, so manual submission is the only discovery route.
+
+Steps 4–6 are the ones that get forgotten. If a script grows a `--new` mode that touches all
+six at once, this checklist can go.
+
+## Date hygiene
+
+`date` drives three things at once: the visible `<time>`, `article:published_time` in the JSON-LD,
+and the RSS `pubDate` (converted to RFC-822 by the script). Keep dates one week apart and in the
+past — five posts currently share `2026-12-04`, which makes the index and the feed look
+machine-generated.

@@ -7,13 +7,21 @@
  <description>Notes on invoicing, small-business record-keeping, and software that does not want your data.</description>
  <language>en</language>
  <copyright>Copyright (c) 2026 IamChivic. MIT licensed.</copyright>
- <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0000</lastBuildDate>
+ <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0000</lastBuildDate>
  <generator>tools/build-blog.py</generator>
  <image>
   <url>https://iamchivic.github.io/billfold-ig/icons/icon-192.png</url>
   <title>Billfold — Writing</title>
   <link>https://iamchivic.github.io/billfold-ig/blog.html</link>
  </image>
+ <item>
+  <title>Quote, Estimate, Proforma, Invoice, Receipt: The Documents in Order</title>
+  <link>https://iamchivic.github.io/billfold-ig/blog-invoice-document-types.html</link>
+  <guid isPermaLink="true">https://iamchivic.github.io/billfold-ig/blog-invoice-document-types.html</guid>
+  <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+  <category>Basics</category>
+  <description>Only one of the six documents around a payment actually asks for money — and only one fixes a mistake. The order that keeps the record clean.</description>
+ </item>
  <item>
   <title>Free Invoice Generator: Create and Download Invoices in Minutes</title>
   <link>https://iamchivic.github.io/billfold-ig/blog-online-invoice-maker.html</link>
