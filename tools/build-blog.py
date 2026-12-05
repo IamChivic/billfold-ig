@@ -83,6 +83,250 @@ def social(title, desc, url, image, alt, kind='article', extra=''):
 # ----------------------------------------------------------------------------- posts
 POSTS = [
  dict(
+  slug='invoice-for-therapists', cover='invoice-for-therapists', topic='Basics',
+  date='2026-12-05', shown='5 Dec 2026', mins=6,
+  title='Invoicing for Therapists: Session Receipts an Insurer Will Accept',
+  seo_title='Therapy Invoice: Session Records, Receipts and Insurance Claims',
+  seo='A therapy invoice does two jobs: it bills for sessions, and it becomes the receipt a client hands to an insurer or employer. What to include, how little clinical detail belongs on it, and how to handle cancellations.',
+  kw=['therapy invoice', 'therapist invoice template', 'counselling invoice', 'invoice for therapy sessions', 'therapy receipt for insurance'],
+  lede='Your client may never read the invoice. Their insurer, or their employer’s reimbursement scheme, will — and that changes what belongs on it, and what emphatically does not.',
+  excerpt='Your client may never read the invoice. Their insurer, or their employer’s reimbursement scheme, will — which changes what belongs on it, and what emphatically does not.',
+  alt='A padlock beside a session invoice, showing how little detail it needs',
+  body='''
+<p>Therapy invoices are unusual because they are read by someone who was not in the room. A
+client claims the cost back from an insurer, an employer scheme, or a funder — and the invoice is
+the document that decides whether the claim goes through.</p>
+<p>So the invoice has two jobs at once: it bills, and it evidences. Getting both right means
+putting <i>more</i> detail on it in one direction and <i>less</i> in another.</p>
+
+<h2>An invoice and a receipt are not the same thing</h2>
+<p>Most reimbursement schemes do not want to know what you charged — they want proof it was paid.
+If the claim needs a receipt, an unpaid invoice will be rejected, and the client will discover that
+three weeks later.</p>
+<p>The cleanest habit: send the invoice before the session or immediately after, then a receipt
+when the money arrives. If you only ever send one document, make sure the one the client keeps
+shows <b>paid, and on what date</b>. There is more on that distinction in
+<a href="blog-invoice-vs-receipt.html">invoice vs receipt</a>.</p>
+
+<h2>What goes on it</h2>
+<ul>
+<li><b>Your name and practice</b>, with any professional registration or membership number you
+have. Some schemes will not pay a claim without one.</li>
+<li><b>The client’s name</b>, as it appears on their policy or scheme.</li>
+<li><b>Session dates</b> — each one. “Eight sessions” is a total; eight dates are a record.</li>
+<li><b>Session length and type</b>: 50 minutes, individual, or couples. Nothing more.</li>
+<li><b>The fee per session</b> and the total for the period.</li>
+<li><b>Payment status</b>, date and method.</li>
+<li><b>The currency</b>, if there is any chance of a claim crossing a border.</li>
+</ul>
+
+<h2>What stays off it</h2>
+<p>Nothing clinical. No diagnosis, no presenting issue, no session notes, no mention of why the
+client is there. “Counselling session, 50 minutes” is the whole description, and it is enough for
+any reimbursement scheme that is entitled to the information.</p>
+<p>If an insurer genuinely requires a diagnosis code, that belongs in a separate clinical
+summary sent with the client’s written consent — not in the invoice, which gets forwarded, filed
+and sometimes emailed to an HR department. The invoice should be the least revealing document in
+the relationship, and it is the one most likely to travel.</p>
+
+<h2>Per session, or one per month</h2>
+<p>Both work; pick by how the client claims. Someone claiming per session wants a document per
+session. Someone with a monthly arrangement is better served by one invoice at month end listing
+the dates — fewer documents for them to lose, and a clearer total.</p>
+<p>Either way state the period explicitly: <i>sessions 4 November to 2 December 2026</i>.</p>
+
+<h2>Mark it paid, visibly</h2>
+<p>A receipt is not a footnote. If the invoice is also serving as the receipt, put the payment on
+the face of it: <b>paid in full, 5 December 2026, bank transfer</b> — the split between the two
+documents is set out in <a href="blog-invoice-document-types.html">the documents in order</a>. A bland “amount due: 0” invites
+the insurer to query it, and a query is four weeks.</p>
+
+<h2>Cancellations and missed sessions</h2>
+<p>Most practitioners charge for a late cancellation, and the invoice is where the policy becomes
+evident rather than remembered.</p>
+<ul>
+<li>Invoice the fee as <b>its own line</b> — <i>late cancellation, 48 hours’ notice, per agreement</i>
+— never as another session. An insurer will not pay for a session that did not happen, and should
+not be asked to.</li>
+<li>Say plainly that cancellation fees are not claimable, so the client is not surprised when the
+claim is refused.</li>
+</ul>
+
+<h2>When someone else is paying</h2>
+<p>Employer schemes and funders introduce a third party: the person receiving the service is not
+the person paying. Invoice the payer, name the client as the recipient, and get written consent
+before you send their name to a third party at all. If the client would rather not be named,
+a client reference number is a legitimate substitute — agree it in advance rather than inventing
+one on the invoice.</p>
+
+<h2>The invoice is not your record</h2>
+<p>Keep your own session records, as your professional body expects. The invoice’s job is narrow:
+what was provided, when, to whom, at what price, and whether it was paid. Everything else belongs
+in the notes, where it is protected.</p>
+
+<p class="caveat">Reimbursement rules differ by insurer, by scheme and by country; some require
+particular wording, a provider number, or a receipt rather than an invoice. Check with the
+specific scheme before promising a client that your document will be accepted.</p>'''),
+ dict(
+  slug='international-invoices', cover='international-invoices', topic='Money',
+  date='2026-12-05', shown='5 Dec 2026', mins=7,
+  title='Invoicing Clients Abroad: Currency, Exchange Rates and Tax',
+  seo_title='International Invoice: Currency, Exchange Rate and Bank Details',
+  seo='An invoice to a client in another country needs four extra things: a currency, an exchange rate with a date on it, bank details that actually work, and a tax position you have checked rather than assumed.',
+  kw=['international invoice', 'invoice in foreign currency', 'exchange rate on invoice', 'invoice client abroad', 'vat reverse charge invoice'],
+  lede='Four things get added when the client is in another country, and three of them are detail. The fourth — who owes tax, and to whom — is the one worth checking before you send anything.',
+  excerpt='Four things get added when the client is in another country: a currency, a dated exchange rate, bank details that work, and a tax position worth checking before you send.',
+  alt='A globe beside an invoice with a currency and an exchange rate line',
+  body='''
+<p>An invoice to another country looks like a local one with a different address, until the money
+arrives 3% short and nobody can explain it. The differences are small, specific, and all of them
+are cheaper to handle on the invoice than in a thread afterwards.</p>
+
+<h2>Choose the currency, and accept who converts</h2>
+<p>You can invoice in your currency or theirs. The choice decides who carries the conversion and
+the transfer cost.</p>
+<ul>
+<li><b>Invoice in your currency</b> and the client absorbs their bank’s fee and the rate. Your
+number is the number that arrives, which is much easier to reconcile.</li>
+<li><b>Invoice in their currency</b> to be accommodating, and accept that what lands in your account
+is a different figure — sometimes noticeably so.</li>
+</ul>
+<p>Whichever you pick, write the currency <b>code</b>, not just a symbol: <code>USD 1,200.00</code>,
+not <code>$1,200.00</code>. The dollar is at least three currencies, and the euro symbol is
+mis-rendered in enough fonts that a PDF is worth being explicit in.</p>
+
+<h2>The exchange rate line, with a date on it</h2>
+<p>If any part of the invoice involves a conversion, state the rate, its source and the date you
+took it. Three reasons: your own books need it, the client’s accounts team may need it, and if a
+shortfall appears later the rate explains most of it without an argument.</p>
+<p>Remember to record the rate you actually received at, too — the invoice rate and the settlement
+rate are often different, and the difference is a real cost that belongs in your records.</p>
+
+<h2>Bank details that work on the other side</h2>
+<ul>
+<li><b>IBAN and BIC/SWIFT</b> for Europe, routing and account numbers for the US, and whatever the
+local equivalent is elsewhere. Spell it out; do not assume the client’s bank knows your format.</li>
+<li><b>The account name exactly as the bank holds it</b> — including any middle initials. A mismatch
+is the most common cause of a returned international payment.</li>
+<li><b>A payment reference</b>, usually the invoice number, and a line asking them to use it. An
+unreferenced payment is a payment floating loose, and <a href="blog-invoice-number.html">the
+invoice number</a> is the cheapest identifier you already have.</li>
+<li><b>Who pays the transfer fee</b>, if you can state it. “Charges borne by the sender” is worth
+one line: without it, a 25 fee quietly becomes a 25 shortfall on your invoice.</li>
+</ul>
+
+<h2>The tax question, which is the one to get right</h2>
+<p>This is genuinely jurisdiction-specific and it is not something to infer from a blog post,
+including this one. What you need to establish, and can then put on the invoice in one line:</p>
+<ul>
+<li><b>Where the service is treated as supplied</b>, which is usually what decides whether you
+charge tax at all.</li>
+<li><b>Whether the client is a business or a consumer</b> — the rules often differ sharply, and
+“business in another country” is frequently the case where you charge no tax and note why.</li>
+<li><b>Whether a reverse-charge note is expected</b> on the invoice, and what it must say.</li>
+<li><b>Whether the client will withhold tax at source</b> and pay you the net. This is common, it
+is legal, and it is a shock the first time: a 1,000 invoice arrives as 800 with no explanation.
+Ask before you invoice, and find out whether you can reclaim the withheld amount.</li>
+<li><b>Whether you need their tax or VAT number on the invoice</b> — often yes, if they are a
+business, and often it is their obligation to give it to you.</li>
+</ul>
+<p>Then say the position out loud on the invoice: <i>no VAT charged — services supplied to a
+business customer outside the UK</i>, or whatever your local wording is. A silent blank where tax
+should be is what gets an invoice queried.</p>
+
+<h2>Watch for the invoice-fraud version of this</h2>
+<p>Cross-border invoices are the standard target of a scam that works like this: a genuine invoice
+is intercepted or forwarded, the bank details are changed, and the client pays the wrong account.
+Two cheap defences — a line on the invoice saying <i>our bank details have not changed; if you
+receive notice of a change, call us on the number on this invoice before paying</i>, and a policy of
+confirming any change by phone to a number the client already has.</p>
+
+<h2>Terms still apply</h2>
+<p>International transfers take days rather than hours, and bank holidays differ, so a
+due date that assumes same-day settlement will look late when it is not. Keep the dates from
+<a href="blog-payment-terms-explained.html">payment terms that get paid</a> and add a few days of
+patience before you chase.</p>
+
+<p class="caveat">Place-of-supply rules, reverse charge, export zero-rating, withholding tax and
+what a valid cross-border invoice must contain all depend on the two countries involved. None of
+the above is tax advice — establish your position with your own accountant or tax authority before
+you invoice abroad.</p>'''),
+ dict(
+  slug='invoice-in-canva', cover='invoice-in-canva', topic='Tools',
+  date='2026-12-05', shown='5 Dec 2026', mins=6,
+  title='Canva Invoices: What It Is Good At, and the Sum It Will Not Do',
+  seo_title='Making an Invoice in Canva: Right for One, Wrong for a Hundred',
+  seo='Canva can produce the best-looking invoice you have ever sent, and it will not add up a single number. When that trade is worth it, and what to set up if you do it anyway.',
+  kw=['invoice in canva', 'canva invoice template', 'canva receipt template', 'design an invoice'],
+  lede='Canva is a design tool, and on a design tool an invoice is a picture of an invoice. That is fine once. It is not fine at the fifteenth one, when the picture and the money stop agreeing.',
+  excerpt='Canva is a design tool, and on a design tool an invoice is a picture of an invoice. Fine once — not fine at the fifteenth, when the picture and the money stop agreeing.',
+  alt='A design palette beside an invoice with a total nobody calculated',
+  body='''
+<p>Of all the ways to make a free invoice, Canva produces the best-looking one. That is not a
+small thing: an invoice that looks considered gets paid by people who notice such things, and a
+brand that holds together across a quote, an invoice and a thank-you note is worth something.</p>
+<p>The objection is not aesthetic. It is that Canva has no idea what a number is.</p>
+
+<h2>What it is genuinely good at</h2>
+<ul>
+<li><b>Looks.</b> Type, colour and layout, with your brand kit applied consistently.</li>
+<li><b>One-off, high-stakes documents</b>: a proposal, a rate card, a quote for a creative project,
+a single invoice attached to a big piece of work.</li>
+<li><b>Things that are mostly design</b>, where the numbers are few and fixed.</li>
+</ul>
+
+<h2>The sum it does not do</h2>
+<p>Canva will not total a column. Every subtotal, tax figure and total is a text box you typed. So
+the classic failure is not arithmetic — it is <b>drift</b>: you change a line from 450 to 500, send
+the file, and the total still says what it said before. Nobody notices until the client does.</p>
+<p>If you use it, the discipline is to recalculate every figure on the page before export, in that
+order, and to check the total against the lines rather than against your memory of them.</p>
+
+<h2>The page break</h2>
+<p>Text boxes do not reflow the way a word processor does. Add four line items and the totals block
+slides off the bottom of the page and onto a second one — or worse, halfway. On a design canvas
+there is no “keep with next” to appeal to.</p>
+<p>Export the PDF and count the pages before you send it. A two-page invoice with the total alone on
+page two looks like an accident, because it is one.</p>
+
+<h2>It is not a register</h2>
+<p>A design file is a picture of one document. It is not a list of your invoices, it cannot tell you
+what you billed last month, and it cannot stop you using the same number twice. Copies fork —
+<i>invoice-final</i>, <i>invoice-final-2</i>, <i>invoice-final-real</i> — and the numbering history
+lives in your head.</p>
+<p>Whatever you invoice with, the number needs a record behind it: see
+<a href="blog-invoice-number.html">the invoice number is a record, not a detail</a>. With a design
+tool you have to keep that record somewhere else, deliberately.</p>
+
+<h2>Two export traps</h2>
+<ul>
+<li><b>Print vs screen.</b> A design sized for a screen may not sit inside A4 margins when printed.
+Export as PDF and look at the actual page, not the canvas.</li>
+<li><b>Premium elements.</b> Canva marks the assets that need a paid plan. If an element you used
+is premium, the export will tell you — but check before the version your client receives is the
+one with something missing.</li>
+</ul>
+
+<h2>Where it is the wrong tool</h2>
+<p>Recurring billing. If you send the same shape of invoice every month, a design tool makes you
+retype the same things and recheck the same sums, every time, with the failure mode above waiting
+in each pass. It is also the wrong tool for anything with tax that must reconcile, or for any
+process where the client needs a credit note later — a picture of an invoice is hard to correct
+honourably.</p>
+
+<h2>A hybrid that actually works</h2>
+<p>Use the design tool for what it is good at and the invoicing for what it is good at: build your
+look in Canva (header, type, colour), then either reproduce that look in a tool that calculates,
+or attach a Canva-made cover sheet to a plain, calculated invoice. Clients see the brand; the
+numbers come from arithmetic rather than typing.</p>
+<p>If you would rather the whole thing were free and offline, the five-point test in
+<a href="blog-no-signup-no-watermark-invoice.html">free invoice generators without sign-up</a>
+takes four minutes and tells you what any tool will do before you invest an evening in it.</p>
+
+<p class="caveat">Nothing here is a criticism of Canva, which is good at the thing it is for. It
+is a warning about using a design tool as a record — and any tool’s export rules, premium assets
+and page sizes can change, so check the file you are about to send.</p>'''),
+ dict(
   slug='invoice-for-consultants', cover='invoice-for-consultants', topic='Basics',
   date='2026-12-05', shown='5 Dec 2026', mins=6,
   title='Invoicing as a Consultant: Retainers, Milestones and the Period',
@@ -2084,7 +2328,7 @@ html += f'''<main id="main">
   <h1>Writing</h1>
   <p class="lede">Notes on invoicing, record-keeping and small software that does not want your
   data. No newsletter, no email capture, no tracking pixels — a page you can read.</p>
-  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Twenty-four posts, no account, nothing
+  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Twenty-seven posts, no account, nothing
   to unsubscribe from.</span></p>
  </header>
 

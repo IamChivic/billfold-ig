@@ -1,6 +1,6 @@
 # Content plan
 
-Working backlog for the blog. Twenty-four posts are live; the list below is what is worth writing
+Working backlog for the blog. Twenty-seven posts are live; the list below is what is worth writing
 next, ordered by what I would do first rather than by how good the idea sounds.
 
 None of this is measured. There are no keyword volumes in here — these are judgements about what
@@ -24,9 +24,9 @@ write three or four of these properly rather than the whole list thinly.
 | live | `invoice-for-photographers` | Booking fee vs deposit, a licence line, cancellation language, why the balance is a second invoice |
 | live | `invoice-for-tradespeople` | Materials and labour as separate lines, quote number reused as the job reference, the "not VAT registered" line |
 | live | `invoice-for-consultants` | Retainer vs project, milestone billing, pass-through expenses, day rates need a stated period |
-| — | `invoice-for-tutors` | Monthly recurring, prepaid lesson packs, a no-show line, the payer is often not the student |
+| next | `invoice-for-tutors` | Monthly recurring, prepaid lesson packs, a no-show line, the payer is often not the student |
 | — | `invoice-for-web-designers` | Deposits, third-party costs passed through, maintenance as its own recurring line |
-| next | `invoice-for-therapists` | Session date vs invoice date, minimum clinical detail, a receipt an insurer will accept |
+| live | `invoice-for-therapists` | Session date vs invoice date, minimum clinical detail, a receipt an insurer will accept |
 
 ## Bucket 2 — education
 
@@ -35,8 +35,8 @@ write three or four of these properly rather than the whole list thinly.
 | live | `payment-terms-explained` | Net 7/14/30, due on receipt, deposits. Searched the week people start freelancing; links to the late-payments post |
 | live | `credit-notes` | The correction mechanism nobody explains plainly; feeds the document-types post |
 | live | `late-fees` | "Can I actually charge this?" — sequel to `blog-chasing-late-payments.html` |
-| next | `international-invoices` | Currency, an exchange-rate line, tax when the client is abroad |
-| — | `invoice-required-fields` | Biggest volume and the riskiest: a per-country comparison with a "check your own authority" caveat, never tax advice |
+| live | `international-invoices` | Currency, an exchange-rate line, tax when the client is abroad |
+| next | `invoice-required-fields` | Biggest volume and the riskiest: a per-country comparison with a "check your own authority" caveat, never tax advice |
 
 ## Bucket 3 — tool intent (long-tail only)
 
@@ -44,9 +44,9 @@ write three or four of these properly rather than the whole list thinly.
 |---|---|---|
 | live | `invoice-template-google-docs` | Enormous. Honest answer: it works, then page breaks and no arithmetic do the damage |
 | live | `invoice-template-excel` | Same shape, different audience: print area, totals that do not update, one row spilling to page 2 |
-| next | `invoice-in-canva` | Very high volume. Be fair: Canva makes it pretty, it does not add up your totals |
+| live | `invoice-in-canva` | Very high volume. Be fair: Canva makes it pretty, it does not add up your totals |
 | live | `no-signup-no-watermark-invoice` | Modifier page matching the product's promise point for point |
-| — | `offline-invoice-app` | The real differentiator; almost no good competition |
+| next | `offline-invoice-app` | The real differentiator; almost no good competition |
 | — | `invoice-template-by-country` | Cheapest traffic in this niche, but each page needs genuinely correct local fields — four pages, not one |
 
 ## Publish checklist

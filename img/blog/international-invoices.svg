@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="A globe beside an invoice with a currency and an exchange rate line">
+<defs><pattern id="d" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#163300" opacity=".07"/></pattern><clipPath id="globe"><circle cx="330" cy="360" r="150"/></clipPath></defs>
+<rect width="1280" height="720" fill="#eef2e9"/><rect width="1280" height="720" fill="url(#d)"/>
+<!-- the globe: the only thing on the invoice that needs a day attached to it -->
+<g><circle cx="330" cy="360" r="150" fill="#fff" stroke="#163300" stroke-width="9"/>
+<!-- the grid is clipped to the sphere: drawn to the bounding box, a latitude line
+     overshoots the circle at every height except the equator -->
+<g clip-path="url(#globe)">
+<ellipse cx="330" cy="360" rx="66" ry="150" fill="none" stroke="#163300" stroke-width="6" opacity=".5"/>
+<ellipse cx="330" cy="360" rx="124" ry="150" fill="none" stroke="#163300" stroke-width="6" opacity=".28"/>
+<path d="M 180 300 H 480 M 180 420 H 480" stroke="#163300" stroke-width="6" opacity=".45"/>
+<path d="M 180 360 H 480" stroke="#163300" stroke-width="6" opacity=".7"/>
+</g>
+<circle cx="330" cy="360" r="150" fill="none" stroke="#163300" stroke-width="9"/></g>
+<!-- the invoice: currency code, converted amount, bank block -->
+<g><rect x="616" y="176" width="404" height="368" rx="20" fill="#fff" stroke="#163300" stroke-width="8"/>
+<rect x="616" y="176" width="404" height="58" rx="20" fill="#163300"/>
+<rect x="616" y="212" width="404" height="22" fill="#163300"/>
+<rect x="652" y="194" width="126" height="14" rx="7" fill="#eef2e9" opacity=".85"/>
+<rect x="652" y="256" width="300" height="10" rx="5" fill="#163300" opacity=".18"/>
+<rect x="652" y="278" width="236" height="10" rx="5" fill="#163300" opacity=".18"/>
+<!-- the total, in a currency code rather than a bare symbol -->
+<rect x="652" y="308" width="184" height="22" rx="11" fill="#163300" opacity=".75"/>
+<rect x="852" y="312" width="60" height="14" rx="7" fill="#163300" opacity=".3"/>
+<!-- rate line, boxed, because it is the line people query -->
+<rect x="652" y="356" width="300" height="34" rx="10" fill="none" stroke="#163300" stroke-width="4" stroke-dasharray="9 7" opacity=".7"/>
+<rect x="668" y="368" width="150" height="10" rx="5" fill="#163300" opacity=".35"/>
+<!-- the bank block: three lines of details that have to be exact -->
+<rect x="652" y="418" width="300" height="10" rx="5" fill="#163300" opacity=".2"/>
+<rect x="652" y="440" width="248" height="10" rx="5" fill="#163300" opacity=".2"/>
+<rect x="652" y="462" width="268" height="10" rx="5" fill="#163300" opacity=".2"/></g>
+<path d="M 516 360 l 62 0 M 562 344 l 16 16 l -16 16" fill="none" stroke="#163300" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+</svg>
