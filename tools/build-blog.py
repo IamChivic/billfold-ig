@@ -83,6 +83,283 @@ def social(title, desc, url, image, alt, kind='article', extra=''):
 # ----------------------------------------------------------------------------- posts
 POSTS = [
  dict(
+  slug='invoice-for-consultants', cover='invoice-for-consultants', topic='Basics',
+  date='2026-12-05', shown='5 Dec 2026', mins=6,
+  title='Invoicing as a Consultant: Retainers, Milestones and the Period',
+  seo_title='Consultant Invoice: Billing a Retainer, Milestones and Expenses',
+  seo='A consultant invoice usually bills time over a period, which is why the retainer is where most of them go wrong. What each billing model needs on the invoice, and how to handle expenses.',
+  kw=['consultant invoice', 'retainer invoice', 'consulting invoice template', 'how to invoice a retainer', 'milestone billing'],
+  lede='A retainer is not a deposit, and a day rate is not a price. Both of those get discovered the hard way — on the invoice where nobody wrote down what the period covered.',
+  excerpt='A retainer is not a deposit, and a day rate is not a price. Both get discovered the hard way — on the invoice where nobody wrote down what the period covered.',
+  alt='A clock beside an invoice billed for a period of time',
+  body='''
+<p>Consulting invoices go wrong in a different place from product invoices. There is rarely a
+quantity anyone can count, the work is hard to describe in a line, and the thing being sold is
+sometimes availability rather than hours. All of that has to survive being read by a finance team
+that was not in the meetings.</p>
+
+<h2>Three ways to bill, and what each invoice must say</h2>
+<table>
+<caption>Each model needs a different sentence on the invoice</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">The invoice must state</th><th scope="col">Where it breaks</th></tr></thead>
+<tbody>
+<tr><td><b>Time and materials</b></td><td>The period, the hours or days, the rate, and who did them</td><td>Hours nobody agreed to in advance</td></tr>
+<tr><td><b>Retainer</b></td><td>The period covered, what is included, and what happens to unused time</td><td>“Retainer” used to mean “deposit”, or the opposite</td></tr>
+<tr><td><b>Milestone</b></td><td>Which milestone, what was delivered, what triggered it</td><td>Delivery defined by a date rather than a thing</td></tr>
+</tbody>
+</table>
+
+<h2>The retainer is the one that goes wrong</h2>
+<p>“Retainer” is used for two different arrangements, and the invoice is where the difference is
+discovered:</p>
+<ul>
+<li><b>A fee for availability</b> — you keep capacity free, and the client can use it or not. Two
+hours used or twenty, the fee is the same.</li>
+<li><b>A prepayment against hours</b> — money up front, drawn down at a rate, and reconciled
+against what was actually used.</li>
+</ul>
+<p>Pick one and put the words on the invoice: <i>retainer for November, availability of 2 days per
+week</i>, or <i>retainer against hours — 6 of 10 hours used in November</i>. If unused time carries
+over, say so. If it expires, say that too, on the invoice rather than only in the engagement
+letter nobody reopens.</p>
+<p>And a retainer is not a deposit. A deposit is part payment of a total that already exists; a
+retainer is a fee for a period you are holding open. Confusing the two is how a client concludes
+they have already paid for work that has not started.</p>
+
+<h2>State the period, or the invoice is arguable</h2>
+<p><i>Consulting services</i> is not an invoice line, it is a category. <i>Consulting, November,
+16 hours at 95</i> is one. The period gives the invoice edges: it tells the client what they are
+paying for and it tells you what you cannot bill again.</p>
+<p>For the first and last month of an engagement, pro-rate out loud rather than quietly:
+<i>retainer, part month — 6 November to 30 November, pro-rated</i>.</p>
+
+<h2>Day rates need a unit</h2>
+<p>What is a day? Eight hours, or seven, or “until it is done”? If the invoice says <i>3 days at
+600</i>, the only reasonable question is whether it was three days — and a client who thinks a day
+means eight hours will count. State the unit and the increments: <i>day rate 600, charged in half
+days, travel time charged at half rate</i>. It is the least glamorous sentence on the invoice and
+the one that ends the most arguments.</p>
+
+<h2>Milestones: invoice against delivery, not against a date</h2>
+<p><i>On delivery of the report</i> is enforceable by both sides. <i>On 15 November</i> is a date
+that arrives whether or not the report does, and then someone has to be blamed.</p>
+<p>Decide in advance whether delivery means sent or accepted. If a client has 10 working days to
+review, the invoice should say the milestone is complete on delivery and note the review window,
+otherwise “we haven’t accepted it yet” becomes the reason you are paid in February.</p>
+
+<h2>Expenses, which are 90% of the arguments</h2>
+<ul>
+<li><b>Agree the policy before the first invoice</b>, not the first receipt: pre-approved only, or
+anything reasonable under a stated cap.</li>
+<li><b>List them as their own block</b> on the invoice rather than folded into a fee. Attach the
+schedule or the receipts.</li>
+<li><b>Say whether you add an admin charge</b> — 10% handling is a legitimate choice and looks like
+unexplained padding when it is not stated.</li>
+<li><b>Recharge named things</b>: travel, accommodation, software licences, printing. The named ones
+get paid without comment; the aggregated ones get queried.</li>
+</ul>
+
+<h2>If they need a purchase order</h2>
+<p>Larger clients cannot pay an invoice without a reference, and their system will not tell you
+that — it will simply not pay. Ask before you send the first invoice, and put their PO number on it
+next to yours. There is more on that in
+<a href="blog-payment-terms-explained.html">payment terms that get paid</a>.</p>
+
+<h2>And keep a record of the hours</h2>
+<p>Time and materials work lives or dies on the timesheet behind it. You do not have to send the
+timesheet, but you should be able to produce it a year later — the invoice number is the record the
+client keeps, and <a href="blog-invoice-number.html">the number is what they will quote back to
+you</a> when they ask.</p>
+
+<p class="caveat">How retainers and deposits are treated for tax, whether interest and
+administrative charges are lawful, and what a valid invoice must contain all differ by country.
+This is about presenting the work clearly, not tax or legal advice.</p>'''),
+ dict(
+  slug='late-fees', cover='late-fees', topic='Money',
+  date='2026-12-05', shown='5 Dec 2026', mins=6,
+  title='Late Fees and Late Payment Interest: Can You Actually Charge Them?',
+  seo_title='Late Payment Interest: What You Can Charge and What Actually Works',
+  seo='A late fee you never mentioned cannot be added afterwards. How to state interest before you invoice, why it is rarely collected, and what actually gets a client to pay.',
+  kw=['late payment fee', 'charge interest on late invoices', 'late fee invoice wording', 'statutory interest late payment', 'overdue invoice interest'],
+  lede='Two questions get muddled here: what you are allowed to charge, and what you will ever collect. The first is a drafting problem. The second is a relationship problem, and it is the one that decides whether you get paid.',
+  excerpt='Two questions get muddled here: what you are allowed to charge, and what you will ever collect. The first is a drafting problem. The second is a relationship problem.',
+  alt='An hourglass beside an invoice whose total has grown a late fee',
+  body='''
+<p>Every freelancer eventually asks whether they can bill interest on an invoice nobody paid. The
+honest answer has two halves, and they are not the ones people want: <b>yes, if you wrote it down
+first</b>, and <b>it will rarely be the thing that gets you paid</b>.</p>
+
+<h2>The rule that decides everything</h2>
+<p>A charge that was not in the terms the client agreed to cannot be added to the invoice afterwards.
+You cannot decide on day 45 that the amount is now 8% larger. So the decision is not “should I
+charge this on this invoice” — it is “what is my policy, stated in advance, on every invoice I
+send”.</p>
+<p>That is a five-minute job done once, and a permanent argument avoided.</p>
+
+<h2>What you can usually charge — check your own country</h2>
+<p>Three different things sit under the same heading, and they are not alternatives:</p>
+<ul>
+<li><b>Statutory interest.</b> Some jurisdictions give a business a default right to interest on
+late commercial payments even when nothing was agreed. Where that exists, it often also entitles
+you to a fixed recovery sum. It does not apply everywhere, and it often does not apply to consumers.</li>
+<li><b>Contractual interest.</b> A rate you set in your terms. This is the one you control, and it
+usually replaces the statutory rate rather than adding to it.</li>
+<li><b>A fixed late fee or admin charge</b> — a flat amount for chasing. Simple to administer, and
+harder to justify as anything other than a deterrent.</li>
+</ul>
+
+<h2>How to write it</h2>
+<p>A rate, a start point, and a basis — in one sentence:</p>
+<blockquote><p>Overdue amounts carry interest at 2% per month from the day after the due date, calculated daily
+and applied monthly.</p></blockquote>
+<p>Then a second sentence that matters more than the first: <i>interest does not affect the amount
+due or the date it was due.</i> Without it, someone will eventually argue that raising interest
+means the clock restarted, or that the invoice is disputed.</p>
+<p>If you invoice consumers, be careful: in many countries a late fee against a consumer needs to be
+explicitly agreed, and can be challenged as unfair. A flat fee is more likely to survive scrutiny
+than a punitive rate.</p>
+
+<h2>Why it rarely gets collected</h2>
+<p>The arithmetic is against you. On a 900 invoice, two months at 2% is 36 — smaller than the time
+it takes to argue about it, and smaller than the goodwill you might lose by opening with a charge.
+Enforcement costs more than the interest unless the sum is large.</p>
+<p>So treat interest as <b>a lever and a deterrent</b>, mentioned early rather than applied as
+revenge: <i>the invoice went overdue on the 19th, so interest starts accruing from the 20th at the
+rate on the invoice</i> is a factual sentence that produces a payment. It is a threat of a
+reduction in civility, not a revenue line.</p>
+
+<h2>What actually works, in order</h2>
+<ol>
+<li><b>A stated due date</b>, computed and printed, not “net 30”. Details in
+<a href="blog-payment-terms-explained.html">payment terms that get paid</a>.</li>
+<li><b>A reminder two days before the due date.</b> Not after — before. It is the single highest
+value message in the whole process, and it is friendly.</li>
+<li><b>A phone call on day three</b>, not an email. Email is easy to postpone; a conversation is not.</li>
+<li><b>Pausing the next piece of work</b> on that client until the account is clear. Stated in
+advance, this is policy; invented on the day, it is a snub.</li>
+<li><b>A deposit for next time.</b> The most effective late fee is a payment before the work, and it
+never needs to be collected.</li>
+</ol>
+<p>The full sequence, with the wording, is in
+<a href="blog-chasing-late-payments.html">chasing a late payment without burning the client</a>.</p>
+
+<h2>If you do decide to charge it</h2>
+<p>Show the working. A line reading <i>late payment interest, 42 days at 2% per month on 900</i> is
+checkable and hard to argue with. A line reading <i>late fee 100</i> is the start of a different
+conversation — one about whether you are annoyed with them.</p>
+<p>Issue it as a separate line on the next invoice, or as its own invoice referencing the overdue one.
+Do not silently net it off a payment you receive, and never apply it without having told the client,
+twice, that it was accruing.</p>
+
+<h2>The paragraph to add to your terms</h2>
+<p>Something shaped like this, adjusted to your jurisdiction:</p>
+<blockquote><p>Payment is due on the date shown on the invoice. Amounts outstanding after that date may carry
+interest at [rate] per month from the day after the due date. Interest is charged without prejudice
+to the original amount and date due. Where a fixed sum is permitted in addition to interest, that
+sum may also be charged.</p></blockquote>
+<p>Have someone local check the wording once. Then stop thinking about it, because the value is in
+having it there, not in using it.</p>
+
+<p class="caveat">Whether you may charge interest at all, at what rate, and whether the same rules
+apply to business and consumer customers varies widely by country, and in some places the right is
+statutory rather than contractual. This is how to write a policy clearly — not legal advice.</p>'''),
+ dict(
+  slug='invoice-template-excel', cover='invoice-template-excel', topic='Tools',
+  date='2026-12-05', shown='5 Dec 2026', mins=6,
+  title='The Excel Invoice Template Problem (and How to Make One Behave)',
+  seo_title='Excel Invoice Template: Why Spreadsheets Break and How to Fix Yours',
+  seo='A spreadsheet adds up your totals, which is why it beats a document — and then breaks on printing, stray cell edits and a number that gets overwritten. How to make an Excel invoice behave.',
+  kw=['excel invoice template', 'invoice template excel', 'google sheets invoice template', 'free invoice template spreadsheet'],
+  lede='A spreadsheet is the right free tool if you want the sums done for you, and the wrong tool for a record. Most of the pain comes from asking one file to be both.',
+  excerpt='A spreadsheet is the right free tool if you want the sums done for you, and the wrong tool for a record. Most of the pain comes from asking one file to be both.',
+  alt='A spreadsheet grid whose last row spills past the printed page edge',
+  body='''
+<p>If a document template fails on arithmetic, a spreadsheet fails on everything else. That is a
+fair trade in some situations and a bad one in others, and knowing which you are in is most of the
+work. <a href="blog-invoice-template-google-docs.html">The Docs template</a> has exactly the
+opposite failure profile: clean to print, and no sums at all.</p>
+
+<h2>Where a spreadsheet genuinely wins</h2>
+<ul>
+<li><b>The totals calculate.</b> Change a line and the subtotal, tax and total follow. This is the
+thing a document cannot do, and it is not a small thing.</li>
+<li><b>One number changes everything.</b> A currency rate in a single cell, a tax rate, a discount —
+set once, applied everywhere.</li>
+<li><b>A log sheet and an invoice sheet in one file</b>, which is the closest a spreadsheet gets to
+being a records system.</li>
+<li><b>It is already installed</b>, and if it is Google Sheets it is also on your phone and free.</li>
+</ul>
+
+<h2>Where it breaks: printing</h2>
+<p>The spreadsheet does not know where the paper ends. Everything about invoice printing is
+persuading it.</p>
+<ul>
+<li><b>Set the print area</b> (Page Layout → Print Area), or you will print forty empty rows.</li>
+<li><b>Repeat the header rows</b> with Print Titles, so page 2 gets column headings rather than a
+naked grid.</li>
+<li><b>Fit to one page wide</b>, not one page total — otherwise a long invoice shrinks to
+illegibility rather than running to page 2.</li>
+<li><b>Turn gridlines off</b> for printing. Nobody wants a ruled invoice.</li>
+<li><b>Set row heights before exporting</b>, not after. A row that looks fine on screen crops at the
+bottom on paper.</li>
+</ul>
+<p>The classic failure is the one that survives all five fixes: fifteen line items, and the
+totals block lands alone on page two. The only real remedy is fewer lines per invoice, or a tool
+that paginates for you.</p>
+
+<h2>Where it breaks: it is a record as well as a form</h2>
+<p>This is the deeper problem. The same file is the blank invoice and the history of every invoice,
+and those two jobs pull against each other.</p>
+<ul>
+<li><b>The number is a cell.</b> Someone drag-fills it, or copies last month’s sheet and forgets to
+change it, and now two invoices share a number. The discipline that fixes this is in
+<a href="blog-invoice-number.html">the invoice number is a record, not a detail</a>.</li>
+<li><b>Editing for next month overwrites this month.</b> Unless you “save as” every time — which is
+its own slow-motion version of the same mistake.</li>
+<li><b>A sent file is editable.</b> If the client has the .xlsx, they have a mutable invoice. Send
+the PDF and keep the sheet.</li>
+</ul>
+
+<h2>Where it breaks: a stray keystroke in a formula</h2>
+<p>One of the most common causes of a wrong invoice is not arithmetic — it is a totals cell that
+became a number somebody typed over. Two protections, both under a minute:</p>
+<ul>
+<li><b>Lock the formula cells</b> (Format Cells → Protection → Locked), then Review → Protect Sheet
+and leave only the input cells unlocked.</li>
+<li><b>Insert rows inside the range</b>, never below it. A SUM that covers rows 10–24 silently stops
+counting a row added at 25.</li>
+</ul>
+
+<h2>Where it breaks: rounding</h2>
+<p>Tax calculated per line and then added does not always equal tax calculated on the total. The
+difference is a penny, and a penny is enough to make a client’s bookkeeper reopen the file. Decide
+which method you use, wrap it in <code>ROUND()</code> so it is deliberate rather than accidental,
+and state on the invoice that tax is calculated per line if it is.</p>
+
+<h2>If you are going to use one, set it up like this</h2>
+<ol>
+<li><b>Two sheets:</b> <i>Invoice</i> for the printable page, <i>Log</i> for the record — number,
+date, client, total, paid.</li>
+<li><b>Number from the log</b>, so it cannot repeat: the invoice number cell reads
+<code>=MAX(Log!A:A)+1</code>.</li>
+<li><b>Print area set, header rows repeated, gridlines off, fit to one page wide.</b></li>
+<li><b>Formula cells locked, input cells not.</b></li>
+<li><b>One file per year</b>, saved as a copy per invoice, named with the invoice number.</li>
+<li><b>Export to PDF and send that.</b> The sheet stays the working copy.</li>
+</ol>
+
+<h2>When to stop using it</h2>
+<p>The overhead is fine at one or two clients a month. It stops being fine when you need the same
+job invoiced twice — a deposit and a balance, or an invoice and a credit note — because that is
+when hand-made copies start to disagree with each other, and when nobody can reconstruct the file
+six months later. If that is where you are, this is the point at which
+<a href="blog-no-signup-no-watermark-invoice.html">a five-minute test of any free tool</a> is
+worth more than another hour in a spreadsheet.</p>
+
+<p class="caveat">Tax rounding rules, what a valid invoice must contain, and whether a
+spreadsheet export satisfies a given authority all vary. This is about making a template behave, not
+tax advice.</p>'''),
+ dict(
   slug='invoice-for-tradespeople', cover='invoice-for-tradespeople', topic='Basics',
   date='2026-12-05', shown='5 Dec 2026', mins=6,
   title='Invoicing for Tradespeople: Materials, Labour and the Job Number',
@@ -1807,7 +2084,7 @@ html += f'''<main id="main">
   <h1>Writing</h1>
   <p class="lede">Notes on invoicing, record-keeping and small software that does not want your
   data. No newsletter, no email capture, no tracking pixels — a page you can read.</p>
-  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Twenty-one posts, no account, nothing
+  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Twenty-four posts, no account, nothing
   to unsubscribe from.</span></p>
  </header>
 

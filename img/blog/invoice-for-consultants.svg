@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="A clock beside an invoice billed for a period of time">
+<defs><pattern id="d" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#163300" opacity=".07"/></pattern></defs>
+<rect width="1280" height="720" fill="#eef2e9"/><rect width="1280" height="720" fill="url(#d)"/>
+<!-- the clock: a retainer buys a period, a day rate buys time -->
+<g><circle cx="330" cy="360" r="150" fill="#fff" stroke="#163300" stroke-width="9"/>
+<circle cx="330" cy="360" r="112" fill="none" stroke="#163300" stroke-width="4" opacity=".18"/>
+<path d="M 330 360 L 330 274" stroke="#163300" stroke-width="12" stroke-linecap="round"/>
+<path d="M 330 360 L 398 402" stroke="#163300" stroke-width="12" stroke-linecap="round"/>
+<circle cx="330" cy="360" r="13" fill="#163300"/>
+<g fill="#163300" opacity=".45">
+<rect x="325" y="228" width="10" height="18" rx="5"/><rect x="325" y="474" width="10" height="18" rx="5"/>
+<rect x="198" y="355" width="18" height="10" rx="5"/><rect x="444" y="355" width="18" height="10" rx="5"/>
+</g></g>
+<!-- the invoice: a period, a basis, and a total -->
+<g><rect x="620" y="176" width="400" height="368" rx="20" fill="#fff" stroke="#163300" stroke-width="8"/>
+<rect x="620" y="176" width="400" height="58" rx="20" fill="#163300"/>
+<rect x="620" y="212" width="400" height="22" fill="#163300"/>
+<rect x="656" y="194" width="132" height="14" rx="7" fill="#eef2e9" opacity=".85"/>
+<rect x="656" y="264" width="180" height="12" rx="6" fill="#163300" opacity=".5"/>
+<rect x="656" y="296" width="300" height="10" rx="5" fill="#163300" opacity=".18"/>
+<rect x="656" y="318" width="240" height="10" rx="5" fill="#163300" opacity=".18"/>
+<rect x="656" y="356" width="124" height="10" rx="5" fill="#163300" opacity=".3"/>
+<rect x="656" y="382" width="300" height="10" rx="5" fill="#163300" opacity=".18"/>
+<rect x="656" y="414" width="90" height="10" rx="5" fill="#163300" opacity=".3"/>
+<rect x="656" y="454" width="300" height="4" rx="2" fill="#163300" opacity=".14"/>
+<rect x="656" y="480" width="170" height="18" rx="9" fill="#163300" opacity=".75"/></g>
+<path d="M 512 360 l 62 0 M 558 344 l 16 16 l -16 16" fill="none" stroke="#163300" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+</svg>
