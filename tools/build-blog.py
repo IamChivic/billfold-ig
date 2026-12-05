@@ -81,8 +81,269 @@ def social(title, desc, url, image, alt, kind='article', extra=''):
 # ----------------------------------------------------------------------------- posts
 POSTS = [
  dict(
+  slug='invoice-template-google-docs', cover='invoice-template-google-docs', topic='Tools',
+  date='2026-12-29', shown='29 Dec 2026', mins=7,
+  title='The Google Docs Invoice Template, and Where It Breaks',
+  seo_title='Google Docs Invoice Template: Where It Works and Where It Breaks',
+  seo='A Google Docs invoice template is free, familiar and better than its reputation. It fails in three places that are not the layout: the arithmetic is yours, the file stays editable, and the page break.',
+  kw=['google docs invoice template', 'invoice template google docs', 'invoice in google docs', 'free invoice template', 'how to make an invoice in google docs'],
+  lede='The complaints about a Docs template are usually about how it looks. That is the one thing that is fine. The costs are the sums you type by hand, the file that never stops being editable, and the page break that arrives unannounced.',
+  excerpt='The complaints about a Docs invoice template are usually about how it looks — which is the one thing that is fine. The costs are elsewhere.',
+  alt='A document window whose table breaks across the page edge, one row spilling onto the next page',
+  body='''
+<p>Search for a free invoice template and Google Docs is the first honest answer. It is free, it
+is already open in another tab, and the result looks like a document rather than a form. For a lot
+of jobs that is the whole requirement met.</p>
+<p>The complaints about it are usually about how it looks. That is the one thing that is fine. The
+costs are in three other places, and they only show up once an invoice is long, or late, or
+argued about.</p>
+
+<h2>Where a Docs template is genuinely fine</h2>
+<p>One client, one page, four lines, someone who wants a PDF and pays within a week. You will
+spend less time in Docs than you would creating an account anywhere else. If that describes your
+invoicing, keep it — nothing below bites hard enough to be worth changing a habit.</p>
+
+<h2>Failure one: the arithmetic is yours</h2>
+<p>Docs will not add up a column. There is no formula field of the kind Word has had for decades,
+so the subtotal, the tax and the total are figures you typed. Each is a chance to disagree with
+the lines above it, and a total that does not match its own lines is the fastest way to get an
+invoice returned — worse for your cash flow than one that arrives a day late.</p>
+<p>The usual patch is a spreadsheet for the sums and a document for the look. That is honest, but
+it doubles the work and leaves you keeping two files in step.</p>
+
+<h2>Failure two: the file never stops being editable</h2>
+<p>A Doc is not a fixed artefact. Anyone with edit access can change a number after you have sent
+it, and a shared link points at whatever the document says <i>now</i> — so a client who filed your
+invoice in March has filed something that can change in April. An invoice is a record; a record
+that can be edited by the other party is not one.</p>
+<p>The fix is to send a PDF and keep the Doc as a working copy. That means your sent invoice and
+your working file are two different things, which is worth being deliberate about rather than
+discovering later.</p>
+
+<h2>Failure three: the page break</h2>
+<p>Credit where it is due: Docs has improved here. You can pin a table’s header row so it repeats
+on every page the table spans (<i>Format → Table → Table properties → Pin header row(s)</i>), and
+you can stop a single row splitting across the break. Both arrived in December 2021, so any guide
+telling you a Docs table cannot repeat its header is out of date.</p>
+<p>The problem that remains is the one nobody sets up on purpose. A five-line invoice is one page
+and looks great; a fifteen-line invoice spills, and the spill lands wherever it lands — a single
+row marooned at the top of page two, or the total alone on a page nobody turns over. Pinning and
+no-split give you control of the rows, but you are still the one adjusting the last few rows by
+hand every time the job gets longer.</p>
+
+<h2>The fourth thing, which surprises people: the print header</h2>
+<p>Print a Doc through the browser and Chrome adds the document title, the date and the URL across
+the top and bottom of the page — unless you turn headers and footers off in the print dialog every
+single time. Yes, your client gets to see the address of a document that is usually not shared
+with them. There is more on that in
+<a href="blog-print-to-pdf.html">what happens when you press Download PDF</a>, where the same
+setting decides whether the address ends up on the invoice.</p>
+
+<h2>The invoice number still has to come from somewhere</h2>
+<p>A template cannot increment anything. Each invoice is a copy, and the number is a piece of
+text you retype — so it drifts, repeats, or gets skipped during a busy week, and nothing warns
+you. That matters more than it looks: a sequence with holes in it is the first thing an accountant
+asks about. <a href="blog-invoice-number.html">The invoice number is a record, not a detail</a>
+explains why, and what a clean series looks like.</p>
+
+<h2>If you are going to use one anyway, make it behave</h2>
+<ul>
+<li><b>Set the page size and margins first</b>, before you write anything. A4 or Letter, and enough
+margin that a home printer will not clip the edge.</li>
+<li><b>Turn off the browser’s headers and footers</b> in the print dialog — or use <i>File →
+Download → PDF</i>, which never adds them.</li>
+<li><b>Pin the header row</b> and uncheck <i>Allow row to overflow across pages</i> on the line
+items.</li>
+<li><b>Write the due date, not the term.</b> “Payment due 29 December 2026” survives being
+forwarded; “Net 30” makes the reader count from a date they have to go and find.</li>
+<li><b>Write the number on it before you copy the file</b>, not after.</li>
+<li><b>Keep a log of numbers somewhere else</b> — a sheet, a text file, anything that outlives
+the document.</li>
+</ul>
+
+<h2>What a template cannot do, however well you set it up</h2>
+<p>A template is a document. A generator is a document <i>maker</i>: it recalculates when a line
+changes, paginates itself, repeats the running header on every page, and exports a fixed PDF that
+is nobody’s working copy. The trade is that a generator is still just a form — it will not keep
+your records for you, and it will not chase anyone. That part was always yours.</p>'''),
+ dict(
+  slug='invoice-for-photographers', cover='invoice-for-photographers', topic='Basics',
+  date='2026-12-22', shown='22 Dec 2026', mins=6,
+  title='Invoicing for Photographers: Booking Fees, Licences and the Balance',
+  seo_title='Photography Invoice: Booking Fee vs Deposit, the Licence Line, the Balance',
+  seo='What belongs on a photography invoice: booking fee versus deposit, the licence line most photographers leave in the contract, costs that are not your fee, and what to do when a shoot is cancelled.',
+  kw=['photography invoice', 'photographer invoice template', 'photography deposit invoice', 'invoice for photoshoot', 'photography licence fee invoice'],
+  lede='A photography invoice is two documents wearing one hat: payment for your time, and a licence for the pictures. Keeping them apart is what prevents the argument that arrives six months later.',
+  excerpt='A photography invoice is two documents wearing one hat: payment for your time, and a licence for the pictures. Keeping them apart prevents the argument that arrives six months later.',
+  alt='A camera beside an invoice carrying a licence for the photographs',
+  body='''
+<p>Most photography pricing arguments are not about money. They are about what the money bought.
+One number covers the day, the editing, the travel and a set of usage rights, and nobody wrote
+down where one ends and the next begins. The invoice is the last document in that chain, and often
+the only one the client’s finance team will ever look at.</p>
+
+<h2>Booking fee and deposit are not the same word</h2>
+<p>They get used interchangeably, which is why cancellation conversations go badly.</p>
+<ul>
+<li>A <b>booking fee</b> is money for holding the date. It is earned the moment you turn other work
+away for that day, and it is normally non-refundable. It is not a payment towards anything.</li>
+<li>A <b>deposit</b> is part payment of the total. It reduces what is left to pay and must be
+referenced on the final invoice so nobody bills the same money twice.</li>
+</ul>
+<table>
+<caption>Two ways to take money up front</caption>
+<thead><tr><th scope="col"></th><th scope="col">Booking fee</th><th scope="col">Deposit</th></tr></thead>
+<tbody>
+<tr><td><b>What it pays for</b></td><td>Holding the date</td><td>A share of the final total</td></tr>
+<tr><td><b>Refundable</b></td><td>Normally not, if the date was held</td><td>Per your terms, often partly</td></tr>
+<tr><td><b>Reduces the balance</b></td><td>Only if you decide it does</td><td>Always</td></tr>
+<tr><td><b>On the final invoice</b></td><td>Shown as a credit if it counts</td><td>Shown as “less deposit received”</td></tr>
+</tbody>
+</table>
+<p>Whichever you choose, put the words on the invoice itself. A client who has read “booking fee” on
+the document knows why it is not returned when they cancel; one who has only ever heard it in a
+phone call will ask for it back.</p>
+
+<h2>The licence line most photographers leave in the contract</h2>
+<p>You are selling two things: your time, and permission to use the results. The permission is
+usually buried in the contract, and the contract is usually not what the client’s accounts payable
+team has on file when they authorise the payment.</p>
+<p>Restating the essentials on the invoice costs one line and settles a lot: <i>licence — social
+media and website use, 2 years, UK, non-exclusive, credit required</i>. Not the whole grant, just
+enough that the invoice file is self-contained. If the client later asks why an agency is using the
+images, the invoice is the document that answers it.</p>
+
+<h2>Costs that are not your fee</h2>
+<p>Give the pass-through costs their own lines instead of baking them into a day rate:</p>
+<ul>
+<li><b>Travel</b> — state the rate, not just a figure. “Mileage, 180 miles at 45p” is checkable;
+“travel 81” invites a question.</li>
+<li><b>Second shooter or assistant</b> — their day rate, separate from yours.</li>
+<li><b>Equipment hire</b> — lighting, a second body, a lens you had to rent.</li>
+<li><b>Prints, albums and retouching</b> — priced per unit or per image, so a change in quantity is
+a visible change on the invoice rather than a negotiation.</li>
+</ul>
+<p>Separate lines are also easier to defend. A client who queries a 400 hire charge is not
+simultaneously querying your day rate.</p>
+
+<h2>A two-invoice wedding, in order</h2>
+<p>Total 2,400, with a 400 booking fee on signing and the balance due 14 days after delivery.</p>
+<ol>
+<li><b>Invoice 0001</b> — booking fee, 400, due on receipt. It is not a deposit, so the invoice says
+“booking fee, non-refundable, credited against the final balance”.</li>
+<li><b>Receipt</b> for the 400, dated the day it arrived, referencing invoice 0001.</li>
+<li><b>Invoice 0002</b> — 2,000, on delivery of the gallery, with the line “less booking fee of 400
+received 3 March against invoice 0001”. That sentence is what stops the client thinking they have
+been billed 2,400 twice.</li>
+<li><b>Receipt</b> for the 2,000.</li>
+</ol>
+<p>If the couple cancels after signing, this chain is your argument: a non-refundable booking fee
+against a date you held, and nothing else invoiced because nothing else was delivered. If you
+cancel, the same chain tells you exactly what to refund. Either way, a credit note is the correct
+way to unwind an invoice that has already gone out — never an edited copy. There is more on that
+in <a href="blog-invoice-document-types.html">the documents in order</a>.</p>
+
+<h2>What belongs on a photography invoice specifically</h2>
+<ul>
+<li>The <b>shoot date</b> and location, separate from the invoice date. Clients query invoices with
+the job date on them far less often.</li>
+<li>The <b>number of delivered images</b>, if that was what you promised. “Full gallery” is not a
+deliverable; 320 edited images is.</li>
+<li>A <b>licence summary</b>, as above.</li>
+<li>The <b>job or shoot reference</b> they gave you, if any — the same string they will search for.</li>
+</ul>
+
+<p class="caveat">Usage rights, consumer cancellation periods and what counts as a valid tax
+invoice all vary by country, and consumer bookings are often treated differently from commercial
+ones. This is how the paperwork fits together, not legal advice — check your own jurisdiction
+before relying on a booking fee being non-refundable.</p>'''),
+ dict(
+  slug='payment-terms-explained', cover='payment-terms-explained', topic='Money',
+  date='2026-12-15', shown='15 Dec 2026', mins=6,
+  title='Payment Terms That Get Paid: Net 7, Net 30 and Due on Receipt',
+  seo_title='Net 30 Meaning and Payment Terms: What to Write on an Invoice',
+  seo='What net 30, net 14 and due on receipt actually mean, which terms suit which client, why a stated due date beats a term, and how to handle a client whose process runs on 60 days.',
+  kw=['payment terms', 'net 30 meaning', 'net 14 net 7', 'due on receipt', 'invoice payment terms examples', 'net 30 end of month'],
+  lede='“Net 30” means 30 days from the invoice date — not from when they opened the email, and not the end of the month. That single ambiguity delays more invoices than any other line on the page.',
+  excerpt='“Net 30” means 30 days from the invoice date — not from when they opened the email, and not the end of the month. That single ambiguity delays more invoices than any other.',
+  alt='A calendar with one day marked, beside an invoice showing a due date',
+  body='''
+<p>Payment terms are the least interesting line on an invoice and the one that decides when the
+money arrives. Most people copy whatever they saw on someone else’s invoice, which is how a
+three-day job ends up financed for thirty days.</p>
+
+<h2>What the terms actually mean</h2>
+<table>
+<caption>The common terms, and who they suit</caption>
+<thead><tr><th scope="col">Term</th><th scope="col">Means</th><th scope="col">Fits</th></tr></thead>
+<tbody>
+<tr><td><b>Due on receipt</b></td><td>Now. Not after they get round to it</td><td>New clients, small jobs, one-offs</td></tr>
+<tr><td><b>Net 7</b></td><td>7 days from the invoice date</td><td>Ongoing small work</td></tr>
+<tr><td><b>Net 14</b></td><td>14 days from the invoice date</td><td>Most freelance work — the quiet sweet spot</td></tr>
+<tr><td><b>Net 30</b></td><td>30 days from the invoice date</td><td>Larger companies with a monthly payment run</td></tr>
+<tr><td><b>Net 30 EOM</b></td><td>30 days from the end of the invoice month</td><td>Nobody. It can quietly mean 55 days</td></tr>
+<tr><td><b>2/10 net 30</b></td><td>2% off if paid in 10 days, otherwise 30</td><td>Clients with slow finance teams you want to nudge</td></tr>
+</tbody>
+</table>
+<p>Everything is counted from the <b>invoice date</b>, which is why a date on the document matters
+more than the term next to it.</p>
+
+<h2>Write the date, not just the term</h2>
+<p>“Net 30” asks the reader to find a date and do arithmetic. “Payment due 29 December 2026 (30
+days from invoice date)” asks them to read. The second gets paid sooner, and it removes the
+handful of days that vanish when someone opens the email on a Thursday and counts from there.</p>
+<p>It also wins arguments. An invoice with a stated date and an unsent reminder is a much easier
+conversation than one where both sides are counting differently from the same string.</p>
+
+<h2>Pick terms you can survive, not terms that impress</h2>
+<p>A 30-day term on a 3-day job is a 30-day interest-free loan, and you are the lender. The question
+is not what sounds professional; it is how long you can wait without borrowing, and how much work
+is in flight at once.</p>
+<p>Two rules that behave well in practice: shorter than you think (7 or 14 days is not
+unprofessional, it is common), and the same terms on every invoice to the same client so nobody has
+to think about it.</p>
+
+<h2>Deposits and milestones are terms too</h2>
+<p>A deposit is a term that happens before the work, and it needs the same precision. State what
+triggers each invoice rather than when: “50% on acceptance, 50% on delivery of the first draft” is
+checkable, “50/50” is an argument waiting for a date.</p>
+<p>How to write the deposit invoices themselves — and why the final one must credit the deposit
+out loud — is in <a href="blog-invoice-document-types.html">the documents in order</a>.</p>
+
+<h2>When their process overrides yours</h2>
+<p>Larger clients will not change their payment run for you. Ask the question before you send the
+first invoice — <i>when do you pay, and what do you need on the invoice to authorise it?</i> —
+because the answers are usually a purchase order reference and a date, and both are much cheaper to
+obtain now than four weeks from now.</p>
+<p>If someone needs 60 days, that is a price decision, not a paperwork one: either the work is worth
+the wait, or the rate should reflect it. Paying interest on your own overheads while a client sits
+on an invoice is a real cost, even though it never appears as a line.</p>
+
+<h2>Late fees: state them, don’t count on them</h2>
+<p>You cannot add a late fee to an invoice whose terms never mentioned one. Put it in the terms
+block before you invoice, not afterwards, and know what it is for: it is a lever in the
+conversation, and it is rarely collected in full.</p>
+<p>The thing that actually gets money moving is a reminder sequence with dates attached, which has
+its own playbook in <a href="blog-chasing-late-payments.html">chasing a late payment without
+burning the client</a>.</p>
+
+<h2>The five things in the terms block</h2>
+<ul>
+<li><b>A due date</b>, spelled out, with the term beside it.</li>
+<li><b>How to pay</b>, down to the reference to quote — an invoice paid into the wrong reference is
+an afternoon of reconciliation for both sides.</li>
+<li><b>What late costs</b>, if anything.</li>
+<li><b>The currency</b>, especially if the client is abroad.</li>
+<li><b>Who to contact, and how,</b> if something is wrong with the invoice. One line here prevents
+the worst outcome: a query they could not route, so they paid nothing and said nothing.</li>
+</ul>
+
+<p class="caveat">Statutory interest, the treatment of consumer versus business customers, and
+whether a given clause is enforceable all vary by country. This is how to write terms clearly, not
+legal advice on what you can charge.</p>'''),
+ dict(
   slug='invoice-document-types', cover='invoice-document-types', topic='Basics',
-  date='2026-12-11', shown='11 Dec 2026', mins=7,
+  date='2026-12-11', shown='11 Dec 2026', mins=10,
   title='Quote, Estimate, Proforma, Invoice, Receipt: The Documents in Order',
   seo_title='Quote vs Invoice vs Proforma vs Receipt: The Six Invoice Documents, In Order',
   seo='Six documents surround one payment: quote, estimate, proforma, invoice, receipt and credit note. What each one does, which of them asks for money, and the order that keeps the record clean.',
@@ -1256,7 +1517,7 @@ html += f'''<main id="main">
   <h1>Writing</h1>
   <p class="lede">Notes on invoicing, record-keeping and small software that does not want your
   data. No newsletter, no email capture, no tracking pixels — a page you can read.</p>
-  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Fifteen posts, no account, nothing
+  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Eighteen posts, no account, nothing
   to unsubscribe from.</span></p>
  </header>
 

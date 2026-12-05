@@ -1,6 +1,6 @@
 # Content plan
 
-Working backlog for the blog. Fifteen posts are live; the list below is what is worth writing
+Working backlog for the blog. Eighteen posts are live; the list below is what is worth writing
 next, ordered by what I would do first rather than by how good the idea sounds.
 
 None of this is measured. There are no keyword volumes in here — these are judgements about what
@@ -21,7 +21,7 @@ write three or four of these properly rather than the whole list thinly.
 
 | Status | Slug | Angle that makes it a real post |
 |---|---|---|
-| next | `invoice-for-photographers` | Booking fee vs deposit, a licence line, cancellation language, why the balance is a second invoice |
+| live | `invoice-for-photographers` | Booking fee vs deposit, a licence line, cancellation language, why the balance is a second invoice |
 | next | `invoice-for-tradespeople` | Materials and labour as separate lines, quote number reused as the job reference, the "not VAT registered" line |
 | — | `invoice-for-consultants` | Retainer vs project, milestone billing, pass-through expenses, day rates need a stated period |
 | — | `invoice-for-tutors` | Monthly recurring, prepaid lesson packs, a no-show line, the payer is often not the student |
@@ -32,7 +32,7 @@ write three or four of these properly rather than the whole list thinly.
 
 | Status | Slug | Why it pulls |
 |---|---|---|
-| next | `payment-terms-explained` | Net 7/14/30, due on receipt, deposits. Searched the week people start freelancing; links to the late-payments post |
+| live | `payment-terms-explained` | Net 7/14/30, due on receipt, deposits. Searched the week people start freelancing; links to the late-payments post |
 | next | `credit-notes` | The correction mechanism nobody explains plainly; feeds the document-types post |
 | — | `late-fees` | "Can I actually charge this?" — sequel to `blog-chasing-late-payments.html` |
 | — | `international-invoices` | Currency, an exchange-rate line, tax when the client is abroad |
@@ -42,7 +42,7 @@ write three or four of these properly rather than the whole list thinly.
 
 | Status | Slug | Intent it catches |
 |---|---|---|
-| next | `invoice-template-google-docs` | Enormous. Honest answer: it works, then page breaks and no arithmetic do the damage |
+| live | `invoice-template-google-docs` | Enormous. Honest answer: it works, then page breaks and no arithmetic do the damage |
 | — | `invoice-template-excel` | Same shape, different audience: print area, totals that do not update, one row spilling to page 2 |
 | — | `invoice-in-canva` | Very high volume. Be fair: Canva makes it pretty, it does not add up your totals |
 | next | `no-signup-no-watermark-invoice` | Modifier page matching the product's promise point for point |
