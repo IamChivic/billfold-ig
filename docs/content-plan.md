@@ -1,6 +1,6 @@
 # Content plan
 
-Working backlog for the blog. Eighteen posts are live; the list below is what is worth writing
+Working backlog for the blog. Twenty-one posts are live; the list below is what is worth writing
 next, ordered by what I would do first rather than by how good the idea sounds.
 
 None of this is measured. There are no keyword volumes in here — these are judgements about what
@@ -22,8 +22,8 @@ write three or four of these properly rather than the whole list thinly.
 | Status | Slug | Angle that makes it a real post |
 |---|---|---|
 | live | `invoice-for-photographers` | Booking fee vs deposit, a licence line, cancellation language, why the balance is a second invoice |
-| next | `invoice-for-tradespeople` | Materials and labour as separate lines, quote number reused as the job reference, the "not VAT registered" line |
-| — | `invoice-for-consultants` | Retainer vs project, milestone billing, pass-through expenses, day rates need a stated period |
+| live | `invoice-for-tradespeople` | Materials and labour as separate lines, quote number reused as the job reference, the "not VAT registered" line |
+| next | `invoice-for-consultants` | Retainer vs project, milestone billing, pass-through expenses, day rates need a stated period |
 | — | `invoice-for-tutors` | Monthly recurring, prepaid lesson packs, a no-show line, the payer is often not the student |
 | — | `invoice-for-web-designers` | Deposits, third-party costs passed through, maintenance as its own recurring line |
 | — | `invoice-for-therapists` | Session date vs invoice date, minimum clinical detail, a receipt an insurer will accept |
@@ -33,8 +33,8 @@ write three or four of these properly rather than the whole list thinly.
 | Status | Slug | Why it pulls |
 |---|---|---|
 | live | `payment-terms-explained` | Net 7/14/30, due on receipt, deposits. Searched the week people start freelancing; links to the late-payments post |
-| next | `credit-notes` | The correction mechanism nobody explains plainly; feeds the document-types post |
-| — | `late-fees` | "Can I actually charge this?" — sequel to `blog-chasing-late-payments.html` |
+| live | `credit-notes` | The correction mechanism nobody explains plainly; feeds the document-types post |
+| next | `late-fees` | "Can I actually charge this?" — sequel to `blog-chasing-late-payments.html` |
 | — | `international-invoices` | Currency, an exchange-rate line, tax when the client is abroad |
 | — | `invoice-required-fields` | Biggest volume and the riskiest: a per-country comparison with a "check your own authority" caveat, never tax advice |
 
@@ -43,9 +43,9 @@ write three or four of these properly rather than the whole list thinly.
 | Status | Slug | Intent it catches |
 |---|---|---|
 | live | `invoice-template-google-docs` | Enormous. Honest answer: it works, then page breaks and no arithmetic do the damage |
-| — | `invoice-template-excel` | Same shape, different audience: print area, totals that do not update, one row spilling to page 2 |
+| next | `invoice-template-excel` | Same shape, different audience: print area, totals that do not update, one row spilling to page 2 |
 | — | `invoice-in-canva` | Very high volume. Be fair: Canva makes it pretty, it does not add up your totals |
-| next | `no-signup-no-watermark-invoice` | Modifier page matching the product's promise point for point |
+| live | `no-signup-no-watermark-invoice` | Modifier page matching the product's promise point for point |
 | — | `offline-invoice-app` | The real differentiator; almost no good competition |
 | — | `invoice-template-by-country` | Cheapest traffic in this niche, but each page needs genuinely correct local fields — four pages, not one |
 
@@ -56,7 +56,9 @@ drift the moment one is missed:
 
 1. Add the entry to `POSTS` in `tools/build-blog.py` (newest first). Needs `slug`, `cover`,
    `topic`, `date`, `shown`, `mins`, `title`, `seo` (unique), `kw`, `lede`, `excerpt`, `alt`,
-   `body`.
+   `body`. Each dict must close with `'''),` — the entries are a comma-separated list and a
+   missing comma is a `SyntaxError` at the next `dict(`, which is at least loud rather than
+   silent, but it has caught me three times now.
 2. Author `img/blog/<cover>.svg` — 1280×720, `#eef2e9` background, dot pattern, `#163300`
    strokes, ~1.5 KB, wordless like the others.
 3. `python3 tools/og-covers.py` to render every cover to a PNG, and commit the new PNG. The

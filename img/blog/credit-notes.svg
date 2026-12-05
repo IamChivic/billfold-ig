@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="An invoice with a second document carrying a minus sign, reducing the amount owed">
+<defs><pattern id="d" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#163300" opacity=".07"/></pattern></defs>
+<rect width="1280" height="720" fill="#eef2e9"/><rect width="1280" height="720" fill="url(#d)"/>
+<!-- the invoice that already went out -->
+<g><rect x="160" y="196" width="380" height="348" rx="20" fill="#fff" stroke="#163300" stroke-width="8"/>
+<rect x="160" y="196" width="380" height="58" rx="20" fill="#163300"/>
+<rect x="160" y="232" width="380" height="22" fill="#163300"/>
+<rect x="194" y="214" width="120" height="14" rx="7" fill="#eef2e9" opacity=".85"/>
+<rect x="194" y="288" width="280" height="12" rx="6" fill="#163300" opacity=".2"/>
+<rect x="194" y="320" width="210" height="12" rx="6" fill="#163300" opacity=".2"/>
+<rect x="194" y="352" width="244" height="12" rx="6" fill="#163300" opacity=".2"/>
+<rect x="194" y="418" width="280" height="4" rx="2" fill="#163300" opacity=".14"/>
+<rect x="194" y="446" width="150" height="18" rx="9" fill="#163300" opacity=".7"/></g>
+<!-- the credit note: same shape, less money -->
+<g><rect x="740" y="196" width="380" height="348" rx="20" fill="#fff" stroke="#163300" stroke-width="8" stroke-dasharray="0"/>
+<rect x="774" y="232" width="112" height="16" rx="8" fill="#163300" opacity=".55"/>
+<circle cx="930" cy="392" r="62" fill="#dff0c0" stroke="#163300" stroke-width="8"/>
+<rect x="898" y="384" width="64" height="16" rx="8" fill="#163300"/>
+<rect x="774" y="282" width="280" height="12" rx="6" fill="#163300" opacity=".2"/>
+<rect x="774" y="314" width="196" height="12" rx="6" fill="#163300" opacity=".2"/>
+<rect x="774" y="486" width="150" height="12" rx="6" fill="#163300" opacity=".24"/>
+<rect x="774" y="510" width="110" height="10" rx="5" fill="#163300" opacity=".14"/></g>
+<!-- it points back at the invoice it corrects -->
+<path d="M 706 370 l -58 0 M 664 354 l -16 16 l 16 16" fill="none" stroke="#163300" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+</svg>

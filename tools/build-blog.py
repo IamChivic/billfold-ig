@@ -83,6 +83,294 @@ def social(title, desc, url, image, alt, kind='article', extra=''):
 # ----------------------------------------------------------------------------- posts
 POSTS = [
  dict(
+  slug='invoice-for-tradespeople', cover='invoice-for-tradespeople', topic='Basics',
+  date='2026-12-05', shown='5 Dec 2026', mins=6,
+  title='Invoicing for Tradespeople: Materials, Labour and the Job Number',
+  seo_title='Tradesman Invoice: Materials and Labour on Separate Lines',
+  seo='A trades invoice does two jobs: it bills your time and it accounts for the parts. Why the split matters, what the job number is for, and what to do when extras appear mid-job.',
+  kw=['tradesman invoice', 'invoice for builders', 'plumber invoice template', 'electrician invoice template', 'materials and labour invoice'],
+  lede='A single “for work carried out” line is how a fair price becomes an argument. Materials and labour get queried differently, taxed differently in some places, and remembered differently when something fails two years later.',
+  excerpt='A single “for work carried out” line is how a fair price becomes an argument. Materials and labour get queried differently, and remembered differently when something fails.',
+  alt='A toolbox beside an invoice split into a labour block and a materials block',
+  body='''
+<p>Most trades invoices are one line: <i>for work carried out, 900</i>. It is quick to write and
+it tells the client nothing, which is fine until the day they query it — and by then the only
+person who remembers the job is you.</p>
+<p>Splitting the invoice takes a few more seconds and removes most of the arguments.</p>
+
+<h2>Why the split earns its keep</h2>
+<ul>
+<li><b>Queries get smaller.</b> “Why twelve hours?” is a conversation about hours. “Why 900?” is a
+conversation about your entire existence as a business.</li>
+<li><b>The parts are accountable.</b> If a fitting fails inside its warranty, the invoice shows you
+billed the fitting. That is much easier to defend than a lump sum.</li>
+<li><b>Markup is visible, so it stops being suspicious.</b> A stated materials markup reads like a
+policy; a hidden one reads like a trick when the client finds out.</li>
+<li><b>Some places tax the two differently</b> — goods and services do not always sit in the same
+box. Worth checking before you assume the total is the total.</li>
+</ul>
+
+<h2>The four lines that cover most jobs</h2>
+<ol>
+<li><b>Labour</b> — hours at a rate, or days at a day rate with the days stated. “3 days” is
+checkable; “labour” is not.</li>
+<li><b>Materials</b> — itemised where it is short, or “materials, see attached supplier receipt”
+with the number of the receipt on the invoice. If you add a markup, say so in one line.</li>
+<li><b>Consumables and fixed costs</b> — fixings, skip hire, parking, mileage at a stated rate.
+These are the lines clients ask about least when they are named.</li>
+<li><b>Subcontractor</b> — their invoice recharged. Say whether you added a margin. A client who
+finds a second invoice later, with a different total, will assume the worst.</li>
+</ol>
+
+<h2>The job number does the heavy lifting</h2>
+<p>Most trades jobs already have a chain: an enquiry, a quote, a job, an invoice. Carry the same
+reference all the way down and the client’s paperwork joins itself up.</p>
+<p>So the invoice says <i>Re: job 4471 — bathroom refit, 12 Arden Road</i>, not <i>for work carried
+out</i>. The quote was 4471, the day book says 4471, and when the client calls in March they only
+have to say 4471. It is the same discipline described in <a href="blog-invoice-number.html">the
+invoice number is a record, not a detail</a>, applied to the job rather than the invoice.</p>
+<p>If you quoted first, the quote needs a number of its own so the invoice can point back at it —
+see <a href="blog-invoice-document-types.html">the documents in order</a> for how quotes,
+proformas and invoices stack.</p>
+
+<h2>Extras: the part that ends in tears</h2>
+<p>Nearly every unhappy trades invoice is an extra. The work was real, the price was fair, and it
+was agreed verbally on a Tuesday when both of you were standing in a hallway.</p>
+<p>Two habits that cost almost nothing:</p>
+<ul>
+<li><b>Write the extra down on the day</b> — what it was, what it costs, the date. A photo of the
+problem is worth having too.</li>
+<li><b>Message the number before you do the work</b>, not after. Even “this needs another 180 for
+the extra joist, ok?” and a thumbs-up in reply is a written agreement you can both find.</li>
+</ul>
+<p>Then invoice it against the same job number as a distinct line. Extras are not a second invoice
+unless the client asked for the work as a separate job.</p>
+
+<h2>Deposits, staged payments and retention</h2>
+<ul>
+<li><b>Small jobs:</b> invoice on completion, terms due on receipt. There is nothing to stage.</li>
+<li><b>Materials-heavy jobs:</b> a deposit covering materials up front, then labour on completion.
+Say whether the materials element is refundable if the job is cancelled — if you have already
+bought the parts, it usually is not, and that should be a stated term rather than a surprise.</li>
+<li><b>Larger work:</b> staged payments against defined stages. “On completion of first fix” is
+checkable; “on progress” is not.</li>
+<li><b>Retention</b>, where your trade uses it: put the percentage and the release date on the
+invoice as a line. Retention lives or dies by whether anyone remembers to ask for it, and the
+invoice is the only place that remembers.</li>
+</ul>
+
+<h2>Two lines clients look for and rarely find</h2>
+<p><b>“Not VAT registered.”</b> If you are not registered, say so, especially to business clients.
+It saves the assumption that your price excludes tax, and it saves them a phone call to their
+accountant about a number they cannot reclaim.</p>
+<p><b>“Payment due 19 December 2026.”</b> A date, not just “30 days”. The reasoning is in
+<a href="blog-payment-terms-explained.html">payment terms that get paid</a>, and it applies to a
+400 invoice as much as a 4,000 one.</p>
+
+<h2>The invoice, in order</h2>
+<p>Job number and address, then the job and invoice dates (they are often different), then the four
+lines above, then the total, then the terms and how to pay — including the reference to quote, so
+the payment lands against the right job instead of sitting unallocated in your account.</p>
+
+<p class="caveat">VAT and equivalent sales taxes, retention practice and what a valid invoice must
+contain all vary by country and sometimes by trade. This is how to present the work clearly, not
+tax advice — check your own rules before relying on any of it.</p>'''),
+ dict(
+  slug='credit-notes', cover='credit-notes', topic='Records',
+  date='2026-12-05', shown='5 Dec 2026', mins=6,
+  title='Credit Notes: How to Fix an Invoice You Already Sent',
+  seo_title='Credit Note: What It Is, How to Number It and When to Issue One',
+  seo='A sent invoice is a record, and records are corrected with a credit note rather than an edit. When to issue one, the six fields it needs, and how it relates to a refund.',
+  kw=['credit note', 'what is a credit note', 'credit note vs refund', 'how to write a credit note', 'cancel an invoice'],
+  lede='The invoice already asked for the money. A credit note is the only document that can take part of that ask back without leaving two versions of the same number in the world.',
+  excerpt='The invoice already asked for the money. A credit note is the only document that can take part of that ask back without leaving two versions of the same number in the world.',
+  alt='An invoice with a second document carrying a minus sign, reducing the amount owed',
+  body='''
+<p>Sooner or later an invoice goes out wrong. The rate was the old one, the work came in short,
+the client cancelled half of it, or you billed the same thing twice.</p>
+<p>The instinct is to fix the file and send it again. Don’t. An invoice that has left your hands is
+a record — for the client, for your books, and in most places for a tax authority. Correcting it by
+editing produces two versions of one number, and no way afterwards to tell which version anyone
+filed. <a href="blog-invoice-document-types.html">The documents in order</a> puts the credit note
+where it belongs in the chain.</p>
+
+<h2>What a credit note is</h2>
+<p>A credit note is a document that <b>reduces a debt that already exists</b>. It references the
+invoice it corrects, states the reason, and shows the amount coming off. It is not a new invoice,
+not a receipt, and not an apology — it is a correction to the record, with its own number.</p>
+<table>
+<caption>Which document for which mess</caption>
+<thead><tr><th scope="col">Situation</th><th scope="col">What to issue</th></tr></thead>
+<tbody>
+<tr><td>Wrong amount, not sent yet</td><td>Fix the invoice. Nothing exists to correct</td></tr>
+<tr><td>Wrong amount, already sent</td><td>Credit note, then a new invoice if money is still due</td></tr>
+<tr><td>Work cancelled after invoicing</td><td>Credit note for the full amount</td></tr>
+<tr><td>Discount agreed after invoicing</td><td>Credit note for the difference</td></tr>
+<tr><td>Returned goods or reduced quantity</td><td>Credit note for the returned part</td></tr>
+<tr><td>Same thing invoiced twice</td><td>Credit note on the duplicate. Never delete it</td></tr>
+</tbody>
+</table>
+
+<h2>The six fields</h2>
+<ol>
+<li>The words <b>credit note</b>, where “invoice” would otherwise sit.</li>
+<li>Its own number, from its own series.</li>
+<li>Its date — the date you issued it, not the date of the original.</li>
+<li>The invoice it corrects: <b>number and date</b>. Without this it is a document floating free.</li>
+<li>The reason, in one short line. “Work cut short, second fix not required” ends the conversation.</li>
+<li>The amount, and the tax treated the same way as it was on the invoice.</li>
+</ol>
+
+<h2>Numbering: a second series, not a reuse</h2>
+<p>Give credit notes their own sequence — <code>CN-0001</code>, <code>CN-0002</code> — and never
+reach into the invoice numbers for one. The reasoning is the same as for
+<a href="blog-invoice-number.html">the invoice number itself</a>: a number is a permanent
+identifier, so it can never be reused for a different document. Two reasons, both practical: your invoice series stays
+continuous and walkable, and a credit note that shows up in a list of invoices never gets mistaken
+for a bill.</p>
+<p>If you would rather keep one series, something like <code>INV-0043-C</code> is also fine. What is
+not fine is reissuing number 0043 for a different document, or leaving 0043 out of the run because
+you deleted it. Holes in a sequence cost you an afternoon with an accountant later; a separate
+prefix costs you nothing.</p>
+
+<h2>Negative, or just “less”?</h2>
+<p>Both work: <b>−300.00</b>, or <b>300.00</b> labelled <i>credit</i>. Pick one and stay with it
+across the series, because the failure mode is arithmetic — a client’s bookkeeper adds a positive
+300 believing it is a charge and the account is out by 600.</p>
+<p>The clearest version states the outcome in words underneath: <i>invoice 0042 reduced from 1,200
+to 900</i>. Nobody has to work out what the number means.</p>
+
+<h2>The tax stays in step</h2>
+<p>If the original invoice charged tax, the credit note shows the same rate coming back off, on the
+same base. That is what lets both sides’ records stay balanced: your client’s input tax and your
+output tax move together, and neither of you is left explaining a leftover amount at the end of a
+quarter.</p>
+
+<h2>Refund or credit?</h2>
+<p>These are two steps and people treat them as one.</p>
+<ul>
+<li><b>The credit note</b> says: you no longer owe this.</li>
+<li><b>The refund</b> is the money physically going back.</li>
+</ul>
+<p>If the client already paid, the credit note reduces what they owe to nothing — and then you owe
+them. If they have not paid yet, the simplest resolution is often to apply the credit to their
+next invoice, which you should write on the note: <i>to be offset against the next invoice</i>. That
+line saves a transfer in each direction.</p>
+
+<h2>A worked one</h2>
+<p>Invoice 0042 went out for 1,200. The second fix turned out not to be needed, and the job was
+really worth 900.</p>
+<ul>
+<li><b>Credit note CN-0007</b>, dated today, for 300, referencing invoice 0042 of 3 December,
+reason “second fix not required”.</li>
+<li>Invoice 0042 stays exactly as it was. It is not marked void, not edited, not withdrawn.</li>
+<li>If the client had already paid 1,200, CN-0007 is your authority to send 300 back. If they had
+not paid, they now owe 900 and CN-0007 is the explanation.</li>
+</ul>
+<p>Two documents, one number each, and the whole thing explainable a year later to someone who was
+not there.</p>
+
+<h2>What not to do</h2>
+<ul>
+<li><b>Don’t edit the sent invoice.</b> The client may already have filed it.</li>
+<li><b>Don’t delete it.</b> A missing number in a sequence is the first thing an accountant asks
+about.</li>
+<li><b>Don’t write “VOID” across a copy</b> and call that the correction — that is an annotation,
+not a document with a number.</li>
+<li><b>Don’t issue a second invoice for the corrected total</b> without a credit note on the first.
+For a while both will be live, and one of them will get paid.</li>
+</ul>
+
+<p class="caveat">Whether a credit note is legally required, what it must contain, and the time
+limits for issuing one differ by country and by tax regime. This is the plain-English shape of the
+document and the habit worth forming — check your own authority for the formal requirements.</p>'''),
+ dict(
+  slug='no-signup-no-watermark-invoice', cover='no-signup-no-watermark-invoice', topic='Tools',
+  date='2026-12-05', shown='5 Dec 2026', mins=6,
+  title='Free Invoice Generators Without Sign-Up or Watermark: What to Check',
+  seo_title='Free Invoice Generator, No Sign-Up, No Watermark: A Five-Point Check',
+  seo='Free invoice tools differ in three ways that matter: whether they need an account, whether the PDF carries their branding, and where your client data goes. How to check before you type a real invoice in.',
+  kw=['free invoice generator no sign up', 'invoice generator without watermark', 'invoice maker no account', 'free invoice maker no email'],
+  lede='“Free” means one of three things, and only one of them is actually free. Here is how to tell which kind you have opened — before you type a real client into it.',
+  excerpt='“Free” means one of three things, and only one of them is actually free. How to tell which kind you have opened before you type a real client into it.',
+  alt='A clean invoice with a branding band and an account badge struck out',
+  body='''
+<p>Every free invoice tool says it is free. The word is doing three different jobs, and the
+difference only shows up on the second invoice — when the account request appears, or the footer
+line turns out to be on the PDF you sent a client.</p>
+
+<h2>Three kinds of free</h2>
+<ol>
+<li><b>Free because nothing is being sold.</b> The tool runs in your browser, the file stays on
+your device, and there is no account because there is no business model to feed. Rare, and the
+only one that is free in the plain sense.</li>
+<li><b>Free tier.</b> A real product with a paywall behind it. You get the form and the PDF, and
+the bill arrives as a branding line, a watermark, a cap on invoices per month, or the moment you
+try to remove their logo.</li>
+<li><b>Free because you are the product.</b> Your invoices — client names, addresses, amounts —
+get uploaded somewhere, and the thing being monetised is not the software.</li>
+</ol>
+<p>None of these is dishonest. All three are worth knowing which one you are in before you type a
+client’s address.</p>
+
+<h2>Check one: does it want an account?</h2>
+<p>Make a test invoice and export it. Then ask what happens the second time. If the first export
+worked and the second wants an email address, you have found the paywall — and you have found it
+before your client’s details are in it.</p>
+
+<h2>Check two: look at the PDF, not the preview</h2>
+<p>A watermark is often not in the editor at all. It appears on export, or on the second page, or
+as a footer line reading <i>created with …</i>, or as a small badge in a corner. Export first, open
+the actual file, and look at the corners and the bottom of every page.</p>
+<p>Worth knowing: PDFs also carry metadata, and some tools stamp their name into the
+Producer or Creator field. That does not appear on the printed page, but it is there in the file if
+someone looks. Our own PDFs carry whatever the browser writes, which is the browser’s name, not
+ours.</p>
+
+<h2>Check three: did the invoice leave your device?</h2>
+<p>This is the one people skip, and it is the one that matters. An invoice contains a client’s
+name, address, and what they paid you — a small but genuinely personal dataset, and one that is
+commercially sensitive besides.</p>
+<p>Two ways to test it without reading any code: turn off your connection after the page has
+loaded and see whether it still works, or open the browser’s network panel and watch whether
+anything is sent when you press the button. If the tool stops working offline, something was
+being uploaded. There is more on the trade in
+<a href="blog-where-data-lives.html">where your invoices actually live</a>.</p>
+
+<h2>Check four: can you get the document back out?</h2>
+<p>Two questions. Is the output a file you can email, or a link the client has to open — a link,
+by the way, that keeps pointing at whatever the document says later. And can you export the data
+behind it, so that leaving the tool does not mean losing your records?
+<a href="blog-json-backup.html">A backup you can read</a> is the standard worth holding tools
+to.</p>
+
+<h2>Check five: what happens when you need it tomorrow?</h2>
+<p>Invoicing happens at the worst moments — on a phone, in a van, at a client’s kitchen table with
+one bar of signal. A tool that needs a connection at the moment of invoicing is a tool that fails
+exactly when you are standing in front of the person you are billing.
+<a href="blog-offline-invoicing.html">Invoicing with no signal</a> is the test worth running in
+advance rather than discovering.</p>
+
+<h2>The four-minute test</h2>
+<p>Before trusting any free tool with a real invoice, do one fake one: client “Test Ltd”, three
+lines, export, open the PDF, check the corners, then try the same thing with your connection off.
+Four minutes, and it tells you almost everything on this page.</p>
+
+<h2>What Billfold does, and what it does not</h2>
+<p>Since this is our site, the honest version rather than the sales version.</p>
+<p><b>What it does:</b> no account, no email, no upload; the invoice is produced in your browser
+and printed to PDF by your own device, so there is no watermark and nothing to remove; it works
+with no connection; and the saved list exports as JSON you can read.</p>
+<p><b>What it does not do:</b> there is no cloud sync, so getting an invoice from your phone to a
+laptop means exporting the file and importing it. There is nothing that chases a late payer for
+you. There is no accounting integration, no multi-user access, and no help if you lose the device
+and never exported a backup. If you need any of those, this is the wrong tool and one of the
+bigger products will serve you better.</p>
+
+<p class="caveat">Nothing here is a claim about any other product; free tiers change constantly
+and a limit that exists today may be gone next month. Run the test on whatever you are about to
+use — that is the point of the test.</p>'''),
+ dict(
   slug='invoice-template-google-docs', cover='invoice-template-google-docs', topic='Tools',
   date='2026-12-05', shown='5 Dec 2026', mins=7,
   title='The Google Docs Invoice Template, and Where It Breaks',
@@ -1519,7 +1807,7 @@ html += f'''<main id="main">
   <h1>Writing</h1>
   <p class="lede">Notes on invoicing, record-keeping and small software that does not want your
   data. No newsletter, no email capture, no tracking pixels — a page you can read.</p>
-  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Eighteen posts, no account, nothing
+  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Twenty-one posts, no account, nothing
   to unsubscribe from.</span></p>
  </header>
 
