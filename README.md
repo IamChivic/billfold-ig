@@ -55,7 +55,7 @@ via the browser's own print dialog, and it can put a drawn or typed signature on
 - **Following and sharing** — an RSS 2.0 feed generated from the same table as the cards, so
   it cannot go stale, and a share row on every post: copy link, Email, X and LinkedIn as plain
   links. No share widgets, so no third-party requests.
-- **A blog** — twenty-seven posts on invoicing and privacy, in a card grid that is three columns on
+- **A blog** — thirty posts on invoicing and privacy, in a card grid that is three columns on
   a desktop, two on a tablet and one on a phone. Every card has a 16:9 cover, a title, a
   two-line excerpt and **Read more**, and the feed reveals six at a time behind **Load more**.
   All the cards are in the markup, so the page is crawlable and works with JavaScript off.
@@ -105,7 +105,7 @@ python3 -m http.server 8000
 ```
 index.html          markup, <style id="pg"> (the print page-size rule), head links and JSON-LD
 blog.html           the feed: a responsive card grid with Load more
-blog-*.html         twenty-seven posts, one static file each
+blog-*.html         thirty posts, one static file each
 feed.xml            RSS 2.0, generated from the same table of posts
 about.html          what the tool is, what it does not do, and seven questions answered
 privacy.html        every storage key, every third party, and how to delete all of it
@@ -117,7 +117,7 @@ js/app.js           all behaviour: state, totals, templates, storage, print, ins
 js/contact.js       progressive enhancement for the contact form only
 js/blog.js          the Load more behaviour for the feed
 js/share.js         copy-link and native share on a post
-img/blog/           twenty-seven 16:9 SVG covers, hand-authored, about 1.5 KB each
+img/blog/           thirty 16:9 SVG covers, hand-authored, about 1.5 KB each
 manifest.webmanifest  name, colours and icons for installing to a home screen
 sw.js               service worker: precaches all four pages and serves them offline
 robots.txt          inert at this path: robots.txt is only read at the host root, which this
@@ -155,7 +155,7 @@ service worker is caching the app.
 visit, so the app opens and works with no network. It is also what makes the PWA installable.
 
 - **Pages** are network-first, so an ordinary reload always picks up a new deploy and falls
-  back to the cached copy only when the network fails. There are thirty-two documents now, and
+  back to the cached copy only when the network fails. There are thirty-five documents now, and
   they are cached *by their own URL*: the earlier version stored every navigation under the key
   `index.html`, which would have made `/about.html` open the editor once offline. The app shell
   is still the last resort, for a page that was never cached.
@@ -357,7 +357,7 @@ else.
 
 ## The blog
 
-`blog.html` lists twenty-seven posts; each post is its own static file (`blog-invoice-number.html` and
+`blog.html` lists thirty posts; each post is its own static file (`blog-invoice-number.html` and
 so on). There is no Jekyll, no generator at runtime and no dependency: the pages are generated
 once, committed, and served as-is.
 
@@ -405,7 +405,7 @@ stop seeing new writing.
   the two formats cannot drift.
 - **`<guid isPermaLink="true">`** is the post URL, which is the same identifier the canonical tag
   uses. Change a slug and readers will correctly show it as a new item rather than an edit.
-- **Discovery.** Every one of the thirty-two pages carries
+- **Discovery.** Every one of the thirty-five pages carries
   `<link rel="alternate" type="application/rss+xml">`, so a reader can find the feed from any
   post, and the blog index has a visible *Subscribe via RSS* line.
 - **Not precached.** `feed.xml` is not in the service worker shell. Reading a feed offline is
@@ -455,7 +455,7 @@ Every post has a share row under the call to action: **Copy link**, **Email**, *
 
 Each page has a unique `<title>`, a description, a canonical URL, Open Graph and Twitter card
 tags, and a 1200×630 image rendered from `tools/og.html` into `docs/og-card.png`.
-`sitemap.xml` lists all thirty-two public URLs.
+`sitemap.xml` lists all thirty-five public URLs.
 
 **Post covers are shipped twice, in two formats, on purpose.** The article shows
 `img/blog/<cover>.svg` — vector, ~2 KB, crisp at any zoom. The `og:image`, the `twitter:image`

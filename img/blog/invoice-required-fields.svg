@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="An invoice with each required field ticked off against a checklist">
+<defs><pattern id="d" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#163300" opacity=".07"/></pattern></defs>
+<rect width="1280" height="720" fill="#eef2e9"/><rect width="1280" height="720" fill="url(#d)"/>
+<!-- the invoice, with a checkbox against every field it has to carry -->
+<g><rect x="250" y="118" width="780" height="484" rx="22" fill="#fff" stroke="#163300" stroke-width="9"/>
+<rect x="250" y="118" width="780" height="64" rx="22" fill="#163300"/>
+<rect x="250" y="158" width="780" height="24" fill="#163300"/>
+<rect x="292" y="142" width="170" height="16" rx="8" fill="#eef2e9" opacity=".85"/>
+<!-- seven fields, each with a tick -->
+<g fill="none" stroke="#163300" stroke-width="5">
+<rect x="292" y="222" width="30" height="30" rx="7"/><rect x="292" y="278" width="30" height="30" rx="7"/>
+<rect x="292" y="334" width="30" height="30" rx="7"/><rect x="292" y="390" width="30" height="30" rx="7"/>
+<rect x="292" y="446" width="30" height="30" rx="7"/><rect x="292" y="502" width="30" height="30" rx="7"/>
+</g>
+<g fill="none" stroke="#163300" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 300 237 l 6 7 l 10 -13"/><path d="M 300 293 l 6 7 l 10 -13"/>
+<path d="M 300 349 l 6 7 l 10 -13"/><path d="M 300 405 l 6 7 l 10 -13"/>
+<path d="M 300 461 l 6 7 l 10 -13"/><path d="M 300 517 l 6 7 l 10 -13"/>
+</g>
+<g fill="#163300" opacity=".22">
+<rect x="348" y="230" width="360" height="14" rx="7"/><rect x="348" y="286" width="300" height="14" rx="7"/>
+<rect x="348" y="342" width="330" height="14" rx="7"/><rect x="348" y="398" width="280" height="14" rx="7"/>
+<rect x="348" y="454" width="352" height="14" rx="7"/><rect x="348" y="510" width="264" height="14" rx="7"/>
+</g>
+<!-- the one that is not universal: marked, not ticked -->
+<rect x="292" y="558" width="30" height="30" rx="7" fill="none" stroke="#163300" stroke-width="5" stroke-dasharray="8 7" opacity=".75"/>
+<rect x="348" y="566" width="300" height="14" rx="7" fill="#163300" opacity=".12"/>
+<circle cx="900" cy="410" r="70" fill="#dff0c0" stroke="#163300" stroke-width="8"/>
+<path d="M 874 410 h 52" stroke="#163300" stroke-width="11" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="A stack of prepaid lesson cards beside a monthly invoice">
+<defs><pattern id="d" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#163300" opacity=".07"/></pattern></defs>
+<rect width="1280" height="720" fill="#eef2e9"/><rect width="1280" height="720" fill="url(#d)"/>
+<!-- a pack of lessons: three cards, paid for before they are used -->
+<g><rect x="196" y="272" width="290" height="190" rx="20" fill="#fff" stroke="#163300" stroke-width="7" opacity=".35"/>
+<rect x="212" y="244" width="290" height="190" rx="20" fill="#fff" stroke="#163300" stroke-width="7" opacity=".6"/>
+<rect x="228" y="216" width="290" height="190" rx="20" fill="#fff" stroke="#163300" stroke-width="9"/>
+<rect x="262" y="254" width="120" height="14" rx="7" fill="#163300" opacity=".6"/>
+<rect x="262" y="296" width="196" height="10" rx="5" fill="#163300" opacity=".2"/>
+<rect x="262" y="318" width="150" height="10" rx="5" fill="#163300" opacity=".2"/>
+<rect x="262" y="356" width="96" height="26" rx="13" fill="#dff0c0" stroke="#163300" stroke-width="5"/>
+<path d="M 278 369 l 8 8 l 15 -19" fill="none" stroke="#163300" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<!-- the monthly invoice: the period, the sessions, one total -->
+<g><rect x="632" y="176" width="388" height="368" rx="20" fill="#fff" stroke="#163300" stroke-width="8"/>
+<rect x="632" y="176" width="388" height="58" rx="20" fill="#163300"/>
+<rect x="632" y="212" width="388" height="22" fill="#163300"/>
+<rect x="666" y="194" width="124" height="14" rx="7" fill="#eef2e9" opacity=".85"/>
+<rect x="666" y="260" width="140" height="12" rx="6" fill="#163300" opacity=".5"/>
+<rect x="666" y="292" width="290" height="10" rx="5" fill="#163300" opacity=".18"/>
+<rect x="666" y="314" width="230" height="10" rx="5" fill="#163300" opacity=".18"/>
+<rect x="666" y="336" width="258" height="10" rx="5" fill="#163300" opacity=".18"/>
+<rect x="666" y="374" width="290" height="4" rx="2" fill="#163300" opacity=".14"/>
+<rect x="666" y="392" width="112" height="10" rx="5" fill="#163300" opacity=".3"/>
+<rect x="666" y="416" width="164" height="10" rx="5" fill="#163300" opacity=".3"/>
+<rect x="666" y="456" width="176" height="18" rx="9" fill="#163300" opacity=".78"/>
+<rect x="666" y="492" width="230" height="10" rx="5" fill="#163300" opacity=".16"/></g>
+<path d="M 546 396 l 58 0 M 590 380 l 16 16 l -16 16" fill="none" stroke="#163300" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+</svg>

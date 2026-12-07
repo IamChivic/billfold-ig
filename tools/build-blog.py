@@ -83,6 +83,263 @@ def social(title, desc, url, image, alt, kind='article', extra=''):
 # ----------------------------------------------------------------------------- posts
 POSTS = [
  dict(
+  slug='invoice-for-tutors', cover='invoice-for-tutors', topic='Basics',
+  date='2026-12-05', shown='5 Dec 2026', mins=6,
+  title='Invoicing for Tutors: Monthly Billing, Lesson Packs and No-Shows',
+  seo_title='Tutor Invoice: Billing Lessons Monthly, Packs and No-Show Fees',
+  seo='Tutoring invoices are recurring, the payer is often not the student, and a lesson pack is not a month. How to bill both, what to put on the invoice, and how to handle a cancellation policy in writing.',
+  kw=['tutor invoice', 'tutoring invoice template', 'invoice for lessons', 'lesson pack invoice', 'private tutor billing'],
+  lede='Tutoring is billed in two rhythms at once — a month of lessons and a pack paid up front — and the invoice has to make it obvious which one it is, or the family will pay for the same hours twice.',
+  excerpt='Tutoring is billed in two rhythms at once — a month of lessons and a pack paid up front — and the invoice has to make it obvious which one it is.',
+  alt='A stack of prepaid lesson cards beside a monthly invoice',
+  body='''
+<p>Tutoring has a billing shape that catches people out: the work is regular, the payer is often
+somebody else, and money frequently arrives before the lessons do. Two of those are ordinary. The
+third is where invoices go wrong.</p>
+
+<h2>Two rhythms, and the invoice must say which</h2>
+<ul>
+<li><b>Monthly arrears</b> — a family is billed at the end of the month for the lessons that
+happened. The invoice lists dates, each line is a delivered lesson, and the total is the sum.</li>
+<li><b>A pack paid up front</b> — ten lessons bought in advance and drawn down weekly. The invoice
+is for the pack, and each lesson afterwards is not a new charge.</li>
+</ul>
+<p>Both are legitimate, and mixing them without saying so is how a family who paid for ten lessons
+in September receives a September invoice as well. If a pack is being used, the invoice should
+carry the state of it: <i>pack of 10, 6 used, 4 remaining</i>. That one line answers the question
+they are about to ask.</p>
+
+<h2>Who is the payer, and who is the student</h2>
+<p>Often not the same person. Invoice the adult who is paying, name the student as the person the
+lessons were for, and keep them linked but distinct:</p>
+<blockquote><p>Billed to: R. Okafor · Lessons for: J. Okafor, Year 10 maths · 4 sessions, November</p></blockquote>
+<p>If a grandparent or an employer is paying, invoice them, and get the parent’s written agreement
+before you send anyone’s name to a third party. For a student over 18, invoice the student.</p>
+
+<h2>What belongs on a tutoring invoice</h2>
+<ul>
+<li><b>Lesson dates</b>, individually — not “8 lessons”. The dates are the evidence a lesson
+happened, and they are the thing a parent checks.</li>
+<li><b>Duration and subject</b>: 60 minutes, A-level chemistry.</li>
+<li><b>Rate and basis</b>: per lesson, per hour, or per pack.</li>
+<li><b>Location or channel</b>, if it varies: in person at their home, or online.</li>
+<li><b>The period</b> for a monthly invoice; the <b>pack state</b> for a prepaid one.</li>
+<li><b>Payment status</b>, since the next invoice often depends on it.</li>
+<li><b>Materials and exam fees</b>, as separate lines, if you buy them on the family’s behalf.</li>
+</ul>
+
+<h2>Siblings on one invoice, or not</h2>
+<p>Two children, one payer. One invoice with a section per student is usually better than two
+invoices — fewer documents to lose, one payment — as long as the split is obvious, because some
+employers and childcare schemes reimburse per child and need to see each child’s share.</p>
+
+<h2>No-shows and late cancellations</h2>
+<p>Every tutor has a policy; fewer have it where a parent can see it. Put it on the invoice as its
+own line when it applies, and state the rule in the terms rather than the middle of a
+conversation:</p>
+<ul>
+<li><i>Late cancellation — 24 hours’ notice required, charged at 50%.</i></li>
+<li><i>No-show, no notice — charged in full.</i></li>
+</ul>
+<p>Charging it is much easier if the invoice names it as a cancellation rather than presenting it as
+a lesson. A lesson line for a lesson that did not happen invites a dispute about whether it
+did.</p>
+
+<h2>The monthly habit that saves the most time</h2>
+<p>Bill the same day each month, for the same period, with the same wording. Families reconcile
+monthly patterns; a changing invoice shape every month generates questions, and questions delay
+payment. If a term has holidays in it, state the term dates on the invoice so an absence is not
+mistaken for a missed lesson.</p>
+<p>If you invoice several families on the same rhythm, the numbering and file-naming discipline in
+<a href="blog-invoice-number.html">the invoice number is a record, not a detail</a> matters more
+than it looks: January’s invoice is easier to argue about when it is findable.</p>
+
+<h2>When the family wants receipts</h2>
+<p>Some parents claim tutoring against a childcare or education scheme, and then they need a
+receipt rather than an invoice — a document showing the money arrived, on a date, for a period.
+<a href="blog-invoice-vs-receipt.html">Invoice vs receipt</a> sets out the difference; the
+practical answer is to send a receipt when the payment lands, every time, without being asked.</p>
+
+<p class="caveat">Whether tutoring is taxed, whether it is exempt, and what a valid invoice must
+contain depend on where you are and sometimes on whether the student is a child. Check your own
+rules before relying on any of the wording above.</p>'''),
+ dict(
+  slug='invoice-required-fields', cover='invoice-required-fields', topic='Basics',
+  date='2026-12-05', shown='5 Dec 2026', mins=7,
+  title='The Fields an Invoice Must Have, and Why They Differ by Country',
+  seo_title='What Must Be on an Invoice: The Fields, and What Varies by Country',
+  seo='Seven fields appear on almost every valid invoice, and a handful vary by country and by whether you are registered for tax. What each field is for, and the questions to ask your own authority.',
+  kw=['what must be on an invoice', 'invoice required fields', 'valid invoice requirements', 'invoice legal requirements'],
+  lede='There is no single global list. There is a set of fields that appear nearly everywhere, a set that varies, and a small set of questions that settle it in your own jurisdiction in about ten minutes.',
+  excerpt='There is no single global list of invoice fields. There are the ones that appear nearly everywhere, the ones that vary, and the questions that settle it locally.',
+  alt='An invoice with each required field ticked off against a checklist',
+  body='''
+<p>Search “what must be on an invoice” and you get confident lists that disagree with each other.
+That is not because the writers are careless: the answer genuinely differs by country, and often by
+whether you are registered for a sales tax, and sometimes by whether your customer is a business or
+a consumer.</p>
+<p>So this page does something more useful than listing one country’s rules. It gives you the field
+set, says which parts move, and gives you the questions that pin down your own position.</p>
+
+<h2>The seven that appear nearly everywhere</h2>
+<table>
+<caption>The near-universal set, and what each is doing</caption>
+<thead><tr><th scope="col">Field</th><th scope="col">Its job</th><th scope="col">Varies?</th></tr></thead>
+<tbody>
+<tr><td><b>Who you are</b></td><td>Legal name, and trading name if different, plus address</td><td>Yes — registration numbers often required</td></tr>
+<tr><td><b>Who they are</b></td><td>The customer’s legal name and billing address</td><td>Yes — a tax number may be required for business customers</td></tr>
+<tr><td><b>A unique number</b></td><td>Makes this invoice findable and uniquely itself</td><td>Format free; sequence usually constrained</td></tr>
+<tr><td><b>The date</b></td><td>Starts clocks: payment terms, tax periods, record retention</td><td>No</td></tr>
+<tr><td><b>What it was for</b></td><td>Enough description for the buyer to recognise it</td><td>Wording, not existence — except some trades need specifics</td></tr>
+<tr><td><b>The money</b></td><td>Net, tax and total, and the currency</td><td>Yes — rounding and currency rules differ</td></tr>
+<tr><td><b>When it is due</b></td><td>The payment date and how to pay</td><td>Not usually required by law; always worth having</td></tr>
+</tbody>
+</table>
+
+<h2>What moves between countries</h2>
+<p>Five things change, and they are the ones that make a foreign template wrong:</p>
+<ul>
+<li><b>Whether a tax registration number is mandatory</b> on your invoice, and where it goes.</li>
+<li><b>Whether the customer’s tax number is required</b>, which is common for
+business-to-business and often not for consumers.</li>
+<li><b>How tax itself must be presented</b> — a single total, a rate per line, or a breakdown by
+rate.</li>
+<li><b>Whether the words “tax invoice” or “invoice” carry a legal weight</b>, and whether an invoice
+without the registration number is merely imperfect or actually invalid.</li>
+<li><b>What must appear for cross-border work</b>: a reverse-charge note, a statement of place of
+supply, or an export reference.</li>
+</ul>
+<p>None of those can be guessed from a template, which is why a downloaded invoice design that
+looks official can still fail an audit in another country.</p>
+
+<h2>What is not usually required, despite being ubiquitous</h2>
+<p>Logos, colours, slogans, a signature, a “thank you for your business”, a payment QR code,
+and the words <i>invoice</i> in a particular typeface. None of these make an invoice valid and none
+of them break one. They exist to make the document look like it matters — which is a real reason,
+just not a legal one.</p>
+<p>The genuinely useful optional additions are: a purchase order reference (so their system can
+match it), a project or job reference, your bank details, and a stated late-payment term. Those four
+prevent more delays than any amount of design.</p>
+
+<h2>The ten minutes that settle your own position</h2>
+<ol>
+<li><b>Are you registered for a sales tax</b> — VAT, GST, or a local equivalent — and above what
+threshold?</li>
+<li><b>If you are, what must appear</b> on a valid tax invoice: your number, their number, a
+breakdown, a specific wording?</li>
+<li><b>If you are not</b>, what should the invoice say instead, and do any customers require a
+statement that you are not registered?</li>
+<li><b>Does a consumer customer need anything different</b> from a business one — cancellation
+rights, a stated returns policy, different tax treatment?</li>
+<li><b>How long must you keep invoices</b>, and in what form? This decides your backup strategy
+more than it decides your design.</li>
+<li><b>Is there a numbering rule</b> — a requirement for a gapless sequence, or permission for
+prefixes? See <a href="blog-invoice-number.html">the invoice number</a> for why this is worth
+learning once.</li>
+</ol>
+<p>Your tax authority’s website will answer all six, in its own language, usually in a page called
+something like “invoicing requirements”. Ten minutes there beats any template from any country.</p>
+
+<h2>Where invoices actually get rejected</h2>
+<p>In practice, disputes are rarely about a missing field. They are about arithmetic and
+consistency:</p>
+<ul>
+<li>A total that does not equal its own lines.</li>
+<li>A number that repeats, or a gap in the sequence.</li>
+<li>A tax figure that does not match the rate stated.</li>
+<li>A currency symbol without a currency code.</li>
+<li>An invoice edited after it was sent, so two versions exist.</li>
+</ul>
+<p>The first four are argued in minutes; the fifth takes an afternoon. That is
+<a href="blog-credit-notes.html">what credit notes are for</a>.</p>
+
+<p class="caveat">This page deliberately does not list any country’s requirements, because a
+half-remembered version of one is worse than no list at all. The field set above is what almost
+every jurisdiction asks for; the specifics are your tax authority’s to state, and they change.</p>'''),
+ dict(
+  slug='offline-invoice-app', cover='offline-invoice-app', topic='Offline',
+  date='2026-12-05', shown='5 Dec 2026', mins=6,
+  title='What an Invoice App That Works Offline Actually Requires',
+  seo_title='Offline Invoice App: What It Takes, and How to Test Any Claim',
+  seo='Working offline takes four things: an installed app, a cached shell, local storage and a PDF made on the device. What that rules out, how to test any tool’s claim in two minutes, and our own limits.',
+  kw=['offline invoice app', 'invoice app without internet', 'invoice app works offline', 'invoice on phone no signal'],
+  lede='“Works offline” is easy to say and specific to do. Four things have to be true, and if any one of them is not, the invoice you need at a client’s kitchen table will not happen.',
+  excerpt='“Works offline” is easy to say and specific to do. Four things have to be true, and if one of them is not, the invoice you need at the kitchen table will not happen.',
+  alt='A phone with no signal writing an invoice on its own screen',
+  body='''
+<p>The moment you want to write an invoice is usually the moment the network is worst: a cellar,
+a market stall, a client’s kitchen, a train. “Works offline” is the claim that is meant to cover
+that, and it is worth knowing what it rules out before you trust it with a real client.</p>
+
+<h2>Four things have to be true</h2>
+<ol>
+<li><b>The app has to be installed, or cached.</b> A page you opened once may or may not be
+available later. An installed web app — added to the home screen — has its files stored
+deliberately, which is a different promise.</li>
+<li><b>The shell has to be cached, not just the page.</b> The HTML, the CSS, the script, the fonts,
+the icons. A cached page with an uncached stylesheet loads as an unstyled mess, which is not an
+invoice.</li>
+<li><b>The data has to live on the device.</b> If saving is a network call, then with no network
+there is no saving — and autosave that silently fails is worse than no autosave.</li>
+<li><b>The PDF has to be made locally.</b> If the document is generated by a server, “download PDF”
+is a request, not an action. Printing through the browser’s own dialog is the local route.</li>
+</ol>
+<p>All four are structural. None of them can be added later as an optimisation, which is why apps
+that need a server tend not to become offline apps.</p>
+
+<h2>What working offline rules out</h2>
+<p>Being honest about the other side: if nothing is uploaded, then nothing is synchronised.</p>
+<ul>
+<li><b>No sync between devices.</b> Phone and laptop are two separate libraries unless you move a
+file between them.</li>
+<li><b>No server-side backup.</b> If the device is lost, wiped, or has its site data cleared, the
+documents are gone unless you exported them.</li>
+<li><b>No shared inbox.</b> An accountant cannot log in and pull the list; you send files.</li>
+</ul>
+<p>Those are the costs of the property, and a tool that claims both offline working and seamless
+sync is either caching more than it says or not really offline.</p>
+
+<h2>How to test any tool’s claim in two minutes</h2>
+<ol>
+<li>Open the tool, then <b>turn the connection off</b> — airplane mode, or disable Wi-Fi and data.</li>
+<li><b>Reload.</b> If it does not come back, it was never offline; it was just a page you had open.</li>
+<li><b>Create an invoice</b> and watch whether a spinner appears anywhere. Anything that spins is
+waiting for a network.</li>
+<li><b>Print to PDF</b> and check whether a file appears in your downloads.</li>
+<li><b>Reload again</b>, still offline, and see whether the invoice is still there.</li>
+</ol>
+<p>Step five is the one that separates “offline” from “it looked offline for a moment”. It is also
+the step almost nobody runs.</p>
+
+<h2>The installation step people skip</h2>
+<p>For an installed web app, the caching happens on first load or on install, and it takes a moment.
+If you install it and immediately lose signal, you may have caught it mid-cache. Open it once on a
+connection, wait for whatever “ready” signal the app gives, and only then rely on it.</p>
+<p>On iOS there is no install prompt — <i>Share → Add to Home Screen</i> is the manual route — which
+is worth knowing in advance rather than at the moment you need it.
+<a href="blog-offline-invoicing.html">Invoicing from a phone with no signal</a> walks through
+the setup.</p>
+
+<h2>Offline is also a privacy property</h2>
+<p>The same design that lets an app work without a network also means your client list is not
+sitting on someone else’s server. That is the connection worth noticing: an app that genuinely
+works with the network off usually has nothing to upload, and one that stops working has told you
+where the data goes. More on that in
+<a href="blog-where-data-lives.html">where your invoices actually live</a>.</p>
+
+<h2>Our own version, including the awkward bits</h2>
+<p>Billfold is built this way: static files, a service worker that caches the app itself, documents
+in your device’s storage, and PDFs made by your browser’s print dialog. It works with no connection
+once installed, and the whole app is cacheable because there is no backend to bypass.</p>
+<p>The awkward bits, since this is our site: no sync, so two devices need a JSON file to agree; no
+recovery if you clear site data without a backup; and no multi-user access. If you need any of
+those, an online product will serve you better and will also be the thing that stops working when
+the signal does.</p>
+
+<p class="caveat">Storage limits, eviction behaviour and how long a browser keeps cached files
+vary by browser and platform, and a device under storage pressure can clear them. Export anything
+you would be upset to lose.</p>'''),
+ dict(
   slug='invoice-for-therapists', cover='invoice-for-therapists', topic='Basics',
   date='2026-12-05', shown='5 Dec 2026', mins=6,
   title='Invoicing for Therapists: Session Receipts an Insurer Will Accept',
@@ -2335,7 +2592,7 @@ html += f'''<main id="main">
   <h1>Writing</h1>
   <p class="lede">Notes on invoicing, record-keeping and small software that does not want your
   data. No newsletter, no email capture, no tracking pixels — a page you can read.</p>
-  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Twenty-seven posts, no account, nothing
+  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Thirty posts, no account, nothing
   to unsubscribe from.</span></p>
  </header>
 

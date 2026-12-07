@@ -2,7 +2,7 @@
    works with no connection. Bump VERSION to force a clean refresh of every
    cached file (otherwise navigation is network-first and assets update in the
    background, so a normal reload already picks changes up). */
-const VERSION = 'billfold-v23';
+const VERSION = 'billfold-v24';
 const SHELL = [
   'index.html',
   'css/app.css',
@@ -15,6 +15,9 @@ const SHELL = [
   'css/pages.css',
   'js/contact.js',
   'blog.html',
+  'blog-invoice-for-tutors.html',
+  'blog-invoice-required-fields.html',
+  'blog-offline-invoice-app.html',
   'blog-invoice-for-therapists.html',
   'blog-international-invoices.html',
   'blog-invoice-in-canva.html',
@@ -44,6 +47,9 @@ const SHELL = [
   'blog-free-tools-cost.html',
   'js/blog.js',
   'js/share.js',
+  'img/blog/invoice-for-tutors.svg',
+  'img/blog/invoice-required-fields.svg',
+  'img/blog/offline-invoice-app.svg',
   'img/blog/invoice-for-therapists.svg',
   'img/blog/international-invoices.svg',
   'img/blog/invoice-in-canva.svg',

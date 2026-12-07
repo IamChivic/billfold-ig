@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef2e9">
+<title>Offline Invoice App: What It Takes, and How to Test Any Claim</title>
+<meta name="description" content="Working offline takes four things: an installed app, a cached shell, local storage and a PDF made on the device. What that rules out, how to test any tool’s claim in two minutes, and our own limits.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://iamchivic.github.io/billfold-ig/blog-offline-invoice-app.html">
+<link rel="license" href="https://github.com/IamChivic/billfold-ig/blob/main/LICENSE" title="MIT License">
+<link rel="alternate" type="application/rss+xml" title="Billfold — Writing" href="https://iamchivic.github.io/billfold-ig/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Billfold">
+<meta property="og:title" content="Offline Invoice App: What It Takes, and How to Test Any Claim">
+<meta property="og:description" content="Working offline takes four things: an installed app, a cached shell, local storage and a PDF made on the device. What that rules out, how to test any tool’s claim in two minutes, and our own limits.">
+<meta property="og:url" content="https://iamchivic.github.io/billfold-ig/blog-offline-invoice-app.html">
+<meta property="og:image" content="https://iamchivic.github.io/billfold-ig/img/blog/offline-invoice-app.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="A phone with no signal writing an invoice on its own screen">
+<meta property="article:published_time" content="2026-12-05T09:00:00+00:00">
+<meta property="article:section" content="Offline">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Offline Invoice App: What It Takes, and How to Test Any Claim">
+<meta name="twitter:description" content="Working offline takes four things: an installed app, a cached shell, local storage and a PDF made on the device. What that rules out, how to test any tool’s claim in two minutes, and our own limits.">
+<meta name="twitter:image" content="https://iamchivic.github.io/billfold-ig/img/blog/offline-invoice-app.png">
+<meta name="twitter:image:alt" content="A phone with no signal writing an invoice on its own screen">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/pages.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://iamchivic.github.io/billfold-ig/blog-offline-invoice-app.html#post",
+   "headline": "What an Invoice App That Works Offline Actually Requires",
+   "description": "Working offline takes four things: an installed app, a cached shell, local storage and a PDF made on the device. What that rules out, how to test any tool\u2019s claim in two minutes, and our own limits.",
+   "url": "https://iamchivic.github.io/billfold-ig/blog-offline-invoice-app.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://iamchivic.github.io/billfold-ig/blog-offline-invoice-app.html"
+   },
+   "datePublished": "2026-12-05T09:00:00+00:00",
+   "dateModified": "2026-12-05T09:00:00+00:00",
+   "inLanguage": "en",
+   "articleSection": "Offline",
+   "author": {
+    "@type": "Organization",
+    "name": "Billfold",
+    "url": "https://iamchivic.github.io/billfold-ig/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Billfold",
+    "url": "https://iamchivic.github.io/billfold-ig/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://iamchivic.github.io/billfold-ig/icons/icon-512.png"
+    }
+   },
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://iamchivic.github.io/billfold-ig/img/blog/offline-invoice-app.png",
+    "width": 1280,
+    "height": 720
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "name": "Billfold \u2014 Writing",
+    "url": "https://iamchivic.github.io/billfold-ig/blog.html"
+   },
+   "keywords": "offline invoice app, invoice app without internet, invoice app works offline, invoice on phone no signal"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Billfold",
+     "item": "https://iamchivic.github.io/billfold-ig/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Writing",
+     "item": "https://iamchivic.github.io/billfold-ig/blog.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "What an Invoice App That Works Offline Actually Requires",
+     "item": "https://iamchivic.github.io/billfold-ig/blog-offline-invoice-app.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="26" height="26">Billfold</a>
+ <nav aria-label="Site">
+  <a href="./">Editor</a>
+  <a href="blog.html" aria-current="page">Writing</a>
+  <a href="about.html">About</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="contact.html">Contact</a>
+ </nav>
+</header>
+<main id="main">
+ <article class="post">
+  <header class="post-head">
+   <p class="pc-meta"><a href="blog.html">Writing</a> / Offline</p>
+   <h1>What an Invoice App That Works Offline Actually Requires</h1>
+   <p class="lede">“Works offline” is easy to say and specific to do. Four things have to be true, and if any one of them is not, the invoice you need at a client’s kitchen table will not happen.</p>
+   <p class="pc-meta"><time datetime="2026-12-05">5 Dec 2026</time> · 6 min read</p>
+  </header>
+  <figure class="post-cover"><img src="img/blog/offline-invoice-app.svg" alt="A phone with no signal writing an invoice on its own screen" width="1280" height="720"></figure>
+  <div class="prose post-body"><p>The moment you want to write an invoice is usually the moment the network is worst: a cellar,
+a market stall, a client’s kitchen, a train. “Works offline” is the claim that is meant to cover
+that, and it is worth knowing what it rules out before you trust it with a real client.</p>
+
+<h2>Four things have to be true</h2>
+<ol>
+<li><b>The app has to be installed, or cached.</b> A page you opened once may or may not be
+available later. An installed web app — added to the home screen — has its files stored
+deliberately, which is a different promise.</li>
+<li><b>The shell has to be cached, not just the page.</b> The HTML, the CSS, the script, the fonts,
+the icons. A cached page with an uncached stylesheet loads as an unstyled mess, which is not an
+invoice.</li>
+<li><b>The data has to live on the device.</b> If saving is a network call, then with no network
+there is no saving — and autosave that silently fails is worse than no autosave.</li>
+<li><b>The PDF has to be made locally.</b> If the document is generated by a server, “download PDF”
+is a request, not an action. Printing through the browser’s own dialog is the local route.</li>
+</ol>
+<p>All four are structural. None of them can be added later as an optimisation, which is why apps
+that need a server tend not to become offline apps.</p>
+
+<h2>What working offline rules out</h2>
+<p>Being honest about the other side: if nothing is uploaded, then nothing is synchronised.</p>
+<ul>
+<li><b>No sync between devices.</b> Phone and laptop are two separate libraries unless you move a
+file between them.</li>
+<li><b>No server-side backup.</b> If the device is lost, wiped, or has its site data cleared, the
+documents are gone unless you exported them.</li>
+<li><b>No shared inbox.</b> An accountant cannot log in and pull the list; you send files.</li>
+</ul>
+<p>Those are the costs of the property, and a tool that claims both offline working and seamless
+sync is either caching more than it says or not really offline.</p>
+
+<h2>How to test any tool’s claim in two minutes</h2>
+<ol>
+<li>Open the tool, then <b>turn the connection off</b> — airplane mode, or disable Wi-Fi and data.</li>
+<li><b>Reload.</b> If it does not come back, it was never offline; it was just a page you had open.</li>
+<li><b>Create an invoice</b> and watch whether a spinner appears anywhere. Anything that spins is
+waiting for a network.</li>
+<li><b>Print to PDF</b> and check whether a file appears in your downloads.</li>
+<li><b>Reload again</b>, still offline, and see whether the invoice is still there.</li>
+</ol>
+<p>Step five is the one that separates “offline” from “it looked offline for a moment”. It is also
+the step almost nobody runs.</p>
+
+<h2>The installation step people skip</h2>
+<p>For an installed web app, the caching happens on first load or on install, and it takes a moment.
+If you install it and immediately lose signal, you may have caught it mid-cache. Open it once on a
+connection, wait for whatever “ready” signal the app gives, and only then rely on it.</p>
+<p>On iOS there is no install prompt — <i>Share → Add to Home Screen</i> is the manual route — which
+is worth knowing in advance rather than at the moment you need it.
+<a href="blog-offline-invoicing.html">Invoicing from a phone with no signal</a> walks through
+the setup.</p>
+
+<h2>Offline is also a privacy property</h2>
+<p>The same design that lets an app work without a network also means your client list is not
+sitting on someone else’s server. That is the connection worth noticing: an app that genuinely
+works with the network off usually has nothing to upload, and one that stops working has told you
+where the data goes. More on that in
+<a href="blog-where-data-lives.html">where your invoices actually live</a>.</p>
+
+<h2>Our own version, including the awkward bits</h2>
+<p>Billfold is built this way: static files, a service worker that caches the app itself, documents
+in your device’s storage, and PDFs made by your browser’s print dialog. It works with no connection
+once installed, and the whole app is cacheable because there is no backend to bypass.</p>
+<p>The awkward bits, since this is our site: no sync, so two devices need a JSON file to agree; no
+recovery if you clear site data without a backup; and no multi-user access. If you need any of
+those, an online product will serve you better and will also be the thing that stops working when
+the signal does.</p>
+
+<p class="caveat">Storage limits, eviction behaviour and how long a browser keeps cached files
+vary by browser and platform, and a device under storage pressure can clear them. Export anything
+you would be upset to lose.</p></div>
+  <footer class="post-foot">
+   <p class="post-cta"><b>Billfold</b> makes invoices and receipts in your browser and keeps them
+   on your device. No account, no upload. <a href="./">Open the editor</a>.</p>
+
+   <aside class="share" aria-label="Share this post">
+    <p class="legend">Share this post</p>
+    <div class="share-row">
+     <button class="btn o s" type="button" data-share-copy hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.8 14.2 14.2 9.8"/><path d="M12.4 8.2 13.9 6.7a3.2 3.2 0 0 1 4.5 4.5L16.9 12.7"/><path d="M11.6 15.8 10.1 17.3a3.2 3.2 0 0 1-4.5-4.5L7.1 11.3"/></svg><span data-label>Copy link</span></button>
+     <button class="btn o s" type="button" data-share-native hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.2V13.6M8.4 7.8 12 4.2l3.6 3.6"/><path d="M5.4 13v5.2a1.6 1.6 0 0 0 1.6 1.6h10a1.6 1.6 0 0 0 1.6-1.6V13"/></svg><span data-label>Share…</span></button>
+     <a class="btn o s" href="mailto:?subject=Billfold:%20What%20an%20Invoice%20App%20That%20Works%20Offline%20Actually%20Requires&amp;body=%E2%80%9CWorks%20offline%E2%80%9D%20is%20easy%20to%20say%20and%20specific%20to%20do.%20Four%20things%20have%20to%20be%20true%2C%20and%20if%20one%20of%20them%20is%20not%2C%20the%20invoice%20you%20need%20at%20the%20kitchen%20table%20will%20not%20happen.%0A%0Ahttps://iamchivic.github.io/billfold-ig/blog-offline-invoice-app.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="5.6" width="17.6" height="12.8" rx="2.4"/><path d="M4.2 7.6 10.9 12.2a2 2 0 0 0 2.2 0l6.7-4.6"/></svg>Email</a>
+     <a class="btn o s" href="https://x.com/intent/tweet?text=What%20an%20Invoice%20App%20That%20Works%20Offline%20Actually%20Requires&amp;url=https://iamchivic.github.io/billfold-ig/blog-offline-invoice-app.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.6 4.6 18.4 19.4M18.4 4.6 5.6 19.4"/></svg>X</a>
+     <a class="btn o s" href="https://www.linkedin.com/sharing/share-offsite/?url=https://iamchivic.github.io/billfold-ig/blog-offline-invoice-app.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="3.6"/><path d="M8.2 10.6V17.1M12.4 17.1V10.6M12.4 13.3a2.45 2.45 0 0 1 4.9 0V17.1"/><circle cx="8.2" cy="7.7" r="1.1" fill="currentColor" stroke="none"/></svg>LinkedIn</a>
+    </div>
+    <p class="hint" data-share-note role="status" aria-live="polite"></p>
+    <p class="hint">A feed of every post: <a href="feed.xml">RSS</a>.</p>
+   </aside>
+   <nav class="post-nav" aria-label="More posts"><a class="pn-a" href="blog-invoice-required-fields.html">
+    <small>Newer</small>
+    <b>← The Fields an Invoice Must Have, and Why They Differ by Country</b>
+   </a><a class="pn-a" href="blog-invoice-for-therapists.html">
+    <small>Older</small>
+    <b>→ Invoicing for Therapists: Session Receipts an Insurer Will Accept</b>
+   </a></nav>
+   <p class="post-back"><a href="blog.html">← All posts</a></p>
+  </footer>
+ </article>
+</main>
+<footer class="site">
+ <nav aria-label="Site">
+  <a href="./">Editor</a><a href="blog.html">Writing</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a>
+ </nav>
+ <p>Billfold is free and open source, <a href="https://github.com/IamChivic/billfold-ig/blob/main/LICENSE">MIT licensed</a>. Your data never leaves this device.</p>
+</footer>
+<script src="js/share.js" defer></script>
+</body>
+</html>
