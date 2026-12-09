@@ -324,7 +324,7 @@ the ⋮ menu — every page can reach the editor in one tap.
 - **about.html** — why the tool exists, how it works in about fifteen lines, and *what it does
   not do*: no payment processing, no accounting, no sync, no recovery, no archive of what you
   made, no tax advice. Then seven questions answered in `<details>` accordions.
-- **privacy.html** — the short version first, then a table of the five `localStorage` keys, the
+- **privacy.html** — the short version first, then a table of the six `localStorage` keys, the
   two things that ever leave the device (the contact form, and GitHub's host logs), the list of
   what we do not do, and how to delete everything without asking anyone.
 - **contact.html** — the form, what to expect, and a note that no document can be attached
@@ -513,17 +513,24 @@ page exactly as it will print before the dialog opens.
 
 ## Where the data lives
 
-Everything is in this browser profile's `localStorage`, under three keys:
+Everything is in this browser profile's `localStorage`, under four keys:
 
 | Key | Contents |
 | --- | --- |
 | `billfold.current` | the document being edited, written by autosave |
 | `billfold.docs` | the saved documents list |
 | `billfold.brand` | the brand preset applied to new documents |
+| `billfold.assets` | logos, watermarks and signatures, one copy each, addressed by content id |
 
-Clearing site data removes all three. **Export all as JSON** in *Saved on this device* is the
+Documents and the brand preset refer to images by id rather than carrying their own
+copy, so the same logo on twelve invoices costs one entry and the watermark is no
+longer duplicated per document. Documents written by an earlier version are migrated
+to this form on the first load after the update, and an export expands the ids back
+into image data so a backup still stands on its own on another device.
+
+Clearing site data removes all four. **Export all as JSON** in *Saved on this device* is the
 only backup — take one before clearing browser data or moving to another device. **Clear all
-data** in the ⋮ menu wipes the same three keys plus the two flags in one confirmation.
+data** in the ⋮ menu wipes the same four keys plus the two flags in one confirmation.
 
 The contact form is the one exception to "nothing leaves this device": it posts to Formspree,
 never to a server of ours, because there is no server of ours. See
@@ -545,9 +552,9 @@ flagged.
 - A document that overruns its sheet by a few rows prints a short second page unless **Tight
   spacing** is on. Nothing shrinks automatically — a wrong automatic decision would change the
   spacing of a real invoice without saying so, so it stays your call.
-- An uploaded logo or watermark is stored at its original resolution, and the watermark is
-  stored once per saved document. A large phone photo can exhaust the `localStorage` quota —
-  resize it before uploading.
+- An uploaded logo or watermark is stored at its original resolution, once, and shared by
+  every document that uses it. A large phone photo can still exhaust the `localStorage`
+  quota — resize it before uploading.
 - The watermark repeats on every printed page, so its position is per-sheet, not per-document;
   a mark placed at the bottom of the page appears at the bottom of each page.
 - A tiled watermark uses `background-image` and therefore loses its own transparency settings

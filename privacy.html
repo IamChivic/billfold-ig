@@ -73,7 +73,7 @@
 
  <div class="card">
   <h2>1. What the app stores</h2>
-  <p>Invoices and receipts are written to your browser's <code>localStorage</code> for this site. There are five keys, and nothing else is stored:</p>
+  <p>Invoices and receipts are written to your browser's <code>localStorage</code> for this site. There are six keys, and nothing else is stored:</p>
   <table>
    <caption>Everything Billfold writes to your device</caption>
    <thead><tr><th scope="col">Key</th><th scope="col">What it holds</th></tr></thead>
@@ -81,11 +81,12 @@
     <tr><td><code>billfold.current</code></td><td>The document you are editing, autosaved as you type, so a reload does not lose it.</td></tr>
     <tr><td><code>billfold.docs</code></td><td>The documents you chose to save or duplicate.</td></tr>
     <tr><td><code>billfold.brand</code></td><td>Your brand preset: business details, template, colour, font and labels applied to new documents.</td></tr>
+    <tr><td><code>billfold.assets</code></td><td>Uploaded logos, watermarks and drawn signatures, one copy each, addressed by the documents that use them.</td></tr>
     <tr><td><code>billfold.tip</code></td><td>One flag, set once, recording that the print-dialog tip has been shown.</td></tr>
     <tr><td><code>billfold.install</code></td><td>One flag recording that you dismissed the install banner.</td></tr>
    </tbody>
   </table>
-  <p>Uploaded logos, watermarks and drawn signatures are stored inside those same values as base64 image data. They stay on the device like everything else.</p>
+  <p>Logos, watermarks and drawn signatures are kept once each, as base64 image data, and referred to by the documents that use them — so a logo shared by ten invoices costs one copy, not ten. They stay on the device like everything else, and a copy nothing refers to any more is deleted with the document that last used it.</p>
   <p>If you install Billfold to a home screen, a service worker also caches the app's own files — HTML, CSS, JavaScript, fonts and icons — in the browser's cache storage, so the app opens offline. That cache contains the app, never your documents.</p>
 
   <h2>2. What leaves your device</h2>

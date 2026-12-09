@@ -244,7 +244,7 @@ $('#preset').onclick=()=>{if(wr_(BKEY,brand()))toast('Brand preset saved on this
 function toast(t,fn,lab,ms){const e=$('#toast');e.textContent=t;if(fn){const b=document.createElement('button');b.textContent=lab||'Undo';b.style.cssText='margin-left:14px;min-height:44px;padding:0 8px;background:none;border:0;color:var(--lime);font-weight:600';b.onclick=()=>{fn();e.hidden=true};e.append(b)}e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,ms||(fn?6000:2600))}
 const docName=n=>String(n||'document').replace(/[^\w.-]+/g,'-')||'document';
 /* storage, saved list, backup */
-const KEY='billfold.docs',BKEY='billfold.brand',DKEY='billfold.current',RD=['st','pm','tp','sw'];
+const KEY='billfold.docs',BKEY='billfold.brand',DKEY='billfold.current',AKEY='billfold.assets',RD=['st','pm','tp','sw'];
 let ready=false,asT=0,asWarned=false;
 const wrSilent=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}};
 /* Autosave the document being edited so a reload, a crash or the OS killing the
@@ -257,8 +257,49 @@ const els=()=>$$('#editor [data-b],#editor input[id]:not([type=file]):not(#sigT)
 const key=e=>e.dataset.b?'b.'+e.dataset.b:e.id;
 const nextN=n=>/\d/.test(n)?n.replace(/(\d+)(?!.*\d)/,m=>String(+m+1).padStart(m.length,'0')):n+'-2';
 const okImg=v=>typeof v==='string'&&v.startsWith('data:image/');
+/* Images live once, under billfold.assets, keyed by their own content, and a snapshot
+   holds the key rather than the bytes: a logo on twelve invoices used to be twelve
+   copies of the same base64 string against a ~5MB quota, and the watermark alone could
+   fill it. putAsset falls back to the inline data URL if the store cannot be written,
+   so losing storage space never loses the image, and load() accepts either form —
+   which is also what lets a v1 export (images inline) keep importing. */
+const assets=()=>{const a=rd_(AKEY);return a&&typeof a==='object'&&!Array.isArray(a)?a:{}};
+const idOf=new Map();
+function assetId(u){const c=idOf.get(u);if(c)return c;
+ let h=0x811c9dc5;for(let i=0;i<u.length;i++){h^=u.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}
+ const id='a'+u.length.toString(36)+h.toString(36);if(idOf.size<24)idOf.set(u,id);return id}
+/* snap() runs on every keystroke, so it must not re-parse a multi-megabyte asset map
+   just to discover that the logo is already in it. The ids are kept in memory and
+   rebuilt whenever the key is rewritten. */
+let known=null;
+const knownIds=()=>known||(known=new Set(Object.keys(assets())));
+function putAsset(v){const s=typeof v==='string'?v:'';if(!s)return '';
+ if(!okImg(s))return s;                       /* already a key, or junk load() rejects */
+ const id=assetId(s);
+ if(knownIds().has(id))return id;
+ const a=assets();if(a[id]){knownIds().add(id);return id}
+ a[id]=s;
+ if(!wrSilent(AKEY,a))return s;               /* nowhere to put it: keep it inline */
+ knownIds().add(id);return id}
+const getAsset=v=>{const s=typeof v==='string'?v:'';if(!s)return '';if(okImg(s))return s;
+ const a=assets();return okImg(a[s])?a[s]:''};
+/* inline → key, in place. Used by every path that writes a snapshot into storage. */
+function stash(s){if(!s||typeof s!=='object')return s;
+ s.logo=putAsset(s.logo);s.wm=putAsset(s.wm);
+ if(s.sig&&typeof s.sig==='object')s.sig.i=putAsset(s.sig.i);
+ return s}
+const needsStash=s=>!!s&&typeof s==='object'&&(okImg(s.logo)||okImg(s.wm)||!!(s.sig&&okImg(s.sig.i)));
+/* Drop images nothing refers to any more. The edited document is included in the
+   keep set, and a snapshot taken a moment later re-stashes anything this missed,
+   so pruning can never be what makes a logo disappear. */
+function pruneAssets(){const keep=new Set(),a=assets();
+ const visit=s=>{if(!s||typeof s!=='object')return;
+  [s.logo,s.wm,s.sig&&s.sig.i].forEach(v=>{if(typeof v==='string'&&v&&!okImg(v))keep.add(v)})};
+ store().forEach(d=>visit(d&&d.s));visit(rd_(BKEY));const c=rd_(DKEY);if(c)visit(c.s);
+ let dropped=false;Object.keys(a).forEach(k=>{if(!keep.has(k)){delete a[k];dropped=true}});
+ if(dropped){known=new Set(Object.keys(a));wrSilent(AKEY,a)}}
 function snap(){const f={},rd={},tg={};els().forEach(e=>f[key(e)]=e.value);RD.forEach(n=>{const c=$(`input[name=${n}]:checked`);rd[n]=c?c.value:''});$$('#tgs input').forEach(i=>tg[i.dataset.k]=i.checked);
- return{mode,f,rd,tg,rows:$$('.row').map(r=>[r.querySelector('.d').value,r.querySelector('.q').value,r.querySelector('.p').value,isLocked(r.closest('.rw'))]),pos:$('#pos [aria-pressed=true]').dataset.v,lsz:$('#lsz [aria-pressed=true]').dataset.v,logo:$('#logo img')?$('#logo img').src:'',wm:$('#wm img')?$('#wm img').src:'',sig:{i:$('#sigI').hidden?'':$('#sigI').src,n:$('#sigN').textContent},nums:{...nums}}}
+ return{mode,f,rd,tg,rows:$$('.row').map(r=>[r.querySelector('.d').value,r.querySelector('.q').value,r.querySelector('.p').value,isLocked(r.closest('.rw'))]),pos:$('#pos [aria-pressed=true]').dataset.v,lsz:$('#lsz [aria-pressed=true]').dataset.v,logo:putAsset($('#logo img')?$('#logo img').src:''),wm:putAsset($('#wm img')?$('#wm img').src:''),sig:{i:putAsset($('#sigI').hidden?'':$('#sigI').src),n:$('#sigN').textContent},nums:{...nums}}}
 function load(s){try{
  if(s.mode==='invoice'||s.mode==='receipt')setMode(s.mode);
  const rd=s.rd||{},f=s.f||{};
@@ -266,9 +307,9 @@ function load(s){try{
  els().forEach(e=>{const v=f[key(e)];if(v==null)return;e.value=String(v);e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}))});
  if(s.tg)$$('#tgs input').forEach(i=>{i.checked=s.tg[i.dataset.k]!==false;i.dispatchEvent(new Event('change',{bubbles:true}))});
  if(Array.isArray(s.rows))$('#rows').innerHTML=s.rows.map(r=>rowT(esc(r[0]),esc(r[1]),esc(r[2]),r[3]===true)).join('');syncLockAll();
- if(typeof s.logo==='string'){const lg=$('#logo');if(okImg(s.logo))lg.innerHTML=`<img alt="" src="${esc(s.logo)}">`;else lg.innerHTML=''}
- if(typeof s.wm==='string'){const w=$('#wm');if(okImg(s.wm))w.innerHTML=`<img alt="" src="${esc(s.wm)}">`;else w.innerHTML=''}
- if(s.sig){const im=okImg(s.sig.i)?s.sig.i:'',n=String(s.sig.n||'');if(im)$('#sigI').src=im;else $('#sigI').removeAttribute('src');$('#sigI').hidden=!im;$('#sigN').textContent=im?'':n;$('#sigT').value=im?'':n;cx.clearRect(0,0,cv.width,cv.height)}
+ if(typeof s.logo==='string'){const lg=$('#logo'),src=getAsset(s.logo);lg.innerHTML=src?`<img alt="" src="${esc(src)}">`:''}
+ if(typeof s.wm==='string'){const w=$('#wm'),src=getAsset(s.wm);w.innerHTML=src?`<img alt="" src="${esc(src)}">`:''}
+ if(s.sig){const im=getAsset(s.sig.i),n=String(s.sig.n||'');if(im)$('#sigI').src=im;else $('#sigI').removeAttribute('src');$('#sigI').hidden=!im;$('#sigN').textContent=im?'':n;$('#sigT').value=im?'':n;cx.clearRect(0,0,cv.width,cv.height)}
  if(s.pos)$(`#pos [data-v="${s.pos}"]`).click();
  if(s.lsz)$(`#lsz [data-v="${s.lsz}"]`).click();
   if(s.nums&&typeof s.nums==='object')Object.assign(nums,s.nums);
@@ -279,11 +320,18 @@ const BK=['b.from','b.fromAddr','b.fromMail','b.fromTel','b.taxId','lblT','cur',
 function brand(){const s=snap(),f={};BK.forEach(k=>{f[k]=s.f[k]});return{f,rd:{tp:s.rd.tp,sw:s.rd.sw},tg:s.tg,pos:s.pos,lsz:s.lsz,logo:s.logo,wm:s.wm}}
 function saveCur(){const s=snap(),a=store(),n=s.f['b.num'],i=a.findIndex(x=>x.n===n&&x.s&&x.s.mode===s.mode);
  const rec={id:i>=0?a[i].id:Date.now().toString(36),n,c:s.f['b.to'],ts:money(lastTot),d:s.f.d1,k:s.mode==='receipt'?'Receipt':(s.rd.st||'Draft'),s};
- if(i>=0)a[i]=rec;else a.unshift(rec);if(wr_(KEY,a)){list();toast(i>=0?'Updated '+n:'Saved '+n+' on this device')}}
+ if(i>=0)a[i]=rec;else a.unshift(rec);if(wr_(KEY,a)){pruneAssets();list();toast(i>=0?'Updated '+n:'Saved '+n+' on this device')}}
 function saveFile(name,data){
  const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');
  a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-const pack=docs=>JSON.stringify({app:'billfold',version:1,exported:new Date().toISOString(),brand:rd_(BKEY),docs},null,1);
+/* An export has to stand on its own on another device, so image keys are expanded
+   back into the data URLs they point at. That also keeps the file readable by older
+   copies of the app, which only know the inline form. */
+const inline=s=>{const c=JSON.parse(JSON.stringify(s));
+ c.logo=getAsset(c.logo);c.wm=getAsset(c.wm);if(c.sig)c.sig.i=getAsset(c.sig.i);return c};
+const pack=docs=>{const b=rd_(BKEY);return JSON.stringify({app:'billfold',version:2,
+ exported:new Date().toISOString(),brand:b?inline(b):null,
+ docs:docs.map(d=>Object.assign({},d,{s:inline(d.s)}))},null,1)};
 const okDoc=d=>!!d&&typeof d==='object'&&d.s&&typeof d.s==='object'&&Array.isArray(d.s.rows)&&(d.s.mode==='invoice'||d.s.mode==='receipt');
 function exportOne(i){const s=store()[i];if(!s)return;
  saveFile('billfold-'+docName(s.n)+'.json',pack([s]));toast('Exported '+s.n)}
@@ -297,7 +345,7 @@ $('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=s
  if(b.dataset.a==='edit'){if(load(s.s))go('edit')}
  else if(b.dataset.a==='exp'){exportOne(i)}
  else if(b.dataset.a==='dup'){const c=JSON.parse(JSON.stringify(s));let nx=nextN(s.n);while(a.some(x=>x.n===nx&&x.s.mode===s.s.mode))nx=nextN(nx);c.n=nx;c.s.f['b.num']=nx;c.id=Date.now().toString(36);a.splice(i+1,0,c);if(wr_(KEY,a)){list();toast('Duplicated as '+nx)}}
- else{a.splice(i,1);if(wr_(KEY,a)){list();toast('Deleted '+s.n,()=>{const b2=store();b2.splice(Math.min(i,b2.length),0,s);wr_(KEY,b2);list()})}}};
+ else{a.splice(i,1);if(wr_(KEY,a)){pruneAssets();list();toast('Deleted '+s.n,()=>{const b2=store();b2.splice(Math.min(i,b2.length),0,s);wr_(KEY,b2);list()})}}};
 $('#exp').onclick=exportAll;$('#imp').onclick=()=>$('#impIn').click();
 /* Import takes a full backup, a single exported document, or a bare array.
 
@@ -319,15 +367,20 @@ async function importFile(f){
  const brand=o&&typeof o.brand==='object'&&o.brand?o.brand:null;
  const ids=new Set(store().map(x=>x.id));
  const clash=recs.filter(r=>ids.has(r.id)).length;
- const brandChanges=!!brand&&JSON.stringify(brand)!==JSON.stringify(rd_(BKEY));
+ /* taking on a file's brand when you have none is a restore, not an overwrite */
+ const brandNow=rd_(BKEY);
+ const brandChanges=!!brand&&!!brandNow&&JSON.stringify(brand)!==JSON.stringify(brandNow);
  if(clash||brandChanges)return askImport(recs,brand,clash,brandChanges);
  applyImport(recs,null)}
 function applyImport(recs,brand){
+ /* the file carries inline images (v1 and v2 both do), so stash them before they
+   reach storage or importing a backup would reintroduce the duplication */
+ recs.forEach(r=>stash(r.s));if(brand)stash(brand);
  const a=store();let added=0,replaced=0;
  recs.forEach(r=>{const i=a.findIndex(x=>x.id===r.id);if(i>=0){a[i]=r;replaced++}else{a.push(r);added++}});
  if(!wr_(KEY,a))return;
  if(brand)wr_(BKEY,brand);
- list();
+ pruneAssets();list();
  const bits=[];if(added)bits.push(added+' new');if(replaced)bits.push(replaced+' replaced');
  toast(`Imported ${recs.length} document${recs.length>1?'s':''}${bits.length?' — '+bits.join(', '):''}`)}
 function askImport(recs,brand,clash,brandChanges){
@@ -361,7 +414,8 @@ $('#clr').onclick=$('#menuClear').onclick=openClr;
 $('#clrNo').onclick=closeClr;$('#clrScrim').onclick=closeClr;
 $('#clrYes').onclick=()=>{
  ready=false;clearTimeout(asT);
- [KEY,BKEY,DKEY,'billfold.tip','billfold.install'].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});
+ [KEY,BKEY,DKEY,AKEY,'billfold.tip','billfold.install'].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});
+ known=null;
  toast('Everything cleared from this device.');
  setTimeout(()=>location.reload(),600)};
 $('#cur').addEventListener('change',()=>{$('#ccBox').hidden=$('#cur').value!=='CUSTOM'});
@@ -391,6 +445,16 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){
 }else $('#offPill').textContent='Online only';
 addEventListener('resize',()=>{fit();sizeCv()});
 document.fonts&&document.fonts.ready.then(()=>{fit();fitSig()});
+/* Move any images still stored inline into the asset key before the first load, so
+   an existing device gets the saving on its next visit without doing anything. */
+function migrateAssets(){
+ const docs=rd_(KEY);let dirty=false;
+ if(Array.isArray(docs))docs.forEach(d=>{if(needsStash(d&&d.s)){stash(d.s);dirty=true}});
+ if(dirty)wrSilent(KEY,docs);
+ const b=rd_(BKEY);if(needsStash(b)){stash(b);wrSilent(BKEY,b)}
+ const c=rd_(DKEY);if(c&&needsStash(c.s)){stash(c.s);wrSilent(DKEY,c)}
+ if(dirty)pruneAssets()}
+migrateAssets();
 {const cur=rd_(DKEY);if(!(cur&&cur.s&&typeof cur.s==='object'&&load(cur.s))){const b=rd_(BKEY);if(b&&typeof b==='object')load(b)}}
 list();render();ready=true;
 syncLockAll();
