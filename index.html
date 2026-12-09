@@ -94,13 +94,6 @@
 }
 </script>
 <meta name="google-site-verification" content="GTB8KOoM-ayHjofksOTGv7c-Mm8oC6AYJOtlPpAP27M" />
-
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQKWGLHM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 </head>
 <body data-view="edit" data-mode="invoice">
 
@@ -301,6 +294,12 @@ Routing 323274567 · Account 00481726</textarea></label>
 </section>
 
 <div class="scrim" id="scrim" hidden></div>
+<div class="scrim" id="impScrim" hidden></div>
+<div class="dlg" id="impBox" hidden role="alertdialog" aria-modal="true" aria-labelledby="impT" aria-describedby="impD" tabindex="-1">
+ <b id="impT">Replace existing data with this file?</b>
+ <p class="hint" id="impD"></p>
+ <div class="rowb"><button class="btn d s" id="impYes" type="button">Replace and import</button><button class="btn s" id="impNo" type="button">Cancel</button></div>
+</div>
 <div class="scrim" id="clrScrim" hidden></div>
 <div class="dlg" id="clrBox" hidden role="alertdialog" aria-modal="true" aria-labelledby="clrT" aria-describedby="clrD" tabindex="-1">
  <b id="clrT">Clear everything stored on this device?</b>

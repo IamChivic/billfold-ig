@@ -2,7 +2,7 @@
    works with no connection. Bump VERSION to force a clean refresh of every
    cached file (otherwise navigation is network-first and assets update in the
    background, so a normal reload already picks changes up). */
-const VERSION = 'billfold-v24';
+const VERSION = 'billfold-v26';
 const SHELL = [
   'index.html',
   'css/app.css',
@@ -132,14 +132,18 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  /* Assets: answer from cache immediately, refresh in the background. */
+  /* Assets: answer from cache immediately, refresh in the background. respondWith
+     settles as soon as the cached copy is returned and the worker can be shut down
+     right then, so the refresh is handed to waitUntil: without it the cache write
+     is only a race the browser is free to lose. */
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
     const hit = await cache.match(req, { ignoreSearch: true });
-    const net = fetch(req).then(res => {
-      if (res && res.ok && res.type === 'basic') cache.put(req, res.clone());
+    const net = fetch(req).then(async res => {
+      if (res && res.ok && res.type === 'basic') await cache.put(req, res.clone());
       return res;
     }).catch(() => null);
+    event.waitUntil(net);
     return hit || (await net) || Response.error();
   })());
 });

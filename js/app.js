@@ -71,7 +71,6 @@ function render(){
  $('#lPay').textContent=rec?'Paid with':'Payment details';
  /* the strip that repeats at the foot of every printed page */
  $('#runId').textContent=[$('[data-b=num]').value,$('[data-b=from]').value].filter(Boolean).join(' \u00b7 ');
- fitSig();
  autoSave();
  fit();
 }
@@ -100,10 +99,14 @@ function paintLinks(){const box=$('#pays');if(!box)return;const out=[];
   out.push(`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><b>${esc(lab||url)}</b><small>${esc(url)}</small></a>`)});
  box.innerHTML=out.join('')}
 /* A typed signature should read as one line above the rule, like a real one: shrink
-   it to fit the block rather than letting it wrap to three lines, but never below 14px. */
+   it to fit the block rather than letting it wrap to three lines, but never below 16px.
+   Below 1024px the preview is display:none while you edit, so a measurement taken
+   now reads a zero-width box and "it fits at 24px" — which left the name nowrap and
+   running past the right margin on a phone. Skip the measurement while hidden and
+   let fit() take it again the moment the sheet is laid out. */
 function fitSig(){const n=$('#sigN');if(!n)return;
  n.style.fontSize='';n.style.whiteSpace='nowrap';
- if(!n.textContent.trim())return;
+ if(!n.textContent.trim()||!n.offsetParent)return;
  const avail=Math.max(80,n.parentElement.clientWidth-16);
  for(let s=24;s>=16;s-=.5){n.style.fontSize=s+'px';if(n.scrollWidth<=avail){n.style.whiteSpace='nowrap';return}}
  n.style.whiteSpace='normal'}
@@ -123,7 +126,7 @@ function pageNote(){const d=$('#doc'),note=$('#fitNote');if(!note)return;
    :'Tight spacing is on, but this still runs past one page.';return}
  if(h>sheet){note.hidden=false;
   note.textContent='This runs past one page — turn on Tight spacing in Customise to pull it back onto the sheet.'}}
-function fit(){pageNote();const st=$('#stage'),d=$('#doc'),w=d.offsetWidth,w2=st.clientWidth-(innerWidth>=1024?48:24);if(w2<=0)return;
+function fit(){pageNote();fitSig();const st=$('#stage'),d=$('#doc'),w=d.offsetWidth,w2=st.clientWidth-(innerWidth>=1024?48:24);if(w2<=0)return;
  const s=Math.min(innerWidth>=1024?1.1:1,w2/w);d.style.transform=`scale(${s})`;$('#sizer').style.width=w*s+'px';$('#sizer').style.height=d.offsetHeight*s+'px'}
 function setMode(m){nums[mode]=$('[data-b=num]').value;mode=m;document.body.dataset.mode=m;$('#mInv').setAttribute('aria-pressed',m==='invoice');$('#mRec').setAttribute('aria-pressed',m==='receipt');
  $('[data-b=num]').value=nums[m];if(!lblTouched)$('#lblT').value=m==='invoice'?'Invoice':'Receipt';
@@ -201,7 +204,8 @@ $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#bPrev').onclick=()=>go('preview');$('#scrim').onclick=closeSheet;$('#done').onclick=closeSheet;
 $('#menuBtn').onclick=()=>{const h=$('#menu').hidden;$('#menu').hidden=!h;$('#menuBtn').setAttribute('aria-expanded',h);if(h)$('#menu button').focus()};
 addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(!$('#clrBox').hidden){closeClr();return}closeSheet();if(!$('#menu').hidden){$('#menu').hidden=true;$('#menuBtn').focus()}}
+ if(e.key==='Escape'){if(!$('#clrBox').hidden){closeClr();return}if(!$('#impBox').hidden){closeImp();return}
+  closeSheet();if(!$('#menu').hidden){$('#menu').hidden=true;$('#menuBtn').focus()}}
  const sh=$('#sheet');
  if(e.key==='Tab'&&!sh.hidden){const f=$$('#sheet button,#sheet input,#sheet select,#sheet textarea').filter(x=>x.offsetParent!==null),a=f[0],z=f[f.length-1],ac=document.activeElement;if(e.shiftKey&&(ac===a||ac===sh)){e.preventDefault();z.focus()}else if(!e.shiftKey&&ac===z){e.preventDefault();a.focus()}}
  if(!$('#menu').hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const it=$$('#menu button'),i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:-1)+it.length)%it.length].focus()}
@@ -295,17 +299,49 @@ $('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=s
  else if(b.dataset.a==='dup'){const c=JSON.parse(JSON.stringify(s));let nx=nextN(s.n);while(a.some(x=>x.n===nx&&x.s.mode===s.s.mode))nx=nextN(nx);c.n=nx;c.s.f['b.num']=nx;c.id=Date.now().toString(36);a.splice(i+1,0,c);if(wr_(KEY,a)){list();toast('Duplicated as '+nx)}}
  else{a.splice(i,1);if(wr_(KEY,a)){list();toast('Deleted '+s.n,()=>{const b2=store();b2.splice(Math.min(i,b2.length),0,s);wr_(KEY,b2);list()})}}};
 $('#exp').onclick=exportAll;$('#imp').onclick=()=>$('#impIn').click();
-/* Import takes a full backup, a single exported document, or a bare array. */
+/* Import takes a full backup, a single exported document, or a bare array.
+
+   A merge is not obviously destructive, which is exactly why it needs asking: a file
+   whose document ids match yours replaces those documents, and a backup carries a
+   brand preset that would quietly take over your business name, address, currency and
+   logo. Neither is visible afterwards — the imported values simply look like yours.
+   So: if the file would overwrite anything, say what, and let the answer apply to the
+   whole file. Nothing is written until it is answered. */
+const recOf=(d,i)=>({id:String(d.id||Date.now().toString(36)+i).slice(0,24),n:String(d.n||'').slice(0,60),c:String(d.c||'').slice(0,120),ts:String(d.ts||'').slice(0,30),d:String(d.d||'').slice(0,10),k:String(d.k||'').slice(0,20),s:d.s});
+let pendingImport=null;
 async function importFile(f){
  if(!f)return;if(f.size>8e6)return toast('That file is too large.');
  let o;try{o=JSON.parse(await f.text())}catch(_){return toast('That isn’t a Billfold backup file.')}
  const docsIn=Array.isArray(o)?o:Array.isArray(o&&o.docs)?o.docs:okDoc(o)?[o]:null;
  if(!docsIn)return toast('That isn’t a Billfold backup file.');
- const a=store();let n=0;
- docsIn.filter(okDoc).forEach(d=>{const rec={id:String(d.id||Date.now().toString(36)+n).slice(0,24),n:String(d.n||'').slice(0,60),c:String(d.c||'').slice(0,120),ts:String(d.ts||'').slice(0,30),d:String(d.d||'').slice(0,10),k:String(d.k||'').slice(0,20),s:d.s};
-  const i=a.findIndex(x=>x.id===rec.id);if(i>=0)a[i]=rec;else a.push(rec);n++});
- if(o&&typeof o.brand==='object'&&o.brand)wr_(BKEY,o.brand);
- if(wr_(KEY,a)){list();toast(n?`Imported ${n} document${n>1?'s':''}`:'No documents found in that file')}}
+ const recs=docsIn.filter(okDoc).map(recOf);
+ if(!recs.length)return toast('No documents found in that file.');
+ const brand=o&&typeof o.brand==='object'&&o.brand?o.brand:null;
+ const ids=new Set(store().map(x=>x.id));
+ const clash=recs.filter(r=>ids.has(r.id)).length;
+ const brandChanges=!!brand&&JSON.stringify(brand)!==JSON.stringify(rd_(BKEY));
+ if(clash||brandChanges)return askImport(recs,brand,clash,brandChanges);
+ applyImport(recs,null)}
+function applyImport(recs,brand){
+ const a=store();let added=0,replaced=0;
+ recs.forEach(r=>{const i=a.findIndex(x=>x.id===r.id);if(i>=0){a[i]=r;replaced++}else{a.push(r);added++}});
+ if(!wr_(KEY,a))return;
+ if(brand)wr_(BKEY,brand);
+ list();
+ const bits=[];if(added)bits.push(added+' new');if(replaced)bits.push(replaced+' replaced');
+ toast(`Imported ${recs.length} document${recs.length>1?'s':''}${bits.length?' — '+bits.join(', '):''}`)}
+function askImport(recs,brand,clash,brandChanges){
+ const why=[];
+ if(clash)why.push(`${clash} saved document${clash>1?'s have':' has'} the same ID and will be replaced`);
+ if(brandChanges)why.push('your brand preset — business details, logo, colours and labels — will be replaced by the one in the file');
+ const tail=why.length>1?'Both':'This';
+ $('#impD').textContent=`This file holds ${recs.length} document${recs.length>1?'s':''}. ${why.join(', and ').replace(/^./,c=>c.toUpperCase())}. ${tail} can be undone only from a backup of your own.`;
+ pendingImport={recs,brand};
+ $('#impScrim').hidden=false;$('#impBox').hidden=false;$('#impNo').focus()}
+function closeImp(){$('#impScrim').hidden=true;$('#impBox').hidden=true;pendingImport=null;
+ const back=$('#imp').offsetParent!==null?$('#imp'):$('#menuBtn');back.focus()}
+$('#impNo').onclick=closeImp;$('#impScrim').onclick=closeImp;
+$('#impYes').onclick=()=>{const p=pendingImport;closeImp();if(p)applyImport(p.recs,p.brand)};
 $('#impIn').onchange=e=>{const f=e.target.files[0];e.target.value='';importFile(f)};
 {const sv=$('#saved');
  sv.addEventListener('dragover',e=>{if(!e.dataTransfer||!e.dataTransfer.types.includes('Files'))return;e.preventDefault();sv.classList.add('drop')});

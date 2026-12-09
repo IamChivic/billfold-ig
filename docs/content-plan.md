@@ -64,12 +64,13 @@ drift the moment one is missed:
 3. `python3 tools/og-covers.py` to render every cover to a PNG, and commit the new PNG. The
    page shows the SVG; `og:image` and the JSON-LD point at the PNG, because no social platform
    renders an SVG preview and Google does not accept one for structured data.
-4. `python3 tools/build-blog.py` — regenerates all 15+ posts, `blog.html` and `feed.xml`. The
-   feed and the JSON-LD read from the same table, so they cannot go stale.
+4. `python3 tools/build-blog.py` — regenerates every post, `blog.html` and `feed.xml`. The
+   feed, the JSON-LD and the count in the index description ("30 short pieces…") read from the
+   same table, so they cannot go stale.
 5. Add the URL to `sitemap.xml` by hand (`<lastmod>` = the post date).
 6. Add the post **and** its cover to the precache list in `sw.js`, and bump `VERSION`.
-7. Update the post count in the `blog.html` lede inside `tools/build-blog.py` ("Fifteen posts, no
-   account…") and in `README.md`.
+7. Update the post count in `README.md`. The `blog.html` lede and description are generated from
+   `len(POSTS)` now, so they look after themselves.
 8. Push, wait for Pages, then submit the URL in Search Console by hand — `robots.txt` is inert at
    this path, so manual submission is the only discovery route.
 

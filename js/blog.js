@@ -1,5 +1,5 @@
 /* Blog feed. Every card is in the markup, so the page is crawlable and works with
-   JavaScript off — all nine posts simply visible. With JS on, the feed shows one
+   JavaScript off — every post simply visible. With JS on, the feed shows one
    batch and Load more reveals the next in place: no page reload, no duplicated
    markup, nothing to fetch, so the pagination works offline too. */
 (() => {

@@ -2573,8 +2573,11 @@ index_ld = json.dumps({"@context": "https://schema.org", "@graph": [
                           "name": p['title']} for i, p in enumerate(POSTS)]}
 ]}, indent=1)
 
-seo = ('Nine short pieces on invoice numbers, what Download PDF really does, the fields an invoice '
-       'needs, working offline, chasing late payments, and why a free tool should never want your data.')
+# The count is read from POSTS, not typed: this description sat at "nine short pieces"
+# through twenty-one more posts because nothing regenerated it.
+seo = (f'{len(POSTS)} short pieces on invoice numbers, what Download PDF really does, the fields an '
+       'invoice needs, working offline, chasing late payments, and why a free tool should never want '
+       'your data.')
 html = HEAD % {
     'title': 'Writing — Billfold',
     'desc': seo,
@@ -2592,8 +2595,8 @@ html += f'''<main id="main">
   <h1>Writing</h1>
   <p class="lede">Notes on invoicing, record-keeping and small software that does not want your
   data. No newsletter, no email capture, no tracking pixels — a page you can read.</p>
-  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>Thirty posts, no account, nothing
-  to unsubscribe from.</span></p>
+  <p class="rssline"><a href="feed.xml">Subscribe via RSS</a><span>{len(POSTS)} posts, no account,
+  nothing to unsubscribe from.</span></p>
  </header>
 
  <ul class="grid" id="grid">
